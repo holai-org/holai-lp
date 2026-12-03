@@ -1,0 +1,48 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 947.518,
+  "title": "scenarios — Heimautomatisierungen aus Gerätebedingungen",
+  "slug": "plugins/scenarios",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 60.364
+    },
+    {
+      "id": "c3",
+      "start": 204.043
+    },
+    {
+      "id": "c4",
+      "start": 276.194
+    },
+    {
+      "id": "c5",
+      "start": 638.757
+    },
+    {
+      "id": "c6",
+      "start": 734.611
+    },
+    {
+      "id": "c7",
+      "start": 874.566
+    },
+    {
+      "id": "c8",
+      "start": 880.218
+    },
+    {
+      "id": "c9",
+      "start": 915.92
+    }
+  ]
+}

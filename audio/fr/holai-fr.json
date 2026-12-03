@@ -1,0 +1,46 @@
+{
+  "lang": "fr",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 564.648,
+  "chapters": [
+    {
+      "id": "intro",
+      "start": 0
+    },
+    {
+      "id": "hero",
+      "start": 23.649
+    },
+    {
+      "id": "problem",
+      "start": 41.444
+    },
+    {
+      "id": "bento",
+      "start": 90.938
+    },
+    {
+      "id": "perms",
+      "start": 217.858
+    },
+    {
+      "id": "privacy",
+      "start": 338.808
+    },
+    {
+      "id": "faq",
+      "start": 402.309
+    },
+    {
+      "id": "geeks",
+      "start": 521.728
+    },
+    {
+      "id": "cta",
+      "start": 551.006
+    }
+  ]
+}

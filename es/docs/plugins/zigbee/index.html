@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>zigbee — dispositivos Zigbee vía Zigbee2MQTT — holai docs</title><meta name="description" content="El plugin zigbee conecta a holai dispositivos Zigbee (luces, enchufes, interruptores de pared, persianas, ventiladores, termostatos, cierres, sirenas y todos los sensores que Zigbe"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="zigbee — dispositivos Zigbee vía Zigbee2MQTT — holai docs"><meta property="og:description" content="El plugin zigbee conecta a holai dispositivos Zigbee (luces, enchufes, interruptores de pared, persianas, ventiladores, termostatos, cierres, sirenas y todos los sensores que Zigbe"><meta property="og:type" content="article"><meta property="og:url" content="/es/docs/plugins/zigbee/"><meta property="og:locale" content="es_ES"><link rel="canonical" href="/es/docs/plugins/zigbee/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/zigbee/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/zigbee/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/zigbee/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/zigbee/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/zigbee/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/zigbee/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/zigbee/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/zigbee/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/es/docs/plugins/zigbee/#doc","name":"zigbee — dispositivos Zigbee vía Zigbee2MQTT","url":"https://holai.org/es/docs/plugins/zigbee/","description":"El plugin zigbee conecta a holai dispositivos Zigbee (luces, enchufes, interruptores de pared, persianas, ventiladores, termostatos, cierres, sirenas y todos los sensores que Zigbe","inLanguage":"es","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/es/docs/plugins/zigbee/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/es/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/es/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/es/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"zigbee — dispositivos Zigbee vía Zigbee2MQTT","item":"https://holai.org/es/docs/plugins/zigbee/"}]},{"@type":"AudioObject","@id":"https://holai.org/es/docs/plugins/zigbee/#audio","name":"Escucha esta página — zigbee — dispositivos Zigbee vía Zigbee2MQTT","description":"El plugin zigbee conecta a holai dispositivos Zigbee (luces, enchufes, interruptores de pared, persianas, ventiladores, termostatos, cierres, sirenas y todos los sensores que Zigbe","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/es/docs/plugins/zigbee.webm","duration":"PT482S","inLanguage":"es","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/es/docs/plugins/zigbee/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="zigbee — dispositivos Zigbee vía Zigbee2MQTT" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/es/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/es/docs/" class data-astro-cid-hcr6y5nv>Documentación de holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/getting-started/" class data-astro-cid-hcr6y5nv>Primeros pasos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/architecture/" class data-astro-cid-hcr6y5nv>Arquitectura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>El agente y el idioma de respuesta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/api/" class data-astro-cid-hcr6y5nv>Referencia de la API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel de administración</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/deployment/" class data-astro-cid-hcr6y5nv>Despliegue</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/hub/" class data-astro-cid-hcr6y5nv>Acceso remoto mediante un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/client/" class data-astro-cid-hcr6y5nv>El cliente (app Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/speaker/" class data-astro-cid-hcr6y5nv>Altavoz inteligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Desarrollo de plugins holai (contrato de la API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — copias zip para recuperación ante desastres y su deshacer</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detección de objetos RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acciones en apps SaaS online</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — aprovisionamiento de dispositivos desde el navegador</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — el agente escribe en Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — iluminación de habitaciones</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/matter/" class data-astro-cid-hcr6y5nv>matter — dispositivos Matter a través del controlador Matter Server</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/mqtt/" class data-astro-cid-hcr6y5nv>mqtt — dispositivos por el broker MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento del hogar («segundo cerebro»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día entero</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatizaciones del hogar por condiciones de dispositivos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — dispositivos del ecosistema Tuya</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zigbee/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>zigbee — dispositivos Zigbee vía Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zwave/" class data-astro-cid-hcr6y5nv>zwave — dispositivos Z-Wave vía Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/zigbee/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/zigbee/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><strong data-astro-cid-hcr6y5nv>ES</strong><a href="/de/docs/plugins/zigbee/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/zigbee/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/zigbee/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/zigbee/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copiar" data-copied-label="¡Copiado!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/es/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins/zigbee/" data-astro-cid-hcr6y5nv>zigbee — dispositivos Zigbee vía Zigbee2MQTT</a>  </nav> <div class="audioplayer glass" data-ap data-lang="es" data-audio-src="/audio/es/docs/plugins/zigbee.webm" data-manifest="/audio/es/docs/plugins/zigbee.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;zigbee — dispositivos Zigbee vía Zigbee2MQTT&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Cómo funciona&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Puesta en marcha&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Voz / agente&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Rutas (backend de la página)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Tests&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Problemas&quot;}]" data-labels="{&quot;title&quot;:&quot;Escucha esta página&quot;,&quot;play&quot;:&quot;Reproducir la versión de audio&quot;,&quot;pause&quot;:&quot;Pausar la versión de audio&quot;,&quot;back15&quot;:&quot;Ir atrás 15 segundos&quot;,&quot;fwd15&quot;:&quot;Avanzar 15 segundos&quot;,&quot;speed&quot;:&quot;Velocidad&quot;,&quot;chapters&quot;:&quot;Capítulos&quot;,&quot;linkMoment&quot;:&quot;Copiar enlace a este momento&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;,&quot;loading&quot;:&quot;Cargando el audio…&quot;,&quot;fail&quot;:&quot;La versión de audio no está disponible ahora.&quot;,&quot;progressAria&quot;:&quot;Barra de progreso del audio&quot;,&quot;qWord&quot;:&quot;Pregunta:&quot;,&quot;aWord&quot;:&quot;Respuesta:&quot;,&quot;chIntro&quot;:&quot;Sobre holai&quot;,&quot;chHero&quot;:&quot;En breve&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Escucha esta página</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barra de progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Ir atrás 15 segundos" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Reproducir la versión de audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avanzar 15 segundos" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Velocidad</span> <select data-ap-speed aria-label="Velocidad" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copiar enlace a este momento" title="Copiar enlace a este momento" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Capítulos</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>zigbee — dispositivos Zigbee vía Zigbee2MQTT</h1>
+<p>El plugin <code>zigbee</code> conecta a holai <strong>dispositivos Zigbee</strong> (luces,
+enchufes, interruptores de pared, persianas, ventiladores, termostatos,
+cierres, sirenas y todos los sensores que Zigbee2MQTT reconoce). El
+cerebro de la integración es <strong><a href="https://www.zigbee2mqtt.io">Zigbee2MQTT</a></strong>:
+habla con el coordinador USB y publica todo en un <strong>broker MQTT</strong>; el
+plugin se comunica con ese broker mediante la API de topics oficial
+(<code>zigbee2mqtt/&lt;nombre&gt;/set</code>, <code>bridge/devices</code>, <code>bridge/info</code>,
+<code>bridge/request/…</code>). Incluye: caché de dispositivos desde los anuncios
+retained, estado en vivo por suscripción, un mapeador de comandos,
+escenas de grupo, gestión de la ventana de emparejamiento e historial de
+5 minutos.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool</td>
+<td><code>zigbee</code> (rol kid; scopes <code>devices:zigbee:read</code> / <code>devices:zigbee:write</code>)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Rejilla de dispositivos con interruptores/deslizadores/sensores, renombrar, botón «abrir red», grupos-escenas, gráficas de historial</td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td>URL del broker MQTT, tema base, usuario/contraseña</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>filas de la base <code>plugin-zigbee-*</code> — sin ficheros en disco</td>
+</tr>
+<tr>
+<td>Servicios externos</td>
+<td><strong>Broker MQTT</strong> (sidecar mosquitto incluido) + <strong>Zigbee2MQTT</strong> (sidecar, necesita el coordinador USB) — degradan con avisos si faltan</td>
+</tr>
+</tbody></table>
+<h2 id="cómo-funciona">Cómo funciona</h2>
+<ul>
+<li><strong>Config: <code>url</code> / <code>base</code> / <code>username</code> / <code>password</code></strong> en <code>ctx.sqlStore</code>;
+las variables <code>ZIGBEE_MQTT_URL</code>, <code>ZIGBEE_MQTT_BASE</code>,
+<code>ZIGBEE_MQTT_USERNAME</code>, <code>ZIGBEE_MQTT_PASSWORD</code> actúan como valores por
+defecto (gana la base). Por defecto <code>mqtt://mosquitto:1883</code> (el sidecar
+incluido), tema base <code>zigbee2mqtt</code>.</li>
+<li><strong>Una conexión MQTT</strong> suscrita a <code>&lt;base&gt;/#</code>. Los anuncios retained
+llenan las cachés: <code>bridge/devices</code> (lista con exposes), <code>bridge/groups</code>
+(grupos + escenas), <code>bridge/info</code> (versión, estado de emparejamiento).
+El estado en vivo llega en <code>&lt;base&gt;/&lt;nombre&gt;</code> (y <code>&lt;base&gt;/&lt;nombre&gt;/availability</code>),
+así que las lecturas nunca tocan la red y la voz responde al instante.</li>
+<li><strong>Control</strong> publica JSON en <code>&lt;base&gt;/&lt;nombre&gt;/set</code>: <code>{&quot;state&quot;:&quot;ON&quot;}</code>,
+<code>{&quot;brightness&quot;:180}</code>, <code>{&quot;color_temp&quot;:370}</code>, <code>{&quot;color&quot;:{&quot;x&quot;:…,&quot;y&quot;:…}}</code>
+(convertido del HSV hablado), <code>{&quot;position&quot;:60}</code>, <code>{&quot;fan_mode&quot;:&quot;medium&quot;}</code>,
+<code>{&quot;current_heating_setpoint&quot;:21.5}</code>, <code>{&quot;state&quot;:&quot;LOCK&quot;}</code>. Los dispositivos
+multicanal aceptan claves tipo <code>state_l2</code> por enchufe. Tras publicar,
+el plugin espera (hasta ~3 s) el eco en el topic de estado.</li>
+<li><strong>Añadir dispositivos</strong>: <code>permit</code> abre la red 10–254 s
+(<code>bridge/request/permit_join</code>); la página del plugin muestra un botón
+con cuenta atrás. El emparejamiento se hace en la interfaz de Z2M o con
+el botón del dispositivo.</li>
+<li><strong>Ciclo</strong>: cada 60 s comprobar la conexión (auto-reconexión), cada
+5 minutos muestrear la historia, purga tras 370 días. Los cambios se
+publican como <code>zigbee.device</code> en el bus de eventos.</li>
+</ul>
+<h2 id="puesta-en-marcha">Puesta en marcha</h2>
+<ol>
+<li><strong>Instala el plugin</strong> (carpeta <code>server/plugins/zigbee/</code>; reinicia el
+núcleo). El sidecar compose incluido trae <strong>mosquitto + zigbee2mqtt</strong>
+(el instalador lo fusiona con la pila). Zigbee2MQTT necesita el
+<strong>coordinador USB</strong>: ajusta el mapeo <code>devices:</code> del sidecar (ruta
+<code>/dev/serial/by-id/…</code> de tu stick — ver «Supported adapters» en la
+doc de Z2M) y arranca:
+<code>docker compose up -d mosquitto zigbee2mqtt</code>.</li>
+<li><strong>Empareja los dispositivos</strong> en la interfaz de Z2M (Permit join →
+botón del dispositivo) y nómbralos por habitaciones («kitchen light»).</li>
+<li><strong>Configura el plugin</strong> en su página: URL del broker (dentro de la red
+compose el valor por defecto ya vale), tema base, credenciales si las
+hay; pulsa <strong>Probar</strong>.</li>
+<li>Sin broker accesible todo degrada en consejos concretos.</li>
+</ol>
+<p>Zigbee2MQTT en otra parte (Raspberry Pi, add-on de Home Assistant) vale
+igual: el plugin solo necesita la URL del broker y el tema base.</p>
+<h2 id="voz-agente">Voz / agente</h2>
+<p>Tool <code>zigbee</code> (rol kid; scopes <code>devices:zigbee:read</code> / <code>devices:zigbee:write</code>): <code>devices</code> (lista, <code>query</code>
+opcional), <code>value</code> (lecturas de un dispositivo — «¿qué temperatura hace
+en la cocina?», en unidades reales: °C, %, lx, hPa, V/A/W/kWh — Z2M
+reporta unidades reales), <code>control</code> (<code>on/off/toggle/brightness/color_temp/ color/position/speed/temp/mode/lock/unlock/open/close</code>), <code>status</code>,
+<code>scenes</code>, <code>trigger</code> (escena de grupo), <code>permit</code> (abrir la red, solo
+admin), <code>dp</code> (propiedad en crudo, solo admin). Búsqueda difusa de nombres
+(incluido cirílico) con sugerencias de los más cercanos en el error.</p>
+<h2 id="rutas-backend-de-la-página">Rutas (backend de la página)</h2>
+<p><code>GET/PUT/DELETE /config</code> (admin), <code>GET /test</code>, <code>GET /devices</code>,
+<code>GET /device/:id</code>, <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>,
+<code>POST /control</code>, <code>PUT /device/:id/name</code> (alias local), <code>POST /refresh</code>,
+<code>POST /permit</code> (admin), <code>GET /groups</code>, <code>POST /trigger</code> — todo bajo
+<code>/api/v1/plugins/zigbee/…</code>.</p>
+<h2 id="tests">Tests</h2>
+<p><code>node tests/zigbee.js</code> — completamente offline contra un <strong>cliente MQTT
+falso</strong>: enrutado de topics, mapeo de comandos (luces/enchufes/persianas/
+ventiladores/termostatos/cierres incl. HSV→xy y mireds), búsqueda difusa,
+frases de <code>value</code> (ru/en), escenas, permit, rutas de configuración,
+historial + agregación, roles.</p>
+<h2 id="problemas">Problemas</h2>
+<ul>
+<li><strong><code>MQTT broker unreachable</code></strong> — URL errónea o mosquitto parado
+(<code>docker compose up -d mosquitto</code>); dentro de la red compose el broker
+es <code>mosquitto:1883</code>, no <code>localhost</code>.</li>
+<li><strong>Test OK pero sin dispositivos</strong> — Z2M no corre o publica en otro
+tema base: compara <code>mqtt.base_topic</code> en su config.</li>
+<li><strong>«Comando no disponible»</strong> — las exposes del dispositivo no traen esa
+propiedad (p. ej. un sensor puro): escribe la propiedad en crudo con <code>dp</code>.</li>
+<li><strong>Los dispositivos nuevos no aparecen</strong> — la lista viene de anuncios
+retained: pulsa «Actualizar» (reconecta) o espera el siguiente tick.</li>
+<li><strong>Escenas vacías</strong> — los grupos de Z2M aún no tienen escenas (se crean
+en la interfaz de Z2M o con mandos vinculados).</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Actualizado: diciembre de 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/es/docs/plugins/tuya/" data-astro-cid-hcr6y5nv>← tuya — dispositivos del ecosistema</a> <a class="btn btn-mint" href="/es/docs/plugins/zwave/" data-astro-cid-hcr6y5nv>zwave — dispositivos Z-Wave vía Z- →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

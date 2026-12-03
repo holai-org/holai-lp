@@ -1,0 +1,48 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 906.203,
+  "title": "zwave — dispositivos Z-Wave vía Z-Wave JS UI",
+  "slug": "plugins/zwave",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 64.259
+    },
+    {
+      "id": "c3",
+      "start": 89.838
+    },
+    {
+      "id": "c4",
+      "start": 333.82
+    },
+    {
+      "id": "c5",
+      "start": 504.444
+    },
+    {
+      "id": "c6",
+      "start": 597.068
+    },
+    {
+      "id": "c7",
+      "start": 668.345
+    },
+    {
+      "id": "c8",
+      "start": 709.166
+    },
+    {
+      "id": "c9",
+      "start": 774.352
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-nutgwbr7> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Шина событий: Home Assistant против holai — одна шина вместо четырёх обходных путей (2026) — holai</title><meta name="description" content="Как внешние программы доставляют события: Home Assistant использует четыре механизма (состояния сущностей, MQTT, REST API, Python). У holai одна шина событий, на которой говорят все плагины и сценарии — подходит даже для промышленной автоматизации."><link rel="canonical" href="https://holai.org/ru/vs/event-bus/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="https://holai.org/vs/event-bus/"><link rel="alternate" hreflang="ru" href="https://holai.org/ru/vs/event-bus/"><link rel="alternate" hreflang="es" href="https://holai.org/es/vs/event-bus/"><link rel="alternate" hreflang="de" href="https://holai.org/de/vs/event-bus/"><link rel="alternate" hreflang="pl" href="https://holai.org/pl/vs/event-bus/"><link rel="alternate" hreflang="fr" href="https://holai.org/fr/vs/event-bus/"><link rel="alternate" hreflang="nl" href="https://holai.org/nl/vs/event-bus/"><link rel="alternate" hreflang="x-default" href="https://holai.org/vs/event-bus/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:title" content="Шина событий: Home Assistant против holai — одна шина вместо четырёх обходных путей (2026) — holai"><meta property="og:description" content="Как внешние программы доставляют события: Home Assistant использует четыре механизма (состояния сущностей, MQTT, REST API, Python). У holai одна шина событий, на которой говорят все плагины и сценарии — подходит даже для промышленной автоматизации."><meta property="og:type" content="article"><meta property="og:url" content="https://holai.org/ru/vs/event-bus/"><meta property="og:site_name" content="holai"><meta property="og:locale" content="ru_RU"><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое шина событий в умном доме?","acceptedAnswer":{"@type":"Answer","text":"Внутренний канал сообщений: программы публикуют типизированные события (с payload), другие программы подписываются и реагируют. holai держит одну шину на весь дом — её делят все плагины и движок сценариев."}},{"@type":"Question","name":"Нужен ли в holai MQTT, как в Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"Только если ваши устройства говорят по MQTT. Zigbee2MQTT, Z-Wave JS UI и универсальный плагин MQTT уже переливают свой трафик на шину событий holai (события zigbee.device, zwave.device, mqtt.device), поэтому сценарии могут на них срабатывать — без вашей ручной подводки брокера к автоматизациям."}},{"@type":"Question","name":"Может ли сценарий реагировать на другой сценарий?","acceptedAnswer":{"@type":"Answer","text":"Да — сценарий может опубликовать событие обратно в шину, и сценарии с event-триггерами подхватывают его мгновенно. Циклы невозможны: проверка циклов при сохранении отклоняет закольцованную проводку, а метки родословной в рантайме не дают событию вернуться в собственный триггер."}},{"@type":"Question","name":"Это правда подходит для промышленной автоматизации?","acceptedAnswer":{"@type":"Answer","text":"Строительные блоки — те же, что в промышленных системах: события pub/sub, правила с переходами, временем удержания и выдержкой (cooldown), упорядоченные каскады, переживающие сбой шага, и полный аудит каждого срабатывания. Для алармов, проверок и уведомления оператора на небольшом объекте хаб holai работает как лёгкий слой мониторинга и автоматизации — для сертифицированных систем безопасности остаются специализированные ПЛК."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"holai","applicationCategory":"HomeAutomationApplication","operatingSystem":"Linux (self-hosted)","url":"https://holai.org/","description":"holai — бесплатный открытый проект: умный дом с ИИ на вашей стороне. Ollama, Obsidian, Tuya и Music Assistant работают на вашем мини-ПК — установка одной командой, ноль облачных аккаунтов, без подписки.","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"holai","url":"https://holai.org/"}}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.site-header[data-astro-cid-nen7h5rs] {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0d0f12d1;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs] {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo[data-astro-cid-nen7h5rs] {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 1px 6px #00000059;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:hover, .hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:focus-visible {
+  color: var(--mint);
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-lang-current[data-astro-cid-nen7h5rs] {
+  color: var(--mint);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .hdr-langs[data-astro-cid-nen7h5rs] {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .hdr-nav[data-astro-cid-nen7h5rs] {
+    gap: 12px;
+  }
+}
+.vs[data-astro-cid-nutgwbr7] {
+  padding: 64px 0 24px;
+}
+
+.vs-inner[data-astro-cid-nutgwbr7] {
+  max-width: 900px;
+}
+
+.vs-title[data-astro-cid-nutgwbr7] {
+  font-size: clamp(30px, 4.6vw, 50px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin: 14px 0 18px;
+}
+
+.vs-pos[data-astro-cid-nutgwbr7] {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 70ch;
+  margin-bottom: 22px;
+}
+
+.vs-col-holai[data-astro-cid-nutgwbr7] {
+  color: var(--mint);
+}
+
+.vs-table-wrap[data-astro-cid-nutgwbr7] {
+  overflow-x: auto;
+}
+
+.vs-table[data-astro-cid-nutgwbr7] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.vs-table[data-astro-cid-nutgwbr7] th[data-astro-cid-nutgwbr7], .vs-table[data-astro-cid-nutgwbr7] td[data-astro-cid-nutgwbr7] {
+  text-align: left;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.vs-table[data-astro-cid-nutgwbr7] thead[data-astro-cid-nutgwbr7] th[data-astro-cid-nutgwbr7] {
+  border-top: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.vs-table[data-astro-cid-nutgwbr7] tbody[data-astro-cid-nutgwbr7] th[data-astro-cid-nutgwbr7] {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.vs-table[data-astro-cid-nutgwbr7] td[data-astro-cid-nutgwbr7] {
+  color: var(--muted);
+}
+
+.vs-table[data-astro-cid-nutgwbr7] td[data-astro-cid-nutgwbr7].vs-col-holai {
+  color: var(--text);
+}
+
+.bus-note[data-astro-cid-nutgwbr7] {
+  font-size: 14px;
+  margin-top: 14px;
+  max-width: 70ch;
+}
+
+.bus-cards[data-astro-cid-nutgwbr7] {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.bus-card[data-astro-cid-nutgwbr7] {
+  padding: 20px 22px;
+}
+
+.bus-card[data-astro-cid-nutgwbr7] h3[data-astro-cid-nutgwbr7] {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.bus-card[data-astro-cid-nutgwbr7] p[data-astro-cid-nutgwbr7] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bus-card[data-astro-cid-nutgwbr7] code[data-astro-cid-nutgwbr7] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: #ffffff0a;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.vs-h2[data-astro-cid-nutgwbr7] {
+  margin: 44px 0 18px;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.vs-faq[data-astro-cid-nutgwbr7] {
+  display: grid;
+  gap: 12px;
+}
+
+.vs-qa[data-astro-cid-nutgwbr7] {
+  padding: 20px 22px;
+}
+
+.vs-qa[data-astro-cid-nutgwbr7] h3[data-astro-cid-nutgwbr7] {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.vs-qa[data-astro-cid-nutgwbr7] p[data-astro-cid-nutgwbr7] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vs-cta[data-astro-cid-nutgwbr7] {
+  margin: 34px 0 10px;
+}
+
+.cross-row[data-astro-cid-nutgwbr7] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.cross-row[data-astro-cid-nutgwbr7] a[data-astro-cid-nutgwbr7] {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.cross-row[data-astro-cid-nutgwbr7] a[data-astro-cid-nutgwbr7]:hover, .cross-row[data-astro-cid-nutgwbr7] a[data-astro-cid-nutgwbr7]:focus-visible {
+  text-decoration: underline;
+}
+
+@media (width <= 760px) {
+  .vs-table[data-astro-cid-nutgwbr7] tbody[data-astro-cid-nutgwbr7] th[data-astro-cid-nutgwbr7] {
+    white-space: normal;
+  }
+}
+.final[data-astro-cid-ooukawm3] {
+  text-align: center;
+  padding: 96px 0 40px;
+}
+
+.final-text[data-astro-cid-ooukawm3] {
+  max-width: 52ch;
+  margin: 16px auto 30px;
+}
+
+.copyfield[data-astro-cid-ooukawm3] {
+  margin-inline: auto;
+}
+
+.os-switch[data-astro-cid-ooukawm3] {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: #ffffff05;
+}
+
+.os-btn[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.os-btn[data-astro-cid-ooukawm3]:hover {
+  color: var(--text);
+}
+
+.os-btn[data-astro-cid-ooukawm3].active {
+  color: #041410;
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.copy-status[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--amber);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.repo[data-astro-cid-ooukawm3] {
+  margin: 44px auto 0;
+  padding: 22px;
+  max-width: 460px;
+  display: grid;
+  gap: 16px;
+}
+
+.repo-meta[data-astro-cid-ooukawm3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.repo-name[data-astro-cid-ooukawm3] {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo[data-astro-cid-ooukawm3] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.repo-stars[data-astro-cid-ooukawm3] {
+  color: var(--amber);
+}
+
+.repo-actions[data-astro-cid-ooukawm3] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.repo-actions[data-astro-cid-ooukawm3] .btn[data-astro-cid-ooukawm3] {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.client-soon[data-astro-cid-ooukawm3] {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot-links[data-astro-cid-ooukawm3] {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3] {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:hover, .foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:focus-visible {
+  color: var(--mint);
+}
+
+.copyright[data-astro-cid-ooukawm3] {
+  margin-top: 18px;
+  font-size: 13px;
+}
+</style></head> <body data-astro-cid-nutgwbr7> <header class="site-header" data-astro-cid-nen7h5rs> <div class="container header-inner" data-astro-cid-nen7h5rs> <a class="hdr-brand" href="/ru/" aria-label="holai — home" data-astro-cid-nen7h5rs><img src="/logo.webp" alt="" width="24" height="24" class="brand-logo" data-astro-cid-nen7h5rs> holai</a> <nav class="hdr-nav" aria-label="Primary" data-astro-cid-nen7h5rs> <a href="/ru/docs/" aria-label="Прочитать документацию holai" data-astro-cid-nen7h5rs>Документация</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Посмотреть исходный код holai на GitHub" data-astro-cid-nen7h5rs>GitHub ↗</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Присоединяйтесь к Discord-сообществу holai" data-astro-cid-nen7h5rs>Discord ↗</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Открыть Discussions holai на GitHub" data-astro-cid-nen7h5rs>Discussions ↗</a> <span class="hdr-langs" role="navigation" aria-label="Languages" data-astro-cid-nen7h5rs> <a href="/" hreflang="en" data-astro-cid-nen7h5rs>en</a><strong class="hdr-lang-current" data-astro-cid-nen7h5rs>ru</strong><a href="/es/" hreflang="es" data-astro-cid-nen7h5rs>es</a><a href="/de/" hreflang="de" data-astro-cid-nen7h5rs>de</a><a href="/pl/" hreflang="pl" data-astro-cid-nen7h5rs>pl</a><a href="/fr/" hreflang="fr" data-astro-cid-nen7h5rs>fr</a><a href="/nl/" hreflang="nl" data-astro-cid-nen7h5rs>nl</a> </span> </nav> </div> </header> <main data-astro-cid-nutgwbr7> <section class="vs" data-astro-cid-nutgwbr7> <div class="container vs-inner" data-astro-cid-nutgwbr7> <p class="mono-eyebrow" data-astro-cid-nutgwbr7>// EVENT BUS: HOME ASSISTANT vs holai</p> <h1 class="vs-title" data-astro-cid-nutgwbr7>Шина событий: Home Assistant против holai</h1> <p class="vs-pos" data-astro-cid-nutgwbr7>Обе платформы событийные в основе, но инструменты для доставки событий на шину совершенно разные. Home Assistant проводит внешние программы через четыре механизма — в зависимости от того, до чего может дотянуться интеграция. У holai одна внутренняя шина событий: каждый плагин публикует в неё одним вызовом, а сценарии подписываются на неё напрямую — без посредников, без токенов, без Python.</p> <h2 class="vs-h2" data-astro-cid-nutgwbr7>Как внешние программы общаются с Home Assistant</h2> <p class="vs-pos" data-astro-cid-nutgwbr7>Внешние плагины, аддоны и NVR-приложения обычно не публикуют «сырые» события напрямую в шину событий Home Assistant — вместо этого они обновляют сущности (entities), а ядро Home Assistant само публикует за них события state_changed. Полная картина:</p> <div class="vs-table-wrap glass" data-astro-cid-nutgwbr7> <table class="vs-table" data-astro-cid-nutgwbr7> <thead data-astro-cid-nutgwbr7> <tr data-astro-cid-nutgwbr7><th data-astro-cid-nutgwbr7>Механизм</th><th data-astro-cid-nutgwbr7>Как работает</th><th data-astro-cid-nutgwbr7>Когда используется</th></tr> </thead> <tbody data-astro-cid-nutgwbr7> <tr data-astro-cid-nutgwbr7> <th scope="row" data-astro-cid-nutgwbr7>1. Обновление состояний сущностей (стандарт)</th> <td data-astro-cid-nutgwbr7>Плагин создаёт или обновляет сущность (например, binary_sensor.camera_person = on). Машина состояний ядра автоматически публикует событие state_changed в шину.</td> <td data-astro-cid-nutgwbr7>Путь по умолчанию — около 95% случаев: Frigate, Reolink, ONVIF, Zigbee2MQTT и большинство интеграций.</td> </tr><tr data-astro-cid-nutgwbr7> <th scope="row" data-astro-cid-nutgwbr7>2. Брокер MQTT (посредник)</th> <td data-astro-cid-nutgwbr7>Внешняя программа публикует JSON-сообщения в брокер MQTT (Mosquitto). Интеграция MQTT подписывается на эти топики и обновляет сущности — или запускает автоматизации напрямую через MQTT-триггеры.</td> <td data-astro-cid-nutgwbr7>Внешние приложения и Docker-контейнеры, работающие вне ядра Home Assistant, например Frigate NVR.</td> </tr><tr data-astro-cid-nutgwbr7> <th scope="row" data-astro-cid-nutgwbr7>3. REST / WebSocket API</th> <td data-astro-cid-nutgwbr7>Скрипт аутентифицируется долгоживущим токеном доступа и вызывает POST /api/events/&lt;event_type&gt; (или команду fire_event по WebSocket), чтобы передать событие прямо в шину с origin: remote.</td> <td data-astro-cid-nutgwbr7>Свои скрипты, вебхуки или сторонние серверы, передающие кастомные сигналы без создания сущностей.</td> </tr><tr data-astro-cid-nutgwbr7> <th scope="row" data-astro-cid-nutgwbr7>4. Внутренняя Python-интеграция</th> <td data-astro-cid-nutgwbr7>Кастомные компоненты внутри ядра вызывают hass.bus.async_fire() напрямую на Python.</td> <td data-astro-cid-nutgwbr7>Нативные Python-интеграции — современные гайдлайны и здесь предпочитают сущности-события «сырым» событиям шины.</td> </tr> </tbody> </table> </div> <p class="bus-note muted" data-astro-cid-nutgwbr7>Четыре механизма — значит, четыре вещи, которые нужно выучить, и четыре места для отладки; а на пути по умолчанию между источником и шиной стоит сущность и машина состояний.</p> <h2 class="vs-h2" data-astro-cid-nutgwbr7>Как делает holai: одна шина, на которой говорит всё</h2> <p class="vs-pos" data-astro-cid-nutgwbr7>У holai ровно одна внутренняя шина событий, и вся платформа делит её:</p> <div class="bus-cards" data-astro-cid-nutgwbr7> <div class="bus-card glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Публикация — один вызов из любого плагина</h3> <p data-astro-cid-nutgwbr7>Каждый плагин — tuya, zigbee, zwave, matter, mqtt, cameras, orbit — публикует события через ctx.publish(type, payload). Типы событий объявляются в манифесте плагина, поэтому панель автодополняет их ещё до того, как по шине пройдёт хоть одно событие.</p> </div><div class="bus-card glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Подписка — сценарии реагируют за миллисекунды</h3> <p data-astro-cid-nutgwbr7>Движок сценариев сидит на принимающей стороне (ctx.on). Триггер типа event срабатывает в момент прохождения подходящего события — без опроса и без ожидания тика. Обнаружение камерой превращается во включённый свет за миллисекунды.</p> </div><div class="bus-card glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Фильтрация — совпадения по payload, без YAML</h3> <p data-astro-cid-nutgwbr7>Триггер несёт необязательные matches по путям payload (должны выполняться все, операторы &gt; &lt; &gt;= &lt;= == !=), плюс проверки устройств и временные окна. Поля подставляются в действия шаблоном: «Кто-то у {{camera}}».</p> </div><div class="bus-card glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Разветвление — сценарий публикует ответ</h3> <p data-astro-cid-nutgwbr7>Действие event пишет обратно в шину, поэтому один сценарий-«маршрутизатор» может кормить множество потребителей — нового подписчика добавляете позже, не трогая проводку датчика.</p> </div><div class="bus-card glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Циклы невозможны</h3> <p data-astro-cid-nutgwbr7>Проверка циклов при сохранении обходит граф событий и отклоняет проводку, замыкающую цикл; в рантайме каждое опубликованное событие несёт свою родословную (lineage) и отвергается, если должно вернуться в собственный триггер.</p> </div> </div> <h2 class="vs-h2" data-astro-cid-nutgwbr7>Одна и та же задача, бок о бок</h2> <div class="vs-table-wrap glass" data-astro-cid-nutgwbr7> <table class="vs-table" data-astro-cid-nutgwbr7> <thead data-astro-cid-nutgwbr7> <tr data-astro-cid-nutgwbr7><th data-astro-cid-nutgwbr7>Home Assistant</th><th class="vs-col-holai" data-astro-cid-nutgwbr7>holai</th></tr> </thead> <tbody data-astro-cid-nutgwbr7> <tr data-astro-cid-nutgwbr7> <td data-astro-cid-nutgwbr7>Сначала сущности: источники обновляют сущности, ядро публикует за них state_changed</td> <td class="vs-col-holai" data-astro-cid-nutgwbr7>Сначала шина: источники публикуют типизированные события; состояние устройств живёт в плагинах устройств</td> </tr><tr data-astro-cid-nutgwbr7> <td data-astro-cid-nutgwbr7>Внешним программам нужен MQTT-посредник или токен API</td> <td class="vs-col-holai" data-astro-cid-nutgwbr7>MQTT по-прежнему работает — плагин mqtt переливает трафик брокера в события mqtt.device на шине</td> </tr><tr data-astro-cid-nutgwbr7> <td data-astro-cid-nutgwbr7>Кастомные события через REST/WebSocket требуют долгоживущий токен и origin: remote</td> <td class="vs-col-holai" data-astro-cid-nutgwbr7>Кастомное событие — это плагин (или сценарий, публикующий ответ) — один вызов, без танцев с токенами</td> </tr><tr data-astro-cid-nutgwbr7> <td data-astro-cid-nutgwbr7>«Сырые» события шины из Python-интеграций современными гайдлайнами не поощряются</td> <td class="vs-col-holai" data-astro-cid-nutgwbr7>Событийная проводка — основной, документированный паттерн; сценарии построены вокруг него</td> </tr><tr data-astro-cid-nutgwbr7> <td data-astro-cid-nutgwbr7>Триггеры автоматизаций в YAML; зацикленная цепочка автоматизаций — ваша забота</td> <td class="vs-col-holai" data-astro-cid-nutgwbr7>Подписка — выпадающий список в редакторе сценариев; защита от циклов встроена</td> </tr> </tbody> </table> </div> <h2 class="vs-h2" data-astro-cid-nutgwbr7>Тот же паттерн работает в промышленной автоматизации</h2> <p class="vs-pos" data-astro-cid-nutgwbr7>Сценарии + шина событий — не только приём для умного дома: это классический паттерн «движок правил поверх pub/sub», на котором стоит промышленная автоматизация: датчик или станок публикует событие, проверки (guards) решают, реально ли оно, упорядоченная каскадная цепочка действует, результат объявляется и записывается в журнал.</p><p class="vs-pos" data-astro-cid-nutgwbr7>Семантика, которую поставляет holai, напрямую ложится на цех или небольшое производство: триггеры-условия срабатывают на ПЕРЕХОД (показание должно покинуть пороговую зону и вернуться, прежде чем сработать снова — никакой «бури алармов» от дребезжащего датчика), forSeconds требует времени удержания («выше 30° в течение 2 минут»), cooldownSeconds разрежает повторы, каскады продолжаются после сбоя шага (одиночное офлайн-устройство не блокирует остальные), каждое срабатывание записывается (lastFiredAt, firedCount, lastError) и уходит пушем на телефоны — а цепочки событий не могут зациклиться.</p><p class="vs-pos" data-astro-cid-nutgwbr7>Поэтому тот же хаб, что приглушает свет в гостиной, может следить за производственным этажом: пороги температуры, события состояния станков от MQTT-PLC, каскады «уведомить оператора» — лёгкий слой мониторинга в духе SCADA с голосовым управлением, на железе, которое принадлежит вам. Для сертифицированных систем безопасности остаются специализированные ПЛК; для мониторинга и уведомлений holai готов.</p> <h2 class="vs-h2" id="faq" data-astro-cid-nutgwbr7>FAQ</h2> <div class="vs-faq" data-astro-cid-nutgwbr7> <div class="vs-qa glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Что такое шина событий в умном доме?</h3> <p data-astro-cid-nutgwbr7>Внутренний канал сообщений: программы публикуют типизированные события (с payload), другие программы подписываются и реагируют. holai держит одну шину на весь дом — её делят все плагины и движок сценариев.</p> </div><div class="vs-qa glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Нужен ли в holai MQTT, как в Home Assistant?</h3> <p data-astro-cid-nutgwbr7>Только если ваши устройства говорят по MQTT. Zigbee2MQTT, Z-Wave JS UI и универсальный плагин MQTT уже переливают свой трафик на шину событий holai (события zigbee.device, zwave.device, mqtt.device), поэтому сценарии могут на них срабатывать — без вашей ручной подводки брокера к автоматизациям.</p> </div><div class="vs-qa glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Может ли сценарий реагировать на другой сценарий?</h3> <p data-astro-cid-nutgwbr7>Да — сценарий может опубликовать событие обратно в шину, и сценарии с event-триггерами подхватывают его мгновенно. Циклы невозможны: проверка циклов при сохранении отклоняет закольцованную проводку, а метки родословной в рантайме не дают событию вернуться в собственный триггер.</p> </div><div class="vs-qa glass" data-astro-cid-nutgwbr7> <h3 data-astro-cid-nutgwbr7>Это правда подходит для промышленной автоматизации?</h3> <p data-astro-cid-nutgwbr7>Строительные блоки — те же, что в промышленных системах: события pub/sub, правила с переходами, временем удержания и выдержкой (cooldown), упорядоченные каскады, переживающие сбой шага, и полный аудит каждого срабатывания. Для алармов, проверок и уведомления оператора на небольшом объекте хаб holai работает как лёгкий слой мониторинга и автоматизации — для сертифицированных систем безопасности остаются специализированные ПЛК.</p> </div> </div> <div class="vs-cta" data-astro-cid-nutgwbr7> <a class="btn btn-mint" href="/ru/docs/plugins/scenarios/" data-astro-cid-nutgwbr7>Читать документацию по сценариям</a> </div> <p class="cross-row mono" data-astro-cid-nutgwbr7> <a href="/ru/vs/home-assistant/" data-astro-cid-nutgwbr7>Ещё сомневаетесь? Смотрите сравнение бок о бок →</a> <a href="/ru/migrate-from-home-assistant/" data-astro-cid-nutgwbr7>Приходите из Home Assistant? Руководство по переезду →</a> <a href="/ru/alternatives/" data-astro-cid-nutgwbr7>Взвешиваете другие варианты? Обзор альтернатив 2026 →</a> </p> </div> </section> <footer class="final" id="cta" data-astro-cid-ooukawm3> <div class="container final-inner" data-astro-cid-ooukawm3> <h2 class="h2" data-astro-cid-ooukawm3>Заберите контроль над умным домом обратно</h2> <p class="muted final-text" data-astro-cid-ooukawm3>Разверните holai прямо сейчас: одна команда установки, ноль облачных аккаунтов — и ваши данные остаются дома.</p> <div class="os-switch os-switch-bottom" role="group" aria-label="Terminal" data-astro-cid-ooukawm3> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ooukawm3>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ooukawm3>PowerShell</button> </div> <div class="copyfield" id="copyfield-bottom" data-astro-cid-ooukawm3> <span class="dollar" id="os-prompt-bottom" aria-hidden="true" data-astro-cid-ooukawm3>$</span> <code id="install-cmd-bottom" data-astro-cid-ooukawm3>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn-bottom" type="button" aria-label="Скопировать команду установки holai в буфер обмена" data-label="Копировать" data-copied="Скопировано!" data-copied-status="Скопировано! Вставьте команду в терминал, чтобы развернуть holai." data-astro-cid-ooukawm3> Копировать </button> </div> <p class="copy-status" id="copy-status-bottom" role="status" data-astro-cid-ooukawm3></p> <div class="repo glass" data-astro-cid-ooukawm3> <div class="repo-meta" data-astro-cid-ooukawm3> <span class="repo-name" data-astro-cid-ooukawm3><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-ooukawm3> holai-org/holai</span> <span class="repo-stars" id="stars-count" data-stars-label="звёзд" data-astro-cid-ooukawm3>2 звёзд</span> </div> <div class="repo-actions" data-astro-cid-ooukawm3> <a class="btn btn-mint" href="https://github.com/holai-org/holai/stargazers" target="_blank" rel="noopener" aria-label="Поставить звезду репозиторию holai на GitHub" data-astro-cid-ooukawm3> Поставьте звезду на GitHub ⭐ </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/fork" target="_blank" rel="noopener" aria-label="Сделать форк репозитория holai на GitHub" data-astro-cid-ooukawm3> Форк </a> <a class="btn btn-ghost" href="/ru/docs/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3> Документация </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Скачать Android-приложение holai (.apk) из GitHub Releases" data-astro-cid-ooukawm3> Android APK ⤓ </a> <a class="btn btn-ghost" href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Открыть веб-клиент holai (PWA) на client.holai.org" data-astro-cid-ooukawm3> Веб-клиент ↗ </a> </div> <p class="client-soon" data-astro-cid-ooukawm3>Google Play и F-Droid — скоро</p> </div> <nav class="foot-links" aria-label="Footer" data-astro-cid-ooukawm3> <a href="/ru/vs/home-assistant/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>holai vs Home Assistant</a> <a href="/ru/vs/event-bus/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>Event bus: HA vs holai</a> <a href="/ru/vs/home-assistant-yellow/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>HA Yellow discontinued</a> <a href="/ru/vs/home-assistant-voice/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>HA voice alternatives</a> <a href="/ru/vs/home-assistant-dashboard/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>HA dashboard alternatives</a> <a href="/ru/home-assistant-not-working/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>HA not working? Fixes</a> <a href="/ru/alternatives/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>Alternatives</a> <a href="/ru/migrate-from-home-assistant/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>Migrate from Home Assistant</a> <a href="/ru/docs/" aria-label="Прочитать документацию holai" data-astro-cid-ooukawm3>Docs</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Посмотреть исходный код holai на GitHub" data-astro-cid-ooukawm3>GitHub</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Присоединяйтесь к Discord-сообществу holai" data-astro-cid-ooukawm3>Discord</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Открыть Discussions holai на GitHub" data-astro-cid-ooukawm3>Discussions</a> <a href="/ru/privacy/" aria-label="Прочитать политику конфиденциальности holai" data-astro-cid-ooukawm3>Privacy Policy</a> </nav> <p class="muted copyright" data-astro-cid-ooukawm3>© 2026 holai. Ваши данные остаются дома. Обновлено: декабрь 2026 года.</p> </div> </footer><script type="module" src="/_astro/FooterCTA.astro_astro_type_script_index_0_lang.YuWduXP6.js"></script> </main> </body> </html>

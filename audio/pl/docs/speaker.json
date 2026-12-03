@@ -1,0 +1,48 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 838.124,
+  "title": "Głośnik inteligentny — Raspberry Pi + ReSpeaker",
+  "slug": "speaker",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 30.476
+    },
+    {
+      "id": "c3",
+      "start": 176.727
+    },
+    {
+      "id": "c4",
+      "start": 222.53
+    },
+    {
+      "id": "c5",
+      "start": 248.366
+    },
+    {
+      "id": "c6",
+      "start": 266.679
+    },
+    {
+      "id": "c7",
+      "start": 361.149
+    },
+    {
+      "id": "c8",
+      "start": 453.339
+    },
+    {
+      "id": "c9",
+      "start": 641.086
+    }
+  ]
+}

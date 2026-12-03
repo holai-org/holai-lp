@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>mqtt — apparaten via de MQTT-broker — holai docs</title><meta name="description" content="Een kant-en-klaar plugin die generieke MQTT-apparaten verbindt met holai (DIY-lampen, stopcontacten, rolluiken, ventilatoren, thermostaten, sloten, sensoren en meters waarvan de fi"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="mqtt — apparaten via de MQTT-broker — holai docs"><meta property="og:description" content="Een kant-en-klaar plugin die generieke MQTT-apparaten verbindt met holai (DIY-lampen, stopcontacten, rolluiken, ventilatoren, thermostaten, sloten, sensoren en meters waarvan de fi"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/plugins/mqtt/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/plugins/mqtt/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/mqtt/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/mqtt/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/mqtt/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/mqtt/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/mqtt/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/mqtt/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/mqtt/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/mqtt/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/plugins/mqtt/#doc","name":"mqtt — apparaten via de MQTT-broker","url":"https://holai.org/nl/docs/plugins/mqtt/","description":"Een kant-en-klaar plugin die generieke MQTT-apparaten verbindt met holai (DIY-lampen, stopcontacten, rolluiken, ventilatoren, thermostaten, sloten, sensoren en meters waarvan de fi","inLanguage":"nl","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/plugins/mqtt/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/nl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"mqtt — apparaten via de MQTT-broker","item":"https://holai.org/nl/docs/plugins/mqtt/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/plugins/mqtt/#audio","name":"Luister naar deze pagina — mqtt — apparaten via de MQTT-broker","description":"Een kant-en-klaar plugin die generieke MQTT-apparaten verbindt met holai (DIY-lampen, stopcontacten, rolluiken, ventilatoren, thermostaten, sloten, sensoren en meters waarvan de fi","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/plugins/mqtt.webm","duration":"PT762S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/plugins/mqtt/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="mqtt — apparaten via de MQTT-broker" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/matter/" class data-astro-cid-hcr6y5nv>matter — Matter-apparaten via de Matter Server-controller</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/mqtt/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>mqtt — apparaten via de MQTT-broker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/zigbee/" class data-astro-cid-hcr6y5nv>zigbee — apparaten via Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/zwave/" class data-astro-cid-hcr6y5nv>zwave — Z-Wave-apparaten via Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/mqtt/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/mqtt/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/mqtt/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/mqtt/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/mqtt/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/mqtt/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins/mqtt/" data-astro-cid-hcr6y5nv>mqtt — apparaten via de MQTT-broker</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/plugins/mqtt.webm" data-manifest="/audio/nl/docs/plugins/mqtt.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;mqtt — apparaten via de MQTT-broker&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Eén huis, één broker&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Hoe het werkt&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Installatie&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Beheerpagina (/pui/mqtt)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Historie en grafieken&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;De mqtt-tool&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Testen&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Problemen oplossen&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>mqtt — apparaten via de MQTT-broker</h1>
+<p>Een kant-en-klaar plugin die <strong>generieke MQTT-apparaten</strong> verbindt met
+holai (DIY-lampen, stopcontacten, rolluiken, ventilatoren, thermostaten,
+sloten, sensoren en meters waarvan de firmware al MQTT spreekt). Geen
+gateway ertussen: de plugin is zelf de MQTT-client — hij abonneert op de
+hele broker, houdt de live status bij van de apparaten in zijn
+<strong>apparatenregister</strong>, zet gesproken opdrachten om in gepubliceerde
+payloads en ontdekt nieuwe apparaattopics onderweg. Inbegrepen: een
+opdracht-mapper met metingen in echte eenheden, beschikbaarheidsvolging,
+statuspolling en 5-minuten historie.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool</td>
+<td><code>mqtt</code> (rol <code>kid</code>; scopes <code>devices:mqtt:read</code> / <code>devices:mqtt:write</code>)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Register-editor, paneel gevonden topics, apparatenraster met schakelaars/schuifregelaars/sensoren, hernoemen, historiegrafieken, runtime-widgets</td>
+</tr>
+<tr>
+<td>Instellingen</td>
+<td>MQTT-broker-URL, gebruikersnaam/wachtwoord</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>db-rijen <code>plugin-mqtt-*</code> (<code>config</code>, <code>devices</code>, <code>aliases</code>, <code>hist-…</code>) — geen bestanden op schijf</td>
+</tr>
+<tr>
+<td>Externe diensten</td>
+<td>Een <strong>MQTT-broker</strong> (de plugin levert een <code>mosquitto</code>-sidecar mee) — degradeert met hints wanneer die ontbreekt</td>
+</tr>
+</tbody></table>
+<h2 id="eén-huis-één-broker">Eén huis, één broker</h2>
+<p>Dit is een <strong>integratie op huisniveau</strong>: elk geregistreerd apparaat is
+zichtbaar voor iedereen die de rol-/scope-controle van de tool passeert.
+Apparaatnamen zijn die uit het register (de hernoemknop bewaart een
+lokale alias waarop de spraakassistent matcht — de broker wordt daarbij
+niet aangepast).</p>
+<h2 id="hoe-het-werkt">Hoe het werkt</h2>
+<ul>
+<li><strong>Register in plaats van gateway.</strong> Een kale broker kondigt niets aan,
+dus de apparatenlijst leeft in de db (<code>plugin-mqtt-devices</code>). Elk
+entry beschrijft één apparaat:<ul>
+<li><code>name</code> — hoe jij en de assistent het noemen;</li>
+<li><code>stateTopic</code> — waar het apparaat zijn status publiceert (verplicht);</li>
+<li><code>commandTopic</code> — waar opdrachten worden gepubliceerd (optioneel —
+een read-only sensor heeft er geen nodig);</li>
+<li><code>availTopic</code> — optioneel beschikbaarheidstopic
+(<code>online</code>/<code>offline</code>, plat of <code>{&quot;state&quot;:…}</code>);</li>
+<li><code>format</code> — <code>json</code> (standaard; een kale <code>true</code>/<code>false</code>/getal kan ook
+en belandt op de state-key) of <code>plain</code> (tekst/getal);</li>
+<li><code>keys</code> — JSON-key-overschrijvingen (<code>state</code>, <code>brightness</code>,
+<code>position</code>, <code>color</code>, <code>color_temp</code>, <code>setpoint</code> — standaard de
+simpele namen, de setpoint default is <code>target_temperature</code>);</li>
+<li><code>onPayload</code> / <code>offPayload</code> — eigen ON/OFF-payloads voor
+<code>plain</code>-apparaten (standaard <code>ON</code>/<code>OFF</code>);</li>
+<li><code>brightnessMax</code> — de helderheidsschaal van het apparaat (standaard
+255; zet 100 voor procent-apparaten);</li>
+<li><code>colorTempRange</code> — optioneel mireds-bereik <code>[min, max]</code>
+(standaard 153–500 als de gezien waarden mireds zijn; bij
+procentapparaten gaat het percentage er zo doorheen).</li>
+</ul>
+</li>
+<li><strong>Eén MQTT-verbinding</strong> abonneert op <code>#</code> (broker-internals <code>$SYS…</code>
+worden genegeerd). Elk bericht op het state-topic van een
+geregistreerd apparaat wordt geparsed en samengevoegd met de
+live-status in het geheugen — leesacties raken het netwerk nooit en
+spraakantwoorden blijven direct. De apparatenlijst zelf komt uit het
+register en overleeft een dode broker.</li>
+<li><strong>Bediening</strong> publiceert op het command-topic van het apparaat. De
+ON/OFF-waarden volgen uit de laatst gezien status (<code>ON</code>/<code>OFF</code>,
+booleans, <code>1</code>/<code>0</code>); helderheid vertaalt het gesproken percentage naar
+de apparaatschaal, kleurtemperatuur naar mireds (bij
+procentapparaten blijft het percentage), kleur wordt gepubliceerd als
+<code>{h,s,v}</code>, rolluiken nemen <code>position</code>, de thermostaat-setpoint wordt
+op halve graden afgerond en begrensd op 5–40 °C. Na de publicatie
+wacht de plugin (tot ~2 s) tot het state-topic de verandering
+weerspiegelt. Een apparaat dat nooit status heeft gerapporteerd
+belooft geen opdrachten (eerlijk); de admin-actie <code>publish</code> schrijft
+elk willekeurig topic/payload voor alles wat de mapper niet kent.</li>
+<li><strong>Beschikbaarheid</strong>: apparaten met een <code>availTopic</code> tonen hun echte
+onlinestatus; alles anders telt als online (de plugin verzint nooit
+„offline”).</li>
+<li><strong>Ontdekking</strong>: elk niet-geregistreerd topic waarvan de JSON-payload
+herkenbare apparaatkeys draagt (<code>state</code>, <code>brightness</code>, <code>position</code>,
+<code>color</code>, <code>color_temp</code>, <code>temperature</code>, <code>humidity</code>, <code>battery</code>, <code>power</code>,
+<code>energy</code>, <code>voltage</code>, <code>current</code>, <code>illuminance</code>, <code>pressure</code>, <code>contact</code>,
+<code>motion</code>, …) belandt in een ontdekkingsbuffer (de 50 meest recente
+topics) met een voorbeeldpayload, een voorgestelde naam en
+opdrachttopic. Hij voedt het paneel „Gevonden topics” op de
+pluginpagina en de admin-actie <code>learn</code>.</li>
+<li><strong>Verversingslus</strong>: elke 60 s houdt de plugin de MQTT-verbinding in
+leven (de client herverbindt zelf); elke 5 minuten gaan de verse
+numerische metingen van alle apparaten de historie in; dagelijkse
+opruiming na 370 dagen. Alles wat holai verandert publiceert
+<code>mqtt.device</code> op de eventbus.</li>
+</ul>
+<h2 id="installatie">Installatie</h2>
+<ol>
+<li><strong>Installeer de plugin</strong> (map <code>server/plugins/mqtt/</code>; herstart de
+core zodat de loader hem oppikt). De plugin levert een optioneel
+compose-sidecar-bestand (<code>docker-compose.yml</code>) met <strong>mosquitto</strong>;
+de installer merged het in de stack. Draait er al een broker als
+service <code>mosquitto</code> in de stack, dan smelten de definities samen —
+houd er precies één over. Indien nodig:
+<code>docker compose up -d mosquitto</code>.</li>
+<li><strong>Richt je apparaten op de broker</strong> (firmware-instellingen) en laat
+ze hun status-JSON op een state-topic publiceren.</li>
+<li><strong>Registreer de apparaten</strong>: houd het paneel „Gevonden topics” op de
+pluginpagina in de gaten — <strong>Toevoegen</strong> opent de editor
+voorgevuld (naam en opdrachttopic voorgesteld), pas aan en sla op.
+Of <strong>Apparaat toevoegen</strong> en vul de topics handmatig.</li>
+<li><strong>Configureer de plugin</strong> op zijn pagina: broker-URL (binnen het
+compose-netwerk is de standaard <code>mqtt://mosquitto:1883</code> al goed) en
+eventuele broker-credentials; druk op <strong>Testen</strong>.</li>
+<li>Zonder bereikbare broker laadt de apparatenlijst alsnog uit het
+register; alleen bediening/publicatie heeft de verbinding nodig en
+antwoordt anders met bruikbare hints.</li>
+</ol>
+<p>Een broker ergens anders (Raspberry Pi, NAS, …) is net zo goed — de
+plugin heeft alleen de URL en de credentials nodig.</p>
+<h2 id="beheerpagina-pui-mqtt">Beheerpagina (<code>#/pui/mqtt</code>)</h2>
+<ul>
+<li><strong>Verbinding</strong> — broker-URL, gebruikersnaam/wachtwoord (wachtwoord
+write-only), <strong>Testen</strong> (verbindt en telt de registerapparaten),
+<strong>Verwijderen</strong> (het apparatenregister blijft).</li>
+<li><strong>Gevonden topics</strong> — elk niet-geregistreerd topic dat op
+apparaatstatus lijkt, met de laatste payload en een <strong>Toevoegen</strong>-
+knop die de voorgevulde editor opent; ververs- en maak-leeg-knoppen.</li>
+<li><strong>Apparaten</strong> — een raster van kaarten (filterveld + „offline tonen”):
+een echte aan/uit-schakelaar voor elk schakelbaar apparaat,
+helderheids- en kleurtemperatuurregelaars, rolluikpositie + open/
+dicht, slot vergrendelen/ontgrendelen, thermostaat ±1°, live
+metingen (temperatuur, luchtvochtigheid, vermogen, energie,
+verlichtingssterkte, luchtdruk, batterij, …) als kaartregels, een
+eigenschappendetailweergave per apparaat en een algemene verversing;
+auto-verversing elke 15 s. Klik op de kaartnaam om het apparaat te
+hernoemen (✓ slaat de alias op, ✕/Esc annuleert; leeg zet terug op
+de registernaam). De ✎-knop opent de <strong>apparaateditor</strong> (topics,
+payloadformaat, payloads, schalen), ✕ haalt het apparaat uit het
+register. Het grafiek-icoon van een kaart opent de <strong>historiegrafiek</strong>
+(hieronder).</li>
+</ul>
+<h2 id="historie-en-grafieken">Historie en grafieken</h2>
+<p>Elke <strong>5 minuten</strong> bemonstert de plugin de verse numerische
+eigenschappen van elk apparaat in de centrale db — één store-rij per
+apparaat en dag, opgeruimd na <strong>370 dagen</strong> (een jaar grafieken). Het
+grafiek-icoon opent een modal voor dat apparaat: elke numerieke
+eigenschap als reeks, vooraf ingestelde perioden (7 d / 30 d / 3 / 6 /
+12 maanden) of een eigen bereik, automatische of vaste bucketing. Voor
+<code>power</code> integreert de grafiek de buckets tot energie (<code>kWh</code>-periodetotaal,
+gestippelde cumulatieve lijn); voor meters (<code>energy</code>, al in kWh) telt hij
+de verschillen op en verdraagt hij meterresets; voor gewone sensoren
+toont hij de gemiddelde reeks met min/gem/max.</p>
+<p>Historieroute: <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>.</p>
+<h2 id="de-mqtt-tool">De <code>mqtt</code>-tool</h2>
+<p><code>POST /api/v1/tools/mqtt</code> (rollen <code>user+</code>; gasten kunnen de tool niet
+gebruiken — zoals in holai&#39;s andere apparaatscopes hebben kid-tokens de
+door de admin toegekende scope nodig):</p>
+<table>
+<thead>
+<tr>
+<th>actie</th>
+<th>argumenten</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td>optioneel <code>query</code></td>
+<td>het register met type, onlinestatus, laatste status en de ondersteunde opdrachten (op naam gefilterd)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, optioneel <code>reading</code> (<code>temperature</code>/<code>humidity</code>/<code>illuminance</code>/<code>pressure</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>leest de metingen van één apparaat en antwoordt in gewone woorden — „wat is de temperatuur in de keuken?”; waarden worden in echte eenheden uitgesproken (°C/%, lx, hPa, V/A/W/kWh — apparaten rapporteren echte eenheden, zonder schaling)</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, optioneel <code>value</code></td>
+<td>schakelt een apparaat op (fuzzy gematchte) naam: <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color_temp</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>position</code> (0–100, rolluiken), <code>temp</code> (°C, thermostaat), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>volledige details incl. topics, payloadformaat en key-mapping</td>
+</tr>
+<tr>
+<td><code>learn</code></td>
+<td>—</td>
+<td>de ontdekkingsbuffer: niet-geregistreerde topics die op apparaatstatus lijken (alleen admin)</td>
+</tr>
+<tr>
+<td><code>publish</code></td>
+<td><code>topic</code>, <code>payload</code></td>
+<td>ruwe publicatie voor alles wat de mapper niet kent — firmware-eigen payloads, herstartopdrachten, … (alleen admin; tekst die op booleans/getallen lijkt wordt geconverteerd)</td>
+</tr>
+</tbody></table>
+<p>De typische agentflow: <code>devices {query:&quot;slaapkamer&quot;}</code> → <code>control {device:&quot;slaapkamer lamp&quot;, command:&quot;off&quot;}. Ambigue namen geven de dichtstbijzijnde opties in de foutmelding zodat de verbale vervolgvraag werkt. Voor metingen volstaat </code>value {device:&quot;keuken&quot;}` — de antwoordtekst
+is wat de assistent uitspreekt.</p>
+<h2 id="routes-backend-van-de-pluginpagina">Routes (backend van de pluginpagina)</h2>
+<table>
+<thead>
+<tr>
+<th>Methode/Pad</th>
+<th>Rol</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td>gemaskeerde config + verbindingsstatus + tellers</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td><code>{url, username, password}</code> opslaan — leeg <code>password</code> houdt het opgeslagen; herverbindt</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td>opgeslagen verbinding verwijderen (het register blijft)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/test</code></td>
+<td>admin</td>
+<td>verbindingsprobe</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/discover</code></td>
+<td>admin</td>
+<td>de ontdekkingsbuffer</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/discover</code></td>
+<td>admin</td>
+<td>buffer legen</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/devices</code></td>
+<td>user</td>
+<td>register met laatste status</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/device</code></td>
+<td>admin</td>
+<td>apparaatdefinitie toevoegen (gevalideerd)</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/device/:id</code></td>
+<td>admin</td>
+<td>apparaatdefinitie wijzigen</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/device/:id</code></td>
+<td>admin</td>
+<td>uit het register halen</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/device/:id</code></td>
+<td>user</td>
+<td>details incl. topics en ruwe definitie</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/device/:id/history</code></td>
+<td>user</td>
+<td>grafiekreeksen</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/control</code></td>
+<td>user</td>
+<td>bediening <code>{device, command, value?}</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/device/:id/name</code></td>
+<td>user</td>
+<td>lokale alias zetten/verwijderen</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/refresh</code></td>
+<td>user</td>
+<td>MQTT-client herverbinden</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/publish</code></td>
+<td>admin</td>
+<td>ruwe publicatie <code>{topic, payload}</code></td>
+</tr>
+</tbody></table>
+<h2 id="testen">Testen</h2>
+<p><code>server/tests/mqtt.js</code> draait volledig offline tegen een <strong>nep-
+MQTT-client</strong> (<code>node tests/mqtt.js</code>): het controleert de register-CRUD
+en -validatie, de topic-routing (status-samenvoeging, kale scalars,
+plain-payloads, beschikbaarheid, uitsluiting van echo&#39;s en
+opdrachtttopics, <code>$SYS</code>-filter), de ontdekkingsbuffer met suggesties,
+de opdrachtmapping voor lampen/stopcontacten/booleans/rolluiken/
+thermostaten/sloten (incl. schaalinferentie, mireds vs. percentage,
+HSV-payloads), fuzzy naamherkenning met suggesties, de
+<code>value</code>-uitspraak (meertalige woordenlijsten, en/ru), de ruwe actie
+<code>publish</code>, configuratieroutes (gemaskeerd wachtwoord, write-only),
+historie-sampling + aggregatie + grafiekroute en de rolcontrole.</p>
+<h2 id="problemen-oplossen">Problemen oplossen</h2>
+<ul>
+<li><strong><code>MQTT broker unreachable</code></strong> — verkeerde URL of mosquitto draait
+niet: <code>docker compose up -d mosquitto</code>. Binnen het compose-netwerk
+heet de broker <code>mosquitto:1883</code> — niet <code>localhost</code>.</li>
+<li><strong>Niets bij Gevonden topics</strong> — de payload moet een JSON-object zijn
+met minstens één herkende apparaatkey (debugwaarden, app-heartbeats
+en <code>$SYS</code>-internals worden genegeerd); registreer het apparaat
+handmatig via <strong>Apparaat toevoegen</strong>.</li>
+<li><strong>Een apparaat antwoordt „not reported state yet”</strong> — JSON-apparaten
+halen hun ON/OFF-waarden uit de laatst gezien status: wacht op het
+eerste statusbericht (of stuur er een) voor het bedienen.</li>
+<li><strong>Een apparaat antwoordt „command not available”</strong> — zijn status
+heeft die mogelijkheid nooit getoond (bijv. een pure sensor): de
+actie <code>publish</code> schrijft elk topic/payload dat het apparaat accepteert.</li>
+<li><strong>Helderheid schiet voorbij</strong> — het apparaat gebruikt vermoedelijk
+een procentuele schaal: zet <code>brightnessMax: 100</code> in de editor.</li>
+<li><strong>Apparaat toont offline terwijl het werkt</strong> — het ingestelde
+beschikbaarheidstopic wordt niet gevoed (of zegt iets anders dan
+<code>online</code>/<code>true</code>); maak het veld in de editor leeg.</li>
+<li><strong>De apparatenlijst is leeg na een herstart</strong> — het register leeft in
+de db en overleeft herstarts; ontbreekt de rij, voeg de apparaten
+dan opnieuw toe (de ontdekkingsbuffer helpt).</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: december 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>← Muziekbibliotheek (Music Assistant</a> <a class="btn btn-mint" href="/nl/docs/plugins/obsidian/" data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het h →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

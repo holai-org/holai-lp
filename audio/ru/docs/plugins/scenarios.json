@@ -1,0 +1,48 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 940.856,
+  "title": "scenarios — автоматизации дома по условиям устройств",
+  "slug": "plugins/scenarios",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 60.643
+    },
+    {
+      "id": "c3",
+      "start": 196.758
+    },
+    {
+      "id": "c4",
+      "start": 246.571
+    },
+    {
+      "id": "c5",
+      "start": 590.209
+    },
+    {
+      "id": "c6",
+      "start": 685.393
+    },
+    {
+      "id": "c7",
+      "start": 857.536
+    },
+    {
+      "id": "c8",
+      "start": 863.05
+    },
+    {
+      "id": "c9",
+      "start": 899.872
+    }
+  ]
+}

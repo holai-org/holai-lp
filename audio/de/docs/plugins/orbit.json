@@ -1,0 +1,40 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 351.44,
+  "title": "orbit — Ort, Uhrzeit und dein Tag",
+  "slug": "plugins/orbit",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 52.256
+    },
+    {
+      "id": "c3",
+      "start": 75.959
+    },
+    {
+      "id": "c4",
+      "start": 207.444
+    },
+    {
+      "id": "c5",
+      "start": 224.191
+    },
+    {
+      "id": "c6",
+      "start": 296.674
+    },
+    {
+      "id": "c7",
+      "start": 320.216
+    }
+  ]
+}

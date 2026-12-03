@@ -1,0 +1,36 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 269.798,
+  "title": "googledocs — агент пишет в Google Docs & Sheets",
+  "slug": "plugins/google_docs",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 21.335
+    },
+    {
+      "id": "c3",
+      "start": 92.519
+    },
+    {
+      "id": "c4",
+      "start": 169.483
+    },
+    {
+      "id": "c5",
+      "start": 210.958
+    },
+    {
+      "id": "c6",
+      "start": 251.268
+    }
+  ]
+}

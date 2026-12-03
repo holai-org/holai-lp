@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>matter — dispositivos Matter a través del controlador Matter Server — holai docs</title><meta name="description" content="Un plugin listo para usar que conecta los dispositivos Matter (luces, enchufes, interruptores de pared, persianas/cortinas, ventiladores, termostatos, cerraduras, sirenas y cada se"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="matter — dispositivos Matter a través del controlador Matter Server — holai docs"><meta property="og:description" content="Un plugin listo para usar que conecta los dispositivos Matter (luces, enchufes, interruptores de pared, persianas/cortinas, ventiladores, termostatos, cerraduras, sirenas y cada se"><meta property="og:type" content="article"><meta property="og:url" content="/es/docs/plugins/matter/"><meta property="og:locale" content="es_ES"><link rel="canonical" href="/es/docs/plugins/matter/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/matter/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/matter/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/matter/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/matter/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/matter/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/matter/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/matter/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/matter/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/es/docs/plugins/matter/#doc","name":"matter — dispositivos Matter a través del controlador Matter Server","url":"https://holai.org/es/docs/plugins/matter/","description":"Un plugin listo para usar que conecta los dispositivos Matter (luces, enchufes, interruptores de pared, persianas/cortinas, ventiladores, termostatos, cerraduras, sirenas y cada se","inLanguage":"es","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/es/docs/plugins/matter/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/es/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/es/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/es/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"matter — dispositivos Matter a través del controlador Matter Server","item":"https://holai.org/es/docs/plugins/matter/"}]},{"@type":"AudioObject","@id":"https://holai.org/es/docs/plugins/matter/#audio","name":"Escucha esta página — matter — dispositivos Matter a través del controlador Matter Server","description":"Un plugin listo para usar que conecta los dispositivos Matter (luces, enchufes, interruptores de pared, persianas/cortinas, ventiladores, termostatos, cerraduras, sirenas y cada se","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/es/docs/plugins/matter.webm","duration":"PT962S","inLanguage":"es","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/es/docs/plugins/matter/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="matter — dispositivos Matter a través del controlador Matter Server" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/es/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/es/docs/" class data-astro-cid-hcr6y5nv>Documentación de holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/getting-started/" class data-astro-cid-hcr6y5nv>Primeros pasos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/architecture/" class data-astro-cid-hcr6y5nv>Arquitectura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>El agente y el idioma de respuesta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/api/" class data-astro-cid-hcr6y5nv>Referencia de la API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel de administración</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/deployment/" class data-astro-cid-hcr6y5nv>Despliegue</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/hub/" class data-astro-cid-hcr6y5nv>Acceso remoto mediante un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/client/" class data-astro-cid-hcr6y5nv>El cliente (app Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/speaker/" class data-astro-cid-hcr6y5nv>Altavoz inteligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Desarrollo de plugins holai (contrato de la API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — copias zip para recuperación ante desastres y su deshacer</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detección de objetos RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acciones en apps SaaS online</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — aprovisionamiento de dispositivos desde el navegador</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — el agente escribe en Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — iluminación de habitaciones</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/matter/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>matter — dispositivos Matter a través del controlador Matter Server</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/mqtt/" class data-astro-cid-hcr6y5nv>mqtt — dispositivos por el broker MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento del hogar («segundo cerebro»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día entero</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatizaciones del hogar por condiciones de dispositivos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — dispositivos del ecosistema Tuya</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zigbee/" class data-astro-cid-hcr6y5nv>zigbee — dispositivos Zigbee vía Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zwave/" class data-astro-cid-hcr6y5nv>zwave — dispositivos Z-Wave vía Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/matter/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/matter/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><strong data-astro-cid-hcr6y5nv>ES</strong><a href="/de/docs/plugins/matter/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/matter/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/matter/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/matter/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copiar" data-copied-label="¡Copiado!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/es/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins/matter/" data-astro-cid-hcr6y5nv>matter — dispositivos Matter a través del controlador Matter Server</a>  </nav> <div class="audioplayer glass" data-ap data-lang="es" data-audio-src="/audio/es/docs/plugins/matter.webm" data-manifest="/audio/es/docs/plugins/matter.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;matter — dispositivos Matter a través del controlador Matter Server&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Una casa, un controlador&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Cómo funciona&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Instalación&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Página de admin (/pui/matter)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Historial y gráficos&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;La herramienta matter&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Tests&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Resolución de problemas&quot;}]" data-labels="{&quot;title&quot;:&quot;Escucha esta página&quot;,&quot;play&quot;:&quot;Reproducir la versión de audio&quot;,&quot;pause&quot;:&quot;Pausar la versión de audio&quot;,&quot;back15&quot;:&quot;Ir atrás 15 segundos&quot;,&quot;fwd15&quot;:&quot;Avanzar 15 segundos&quot;,&quot;speed&quot;:&quot;Velocidad&quot;,&quot;chapters&quot;:&quot;Capítulos&quot;,&quot;linkMoment&quot;:&quot;Copiar enlace a este momento&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;,&quot;loading&quot;:&quot;Cargando el audio…&quot;,&quot;fail&quot;:&quot;La versión de audio no está disponible ahora.&quot;,&quot;progressAria&quot;:&quot;Barra de progreso del audio&quot;,&quot;qWord&quot;:&quot;Pregunta:&quot;,&quot;aWord&quot;:&quot;Respuesta:&quot;,&quot;chIntro&quot;:&quot;Sobre holai&quot;,&quot;chHero&quot;:&quot;En breve&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Escucha esta página</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barra de progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Ir atrás 15 segundos" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Reproducir la versión de audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avanzar 15 segundos" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Velocidad</span> <select data-ap-speed aria-label="Velocidad" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copiar enlace a este momento" title="Copiar enlace a este momento" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Capítulos</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>matter — dispositivos Matter a través del controlador Matter Server</h1>
+<p>Un plugin listo para usar que conecta los <strong>dispositivos Matter</strong>
+(luces, enchufes, interruptores de pared, persianas/cortinas,
+ventiladores, termostatos, cerraduras, sirenas y cada sensor que
+haya en el tejido: tanto dispositivos Matter nativos como todo lo que
+los puentes llevan al tejido) a holai. El cerebro de la integración
+es el <strong><a href="https://github.com/matter-js/python-matter-server">Matter
+Server</a></strong> (el
+demonio controlador Matter certificado de la Open Home Foundation):
+empareja los dispositivos en su propio tejido y expone una <strong>API
+WebSocket</strong> documentada oficialmente en el puerto 5580
+(<code>start_listening</code> como volcado de nodos, eventos de atributos que
+empuja el servidor, escrituras <code>device_command</code> / <code>write_attribute</code>,
+emparejamiento por código <code>commission_with_code</code>). A bordo: una
+caché de dispositivos del volcado de nodos, estados en vivo por
+eventos, un mapeador de comandos con las escalas reales de Matter,
+emparejamiento por código, un sondeo de estados y un historial de 5
+minutos.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Herramienta</td>
+<td><code>matter</code> (rol <code>kid</code>; scopes <code>devices:matter:read</code> / <code>devices:matter:write</code>)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Rejilla de dispositivos con interruptores/deslizadores/sensores, renombrado, emparejamiento por código, gráficos de historial, tarjetas widget</td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td>URL WebSocket del controlador Matter Server</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>filas de db <code>plugin-matter-*</code> (<code>config</code>, <code>aliases</code>, <code>hist-…</code>) — sin ficheros en disco</td>
+</tr>
+<tr>
+<td>Servicios externos</td>
+<td>El controlador <strong>Matter Server</strong> (el plugin trae su sidecar de compose) + una red Matter alcanzable (mDNS, IPv6) — degradación con pistas cuando faltan</td>
+</tr>
+</tbody></table>
+<h2 id="una-casa-un-controlador">Una casa, un controlador</h2>
+<p>Es una integración <strong>a nivel de casa</strong>: cada endpoint del tejido del
+controlador es visible para quien pase la comprobación de rol/scope.
+Los nombres de dispositivo son los que el dispositivo (o su puente)
+lleva en <code>nodeLabel</code> — el botón renombrar guarda un alias local con
+el que coincide el asistente de voz, sin tocar el tejido.</p>
+<h2 id="cómo-funciona">Cómo funciona</h2>
+<ul>
+<li><strong>Config: <code>url</code></strong> vive en <code>ctx.sqlStore</code>; la variable de entorno
+<code>MATTER_SERVER_URL</code> sirve como valor por defecto (gana el store).
+URL por defecto <code>ws://host.docker.internal:5580/ws</code> — ahí publica
+su WebSocket el sidecar incluido (Docker Desktop resuelve el host
+de serie; en un host Linux añade
+<code>extra_hosts: [&quot;host.docker.internal:host-gateway&quot;]</code> al servicio
+core o ejecuta el controlador en la red del proyecto y usa
+<code>ws://matter-server:5580/ws</code>).</li>
+<li><strong>Una conexión WebSocket.</strong> Al conectar, el controlador responde
+con su información (id de tejido, versión de esquema y SDK);
+<code>start_listening</code> vuelca una vez todos los nodos emparejados y
+desde ese momento el controlador empuja eventos en vivo:
+<code>attribute_updated</code> (<code>[nodo, &quot;endpoint/cluster/atributo&quot;, valor]</code>),
+<code>node_added</code> / <code>node_updated</code> / <code>node_removed</code>, <code>endpoint_removed</code>.
+Las lecturas nunca tocan la red y las respuestas de voz son
+instantáneas.</li>
+<li><strong>Los endpoints son dispositivos.</strong> Cada endpoint con un tipo de
+dispositivo real (luces 0x0100…, enchufes, interruptores,
+cerradura, persianas, termostato, ventilador, sensores, sensor
+eléctrico …) se convierte en un dispositivo holai con la dirección
+<code>nodo:endpoint</code> — un interruptor de dos pulsadores son dos
+dispositivos, sin números de enchufe. Los endpoints raíz /
+agregador / nodo puenteado y los puramente utilitarios se
+saltan. Los nombres vienen de <code>nodeLabel</code> (los dispositivos
+puenteados llevan el suyo en BridgedDeviceBasicInformation), con
+respaldo en el nombre de producto y <code>nodo N endpoint E</code>.</li>
+<li><strong>El control</strong> envía lo que Matter habla nativamente:
+<code>device_command</code> On/Off/Toggle (OnOff), MoveToLevelWithOnOff
+(brillo, nivel 0–254), MoveToHueAndSaturation + una escritura de
+nivel (color desde el HSV hablado; tono/saturación en la escala
+0–254), MoveToColorTemperature (temperatura de color en mireds,
+acotada al rango físico de la lámpara), una escritura
+<code>write_attribute</code> de TargetPositionLiftPercent100ths (persianas —
+Matter cuenta 0 = abierto, 10000 = cerrado; el plugin convierte el
+0–100 % &quot;abierto&quot; hablado), UpOrOpen/DownOrClose, una escritura de
+PercentSetting (velocidad del ventilador: las palabras
+low/medium/high o un porcentaje), escrituras de consigna Occupied
+de calefacción/refrigeración (°C × 100, elegidas según el
+SystemMode del termostato), una escritura de SystemMode
+(heat/cool/auto/off …), Lock/Unlock (cerradura). Tras la escritura
+el plugin espera (hasta ~2,5 s) el eco del atributo reportado —
+los dispositivos informan de forma asíncrona, así que la escritura
+queda confirmada antes de responder.</li>
+<li><strong>Las lecturas llegan en unidades reales.</strong> El plugin convierte las
+escalas de Matter: temperatura y humedad × 100 → °C/%, presión
+(kPa × 10) → hPa, iluminancia (codificación log10) → lx,
+potencia/corriente/voltaje (mW/mA/mV) → W/A/V, energía (mWh) →
+kWh, batería (0–200) → %, posiciones de persiana a «porcentaje
+abierto». La acción hablada <code>value</code> clasifica las lecturas por su
+clave semántica, así que los ids numéricos de clusters de Matter
+nunca se asoman.</li>
+<li><strong>Disponibilidad</strong>: el flag <code>available</code> del controlador es el
+estado real en línea del dispositivo; los nodos sin él cuentan
+como en línea (el plugin nunca inventa «offline»).</li>
+<li><strong>Emparejamiento</strong>: en Matter la dirección es la inversa de la
+ventana de radio — <strong>el código lo muestra el dispositivo</strong>. <code>pair</code>
+envía <code>commission_with_code</code> con la cadena QR (<code>MT:…</code>) o el código
+manual de emparejamiento de un dispositivo en modo emparejamiento;
+el descubrimiento es solo por red (el sidecar no tiene
+Bluetooth). Tras el emparejamiento se actualiza el volcado de
+nodos y los nuevos endpoints aparecen en la rejilla.</li>
+<li><strong>Bucle de refresco</strong>: cada 60 s el plugin mantiene vivo el
+WebSocket (reconexión automática tras una caída, y de nuevo
+<code>start_listening</code> al reconectar); cada 5 minutos las lecturas
+numéricas frescas de todos los dispositivos van al historial;
+poda diaria tras 370 días. Todo lo que cambia holai publica
+<code>matter.device</code> en el bus de eventos.</li>
+</ul>
+<h2 id="instalación">Instalación</h2>
+<ol>
+<li><strong>Instala el plugin</strong> (carpeta local <code>server/plugins/matter/</code>;
+reinicia el core para que el cargador lo recoja). El plugin trae
+un fichero de sidecar de compose (<code>docker-compose.yml</code>) con el
+controlador <strong>Matter Server</strong>; el instalador lo fusiona en la
+pila principal. El controlador necesita acceso real de red para
+mDNS: el servicio incluido corre con <code>network_mode: host</code> (la
+recomendación oficial — en Docker Desktop activa antes su
+función de host networking). Arranca:
+<code>docker compose up -d matter-server</code>. El tejido (claves de
+emparejamiento) vive en un volumen Docker — inclúyelo en las
+copias de seguridad.</li>
+<li><strong>Empareja dispositivos en el tejido del controlador.</strong> Pulsa el
+botón de emparejamiento del dispositivo y lee su código
+(pegatina QR / pantalla «emparejar» de su propia app) o — para
+dispositivos ya emparejados a otro controlador — haz que ese
+controlador abra una ventana de emparejamiento («compartir» el
+dispositivo) y pega el código mostrado. Introduce el código en
+la página del plugin (<strong>Emparejar dispositivo</strong>) — el
+controlador hace el resto.</li>
+<li><strong>Da a los dispositivos nombres de habitación</strong> («luz de
+cocina») — el nombre viaja al <code>nodeLabel</code>, que es lo que lee el
+plugin (renombrar en la app del dispositivo o en el frontend del
+puente también vale).</li>
+<li><strong>Apunta la página del plugin al controlador</strong>:
+<code>ws://host.docker.internal:5580/ws</code> ya es correcto para el
+sidecar incluido; pulsa <strong>Probar</strong>.</li>
+<li>Sin un controlador alcanzable todo degrada a pistas accionables
+con el paso que falta exacto, en vez de fallar.</li>
+</ol>
+<h2 id="página-de-admin-pui-matter">Página de admin (<code>#/pui/matter</code>)</h2>
+<ul>
+<li><strong>Conexión</strong> — URL del controlador, <strong>Probar</strong> (conecta, vuelca el
+tejido y cuenta los dispositivos), <strong>Eliminar</strong>.</li>
+<li><strong>Añadir dispositivos nuevos</strong> — un campo de código de
+emparejamiento + botón: el controlador empareja el dispositivo
+por red; los nuevos endpoints aparecen en la rejilla de abajo
+(renomíbralos ahí).</li>
+<li><strong>Dispositivos</strong> — una rejilla de tarjetas (campo de filtro +
+«mostrar offline»): un interruptor real on/off para cada
+dispositivo conmutable, un deslizador de brillo en reguladores,
+posición de persiana + abrir/cerrar, cerradura, ±1° de
+termostato, lecturas de sensores en vivo (temperatura, humedad,
+potencia, energía, iluminancia, presión, batería, …) como líneas
+de tarjeta, una vista detallada de propiedades por dispositivo y
+un refresco global; auto-refresco cada 15 s. Un clic en el nombre
+de la tarjeta renombra el dispositivo en línea (✓ guarda el alias
+local, ✕/Esc cancela; vacío restaura el nombre del tejido) — el
+alias es aquello con lo que coinciden el asistente de voz y la
+búsqueda. El icono de gráfico de la tarjeta abre el
+<strong>historial</strong> (abajo).</li>
+</ul>
+<h2 id="historial-y-gráficos">Historial y gráficos</h2>
+<p>Cada <strong>5 minutos</strong>, el plugin muestrea las propiedades numéricas
+frescas de cada dispositivo en la base central — una fila por
+dispositivo y día, podada tras <strong>370 días</strong> (un año de gráficos). El
+icono de gráfico abre una ventana para ese dispositivo: cualquier
+propiedad numérica como serie, periodos predefinidos (7 d / 30 d /
+3 / 6 / 12 meses) o un rango propio, bucketing automático o fijo.
+Para <code>power</code> el gráfico integra los buckets en energía (total del
+periodo en <code>kWh</code>, línea acumulativa punteada); para contadores
+(<code>energy</code>, ya en kWh) suma los deltas a través de los reinicios;
+para sensores simples muestra la serie promediada con min/avg/max.</p>
+<p>Ruta de historial: <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>.</p>
+<h2 id="la-herramienta-matter">La herramienta <code>matter</code></h2>
+<p><code>POST /api/v1/tools/matter</code> (roles <code>user+</code>; los invitados no pueden —
+como en los otros scopes de dispositivos de holai, los tokens kid
+necesitan el grant de scope del admin):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>argumentos</th>
+<th>efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td><code>query</code> opcional</td>
+<td>lista de dispositivos con tipo, estado en línea y último status (filtrada por nombre si se da <code>query</code>)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, <code>reading</code> opcional (<code>temperature</code>/<code>humidity</code>/<code>illuminance</code>/<code>pressure</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>lee las lecturas de sensores de un dispositivo y responde en palabras — preguntas como «qué temperatura hace en la cocina?»; las lecturas se dicen en unidades reales (°C/%, lx, hPa, V/A/W/kWh — el plugin convierte las escalas de Matter). La temperatura ambiente de un termostato responde a «temperatura»</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, <code>value</code> opcional</td>
+<td>conmuta un dispositivo por nombre (con coincidencia difusa): <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>color_temp</code> (kelvin), <code>position</code> (0–100, persianas), <code>speed</code> (<code>low</code>/<code>medium</code>/<code>high</code> o un porcentaje), <code>temp</code> (°C, termostato), <code>mode</code> (heat/cool/auto/off …), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>detalle completo incluida la lista cruda de atributos (<code>dpCodes</code> con cluster, atributo, valor y la ruta <code>endpoint/cluster/atributo</code>)</td>
+</tr>
+<tr>
+<td><code>pair</code></td>
+<td><code>code</code> (solo admin)</td>
+<td>empareja un dispositivo desde su código de emparejamiento (cadena QR <code>MT:…</code> o el código manual); descubrimiento solo por red</td>
+</tr>
+<tr>
+<td><code>dp</code></td>
+<td><code>device</code>, <code>dpCode</code>, <code>dpValue</code> (solo admin)</td>
+<td>escritura cruda de atributo <code>&quot;&lt;endpoint&gt;/&lt;cluster&gt;/&lt;atributo&gt;&quot;</code> para lo que el mapeador no cubre</td>
+</tr>
+</tbody></table>
+<p>El flujo típico del agente: <code>devices {query:&quot;dormitorio&quot;}</code> →
+<code>control {device:&quot;luz del dormitorio&quot;, command:&quot;off&quot;}</code>. Los nombres
+ambiguos devuelven los nombres de dispositivo más cercanos en el
+error para que el reintento de voz funcione. Para preguntas de
+sensores basta <code>value {device:&quot;cocina&quot;}</code> — el texto de la respuesta
+es lo que pronuncia el asistente.</p>
+<p>Matter no tiene almacén de escenas del lado del controlador — las
+escenas viven en los ecosistemas controladores (las apps del
+teléfono), así que la herramienta no tiene acciones scenes/trigger.</p>
+<h2 id="rutas-backend-de-la-página-del-plugin">Rutas (backend de la página del plugin)</h2>
+<table>
+<thead>
+<tr>
+<th>Método/Ruta</th>
+<th>Rol</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>config + estado de conexión + info del controlador/tejido</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>guarda <code>{url}</code> — reconecta</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>borra la config guardada</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/test</code></td>
+<td>admin</td>
+<td>sonda de conexión: número de dispositivos + tejido + versión del SDK</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/devices</code></td>
+<td>user</td>
+<td>lista de dispositivos con el último status</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/device/:id</code></td>
+<td>user</td>
+<td>detalles incl. la lista cruda de atributos</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/device/:id/history</code></td>
+<td>user</td>
+<td>series de gráficos</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/control</code></td>
+<td>user</td>
+<td>comando mapeado <code>{device, command, value?}</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/matter/device/:id/name</code></td>
+<td>user</td>
+<td>guarda/elimina el alias local</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/refresh</code></td>
+<td>user</td>
+<td>reconecta el cliente y vuelve a volcar el tejido</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/pair</code></td>
+<td>admin</td>
+<td><code>{code}</code> empareja un dispositivo</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/device/:id/commands</code></td>
+<td>admin</td>
+<td>escritura cruda de atributo <code>{path: &quot;cluster/atributo&quot;, value}</code> en el endpoint del dispositivo</td>
+</tr>
+</tbody></table>
+<h2 id="tests">Tests</h2>
+<p><code>server/tests/matter.js</code> corre completamente offline contra un
+<strong>cliente WebSocket falso</strong> que interpreta al controlador (responde
+a cada comando de la API y puede empujar eventos de atributo):
+<code>node tests/matter.js</code>. Verifica el flujo de conexión (info del
+servidor, volcado <code>start_listening</code>), el modelo endpoint→dispositivo
+(puentes, nodos individuales, endpoints utilitarios saltados,
+nombres), las claves de estado semánticas con todas las
+conversiones de unidades, las actualizaciones en vivo por eventos
+(atributo/nodo/endpoint), el mapeo de comandos para reguladores/
+interruptores/enchufes/persianas/ventiladores/termostatos/
+cerraduras (incl. HSV, kelvin, la escala invertida de persiana y el
+escalado de consignas), la coincidencia difusa de nombres con
+sugerencias, las frases de <code>value</code> (listas de palabras
+multilingües, en/ru), el emparejamiento (solo admin, código de red),
+las rutas de config, muestreo + agregación de historial + la ruta
+de gráfico y el control de roles.</p>
+<h2 id="resolución-de-problemas">Resolución de problemas</h2>
+<ul>
+<li><strong><code>controller unreachable</code></strong> — URL errónea o el sidecar no está
+arrancado: <code>docker compose up -d matter-server</code>. Dentro de Docker
+Desktop <code>ws://host.docker.internal:5580/ws</code> ya es correcto; en un
+host Linux añade al servicio core la asignación host-gateway para
+<code>host.docker.internal</code> (o corre el controlador en la red del
+proyecto y usa <code>ws://matter-server:5580/ws</code>).</li>
+<li><strong>El emparejamiento falla</strong> — el dispositivo no está en modo de
+emparejamiento (pulsa de nuevo su botón), el código está mal
+escrito o el camino de red al dispositivo está roto: Matter
+necesita mDNS + IPv6 en la LAN; los logs del controlador dicen de
+qué lado está el fallo.</li>
+<li><strong>Test OK pero ningún dispositivo</strong> — el tejido aún no tiene
+dispositivos emparejados: emparéjalos (ver Instalación) y pulsa
+<strong>Refrescar</strong>.</li>
+<li><strong>Un dispositivo responde «command not available»</strong> — sus clusters
+no ofrecen una escritura coincidente (p. ej. un sensor puro): la
+acción <code>dp</code> escribe cualquier atributo crudo que el dispositivo
+acepte (la vista de propiedades enumera las rutas).</li>
+<li><strong>Un dispositivo está offline justo tras el emparejamiento</strong> — los
+dispositivos a pila duermen; el controlador los marca disponibles
+cuando vuelven a informar. Sin señal de disponibilidad el plugin
+cuenta los dispositivos como en línea.</li>
+<li><strong>El código de emparejamiento ya está usado</strong> — un dispositivo
+sostiene un número limitado de tejidos; libera uno en la app del
+dispositivo (o en la lista de tejidos del controlador) e
+inténtalo de nuevo.</li>
+<li><strong>Los dispositivos nuevos no aparecen</strong> — pulsa <strong>Refrescar</strong>
+(revuelca el tejido) o espera al siguiente tick de warmup.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Actualizado: diciembre de 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/es/docs/plugins/manage_light/" data-astro-cid-hcr6y5nv>← manage_light — iluminación de habi</a> <a class="btn btn-mint" href="/es/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assist →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

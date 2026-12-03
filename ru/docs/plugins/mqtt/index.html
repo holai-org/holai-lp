@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>mqtt — устройства через MQTT-брокер — holai docs</title><meta name="description" content="Готовый плагин, который подключает к holai произвольные MQTT-устройства (DIY-свет, розетки, шторы, вентиляторы, термостаты, замки, датчики и счётчики, чья прошивка уже говорит по M"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="mqtt — устройства через MQTT-брокер — holai docs"><meta property="og:description" content="Готовый плагин, который подключает к holai произвольные MQTT-устройства (DIY-свет, розетки, шторы, вентиляторы, термостаты, замки, датчики и счётчики, чья прошивка уже говорит по M"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/plugins/mqtt/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/plugins/mqtt/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/mqtt/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/mqtt/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/mqtt/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/mqtt/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/mqtt/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/mqtt/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/mqtt/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/mqtt/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/plugins/mqtt/#doc","name":"mqtt — устройства через MQTT-брокер","url":"https://holai.org/ru/docs/plugins/mqtt/","description":"Готовый плагин, который подключает к holai произвольные MQTT-устройства (DIY-свет, розетки, шторы, вентиляторы, термостаты, замки, датчики и счётчики, чья прошивка уже говорит по M","inLanguage":"ru","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/plugins/mqtt/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/ru/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"mqtt — устройства через MQTT-брокер","item":"https://holai.org/ru/docs/plugins/mqtt/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/plugins/mqtt/#audio","name":"Слушайте страницу — mqtt — устройства через MQTT-брокер","description":"Готовый плагин, который подключает к holai произвольные MQTT-устройства (DIY-свет, розетки, шторы, вентиляторы, термостаты, замки, датчики и счётчики, чья прошивка уже говорит по M","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/plugins/mqtt.webm","duration":"PT744S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/plugins/mqtt/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="mqtt — устройства через MQTT-брокер" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/matter/" class data-astro-cid-hcr6y5nv>matter — устройства Matter через контроллер Matter Server</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/mqtt/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>mqtt — устройства через MQTT-брокер</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/zigbee/" class data-astro-cid-hcr6y5nv>zigbee — Zigbee-устройства через Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/zwave/" class data-astro-cid-hcr6y5nv>zwave — Z-Wave-устройства через Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/mqtt/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/plugins/mqtt/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/mqtt/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/mqtt/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/mqtt/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/mqtt/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins/mqtt/" data-astro-cid-hcr6y5nv>mqtt — устройства через MQTT-брокер</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/plugins/mqtt.webm" data-manifest="/audio/ru/docs/plugins/mqtt.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;mqtt — устройства через MQTT-брокер&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Один дом — один брокер&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Как это работает&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Установка&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Страница администратора (/pui/mqtt)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;История и графики&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Инструмент mqtt&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Тестирование&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Устранение неполадок&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>mqtt — устройства через MQTT-брокер</h1>
+<p>Готовый плагин, который подключает к holai <strong>произвольные MQTT-устройства</strong>
+(DIY-свет, розетки, шторы, вентиляторы, термостаты, замки, датчики и
+счётчики, чья прошивка уже говорит по MQTT). Посредника нет: сам плагин
+является MQTT-клиентом — он подписывается на весь брокер, держит живое
+состояние устройств из <strong>реестра устройств</strong>, превращает голосовые команды
+в публикуемые payload&#39;ы и на лету находит новые темы устройств. Внутри —
+маппер команд с показаниями датчиков в реальных единицах, отслеживание
+доступности, опрос состояния и 5-минутная запись истории.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Инструмент</td>
+<td><code>mqtt</code> (роль <code>kid</code>; скоупы <code>devices:mqtt:read</code> / <code>devices:mqtt:write</code>)</td>
+</tr>
+<tr>
+<td>Дашборд</td>
+<td>Редактор реестра устройств, панель найденных топиков, сетка устройств с переключателями/ползунками/датчиками, переименование, графики истории, runtime-виджеты</td>
+</tr>
+<tr>
+<td>Настройки</td>
+<td>URL MQTT-брокера, имя пользователя/пароль</td>
+</tr>
+<tr>
+<td>Состояние</td>
+<td>строки db <code>plugin-mqtt-*</code> (<code>config</code>, <code>devices</code>, <code>aliases</code>, <code>hist-…</code>) — файлов на диске нет</td>
+</tr>
+<tr>
+<td>Внешние сервисы</td>
+<td><strong>MQTT-брокер</strong> (плагин кладёт рядом сайдкар <code>mosquitto</code>) — при его отсутствии всё деградирует с подсказками</td>
+</tr>
+</tbody></table>
+<h2 id="один-дом-один-брокер">Один дом — один брокер</h2>
+<p>Это <strong>домашний уровень интеграции</strong>: каждое зарегистрированное устройство
+видно всем, кто прошёл проверку роли/скоупа инструмента. Имена устройств —
+те, что вы дали в реестре (кнопка переименования хранит локальный псевдоним,
+по которому голосовой ассистент и ищет устройство, брокер при этом не
+трогается).</p>
+<h2 id="как-это-работает">Как это работает</h2>
+<ul>
+<li><strong>Реестр вместо шлюза.</strong> «Голый» брокер ничего не анонсирует, поэтому
+список устройств живёт в db (<code>plugin-mqtt-devices</code>). Каждая запись
+описывает одно устройство:<ul>
+<li><code>name</code> — как его зовёте вы и ассистент;</li>
+<li><code>stateTopic</code> — где устройство публикует состояние (обязателен);</li>
+<li><code>commandTopic</code> — куда публикуются команды (необязателен —
+читающему датчику он не нужен);</li>
+<li><code>availTopic</code> — необязательный топик доступности
+(<code>online</code>/<code>offline</code>, строкой или <code>{&quot;state&quot;:…}</code>);</li>
+<li><code>format</code> — <code>json</code> (по умолчанию; голое <code>true</code>/<code>false</code>/число тоже
+работает и ложится в ключ состояния) или <code>plain</code>
+(текст/число);</li>
+<li><code>keys</code> — переопределение JSON-ключей (<code>state</code>, <code>brightness</code>,
+<code>position</code>, <code>color</code>, <code>color_temp</code>, <code>setpoint</code> — по умолчанию простые
+имена, сетпоинт по умолчанию <code>target_temperature</code>);</li>
+<li><code>onPayload</code> / <code>offPayload</code> — свои payload&#39;ы ON/OFF для <code>plain</code>
+устройств (по умолчанию <code>ON</code>/<code>OFF</code>);</li>
+<li><code>brightnessMax</code> — шкала яркости устройства (по умолчанию 255;
+для процентных устройств ставьте 100);</li>
+<li><code>colorTempRange</code> — необязательный диапазон миред <code>[мин, макс]</code>
+(по умолчанию 153–500, если виденные значения — миреды, иначе
+проценты как есть).</li>
+</ul>
+</li>
+<li><strong>Одно MQTT-подключение</strong> подписано на <code>#</code> (внутренние темы брокера
+<code>$SYS…</code> игнорируются). Каждое сообщение на state-топике
+зарегистрированного устройства разбирается и сливается в живое
+состояние в памяти — чтения не ходят в сеть, голосовые ответы
+мгновенные. Сам список устройств берётся из реестра и переживает
+недоступного брокера.</li>
+<li><strong>Управление</strong> публикует в командный топик устройства. Значения ON/OFF
+выводятся из последнего виденного состояния (<code>ON</code>/<code>OFF</code>, булевы,
+<code>1</code>/<code>0</code>); яркость переводит проценты в шкалу устройства, цветовая
+температура — в миреды (или проценты для процентных устройств), цвет
+публикуется как <code>{h,s,v}</code>, шторы принимают <code>position</code>, сетпоинт
+термостата с шагом в полградуса ограничен диапазоном 5–40 °C. После
+публикации плагин ждёт (до ~2 с), пока state-топик отразит изменение.
+Устройство, ещё ни разу не приславшее состояние, не обещает никаких
+команд (честно), а админское действие <code>publish</code> пишет любой топик и
+payload на случай, если маппер чего-то не знает.</li>
+<li><strong>Доступность</strong>: устройства с <code>availTopic</code> показывают реальное
+состояние онлайн; остальные считаются онлайн (плагин не выдумывает
+«офлайн»).</li>
+<li><strong>Поиск устройств</strong>: любая незарегистрированная тема, чей JSON-payload
+несёт узнаваемые ключи устройства (<code>state</code>, <code>brightness</code>, <code>position</code>,
+<code>color</code>, <code>color_temp</code>, <code>temperature</code>, <code>humidity</code>, <code>battery</code>, <code>power</code>,
+<code>energy</code>, <code>voltage</code>, <code>current</code>, <code>illuminance</code>, <code>pressure</code>, <code>contact</code>,
+<code>motion</code>, …), попадает в буфер поиска (50 последних тем) с примером
+payload, предложенным именем и командным топиком. Буфер питает панель
+«Найденные топики» на странице плагина и админское действие <code>learn</code>.</li>
+<li><strong>Цикл обновления</strong>: каждые 60 с плагин следит, чтобы MQTT-подключение
+жило (клиент сам переподключается); каждые 5 минут свежие числовые
+показания всех устройств пишутся в историю; ежедневная обрезка после
+370 дней. Всё, что изменил holai, публикует <code>mqtt.device</code> в шину событий.</li>
+</ul>
+<h2 id="установка">Установка</h2>
+<ol>
+<li><strong>Установите плагин</strong> (папка <code>server/plugins/mqtt/</code>; перезапустите
+ядро, чтобы загрузчик его подхватил). Плагин кладёт опциональный
+compose-сайдкар (<code>docker-compose.yml</code>) с <strong>mosquitto</strong>; установщик
+подмешивает его в общий стек. Если в стеке брокер под сервисом
+<code>mosquitto</code> уже есть, описания сольются — оставьте ровно одно.
+При необходимости: <code>docker compose up -d mosquitto</code>.</li>
+<li><strong>Направьте устройства на брокер</strong> (в настройках их прошивки) и
+пусть публикуют JSON-состояние в свой state-топик.</li>
+<li><strong>Зарегистрируйте устройства</strong>: следите за панелью «Найденные
+топики» на странице плагина — кнопка <strong>Добавить</strong> открывает редактор
+с готовыми именем и командным топиком, поправьте и сохраните. Либо
+кнопка <strong>Добавить устройство</strong> и темы вручную.</li>
+<li><strong>Настройте плагин</strong> на его странице: URL брокера (внутри compose-сети
+<code>mqtt://mosquitto:1883</code> уже правильный по умолчанию) и опциональные
+учётные данные; нажмите <strong>Проверить</strong>.</li>
+<li>Без доступного брокера список устройств всё равно читается из
+реестра; управлению и публикации нужна связь — при её отсутствии
+ответы содержат точную подсказку.</li>
+</ol>
+<p>Брокер на другом устройстве (Raspberry Pi, NAS, …) — equally fine,
+плагину нужны только URL и учётные данные.</p>
+<h2 id="страница-администратора-pui-mqtt">Страница администратора (<code>#/pui/mqtt</code>)</h2>
+<ul>
+<li><strong>Подключение</strong> — URL брокера, имя пользователя/пароль (пароль только
+на запись), <strong>Проверить</strong> (подключается и считает устройства реестра),
+<strong>Удалить</strong> (реестр сохраняется).</li>
+<li><strong>Найденные топики</strong> — каждая незарегистрированная тема, похожая на
+состояние устройства, с последним payload и кнопкой <strong>Добавить</strong>,
+открывающей заполненный редактор; кнопки обновления и очистки.</li>
+<li><strong>Устройства</strong> — сетка карточек (фильтр + «показывать офлайн»):
+настоящий выключатель для каждого переключаемого устройства, ползунки
+яркости и цветовой температуры, позиция штор + открыть/закрыть,
+замок/открыть, термостат ±1°, живые показания датчиков (температура,
+влажность, мощность, энергия, освещённость, давление, батарея, …)
+строчками на карточке, детали свойств по устройству и общее
+обновление; автообновление каждые 15 с. Клик по имени переименовывает
+устройство (✓ сохраняет псевдоним, ✕/Esc отменяет; пусто — вернуть
+имя из реестра). Кнопка ✎ открывает <strong>редактор устройства</strong> (топики,
+формат payload, свои payload&#39;ы, шкалы), ✕ убирает устройство из
+реестра. Иконка графика открывает <strong>график истории</strong> (ниже).</li>
+</ul>
+<h2 id="история-и-графики">История и графики</h2>
+<p>Каждые <strong>5 минут</strong> плагин записывает свежие числовые свойства всех
+устройств в центральную db — одна строка на устройство и день, чистка
+после <strong>370 дней</strong> (год графиков). Иконка графика на карточке открывает
+модал по устройству: любое числовое свойство как ряд, готовые периоды
+(7 д / 30 д / 3 / 6 / 12 месяцев) или свой диапазон, авто или фикс
+интервал. Для <code>power</code> график интегрирует бакеты в энергию (сумма за
+период в <code>кВт·ч</code>, пунктирная накопительная линия); для счётчиков
+(<code>energy</code>, уже в кВт·ч) суммирует дельты, переживая сбросы счётчика;
+для обычных датчиков — усреднённый ряд с мин/сред/макс.</p>
+<p>Маршрут истории: <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>.</p>
+<h2 id="инструмент-mqtt">Инструмент <code>mqtt</code></h2>
+<p><code>POST /api/v1/tools/mqtt</code> (роли <code>user+</code>; гости инструментом пользоваться
+не могут — как и в остальных домашних скоупах, kid-токены требуют
+админской выдачи скоупа):</p>
+<table>
+<thead>
+<tr>
+<th>действие</th>
+<th>аргументы</th>
+<th>что делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td>опционально <code>query</code></td>
+<td>реестр с типом, онлайн-состоянием, последним статусом и поддерживаемыми командами (фильтр по имени)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, опционально <code>reading</code> (<code>temperature</code>/<code>humidity</code>/<code>illuminance</code>/<code>pressure</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>читает показания одного устройства и отвечает живой фразой — «какая температура на кухне?»; показания произносятся в реальных единицах (°C/%, lx, гПа, В/А/Вт/кВт·ч — устройства присылают реальные единицы, без масштабирования)</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, опционально <code>value</code></td>
+<td>переключает устройство по (нечётко сопоставленному) имени: <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color_temp</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>position</code> (0–100, шторы), <code>temp</code> (°C, термостат), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>полные детали устройства, включая топики, формат payload и карту ключей</td>
+</tr>
+<tr>
+<td><code>learn</code></td>
+<td>—</td>
+<td>буфер поиска: незарегистрированные темы, похожие на состояние устройства (только админ)</td>
+</tr>
+<tr>
+<td><code>publish</code></td>
+<td><code>topic</code>, <code>payload</code></td>
+<td>публикация «как есть» для всего, чего маппер не знает — фирменные payload прошивки, команды перезапуска, … (только админ; строки-булевы/числа приводятся к типу)</td>
+</tr>
+</tbody></table>
+<p>Типичный ход агента: <code>devices {query:&quot;спальня&quot;}</code> → <code>control {device:&quot;свет в спальне&quot;, command:&quot;off&quot;}</code>. Неоднозначные имена
+возвращают ближайшие имена в ошибке, чтобы голосовой уточняющий вопрос
+сработал. Для показаний достаточно <code>value {device:&quot;кухня&quot;}</code> — текст
+ответа и произносит ассистент.</p>
+<h2 id="маршруты-бэкенд-страницы-плагина">Маршруты (бэкенд страницы плагина)</h2>
+<table>
+<thead>
+<tr>
+<th>Метод/Путь</th>
+<th>Роль</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td>замаскированный конфиг + состояние связи + счётчики реестра/поиска</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td>сохранить <code>{url, username, password}</code> — пустой <code>password</code> оставляет старый; переподключение</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/config</code></td>
+<td>admin</td>
+<td>удалить сохранённое подключение (реестр остаётся)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/test</code></td>
+<td>admin</td>
+<td>проба подключения</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/discover</code></td>
+<td>admin</td>
+<td>буфер поиска</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/discover</code></td>
+<td>admin</td>
+<td>очистить буфер поиска</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/devices</code></td>
+<td>user</td>
+<td>реестр с последним статусом</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/device</code></td>
+<td>admin</td>
+<td>добавить описание устройства (с валидацией)</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/device/:id</code></td>
+<td>admin</td>
+<td>изменить описание</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/mqtt/device/:id</code></td>
+<td>admin</td>
+<td>убрать из реестра</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/device/:id</code></td>
+<td>user</td>
+<td>детали, включая топики и исходное описание</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/mqtt/device/:id/history</code></td>
+<td>user</td>
+<td>ряды для графиков</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/control</code></td>
+<td>user</td>
+<td>управление <code>{device, command, value?}</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/mqtt/device/:id/name</code></td>
+<td>user</td>
+<td>сохранить/снять локальный псевдоним</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/refresh</code></td>
+<td>user</td>
+<td>переподключить MQTT-клиент</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/mqtt/publish</code></td>
+<td>admin</td>
+<td>публикация «как есть» <code>{topic, payload}</code></td>
+</tr>
+</tbody></table>
+<h2 id="тестирование">Тестирование</h2>
+<p><code>server/tests/mqtt.js</code> полностью офлайн против <strong>фальшивого MQTT-клиента</strong>
+(<code>node tests/mqtt.js</code>): проверяет CRUD и валидацию реестра, разбор тем
+(слияние состояния, голые скаляры, plain-payload, доступность,
+исключение командных топиков, фильтр <code>$SYS</code>), буфер поиска и
+предложения, маппинг команд для света/розеток/булевых/штор/термостатов/
+замков (включая вывод шкалы, миреды против процентов, HSV-payload),
+нечёткое сопоставление имён с подсказками, произнесение показаний
+<code>value</code> (многоязычные списки слов, en/ru), публикацию <code>publish</code>,
+конфиг-маршруты (замаскированный пароль, только запись), выборку и
+агрегацию истории + маршрут графиков и разграничение ролей.</p>
+<h2 id="устранение-неполадок">Устранение неполадок</h2>
+<ul>
+<li><strong><code>MQTT broker unreachable</code></strong> — неверный URL или mosquitto не запущен:
+<code>docker compose up -d mosquitto</code>. Внутри compose-сети брокер доступен
+как <code>mosquitto:1883</code> — не <code>localhost</code>.</li>
+<li><strong>В «Найденных топиках» пусто</strong> — payload должен быть JSON-объектом
+хотя бы с одним узнаваемым ключом устройства (отладочные значения,
+«сердцебиение» приложений и <code>$SYS</code> игнорируются); зарегистрируйте
+устройство вручную через <strong>Добавить устройство</strong>.</li>
+<li><strong>Устройство отвечает «not reported state yet»</strong> — JSON-устройства
+берут значения ON/OFF из последнего виденного состояния: дождитесь
+первого сообщения состояния (или отправьте его) перед управлением.</li>
+<li><strong>Устройство отвечает «command not available»</strong> — в состоянии никогда
+не было такой возможности (например, чистый датчик): действие
+<code>publish</code> пишет любой топик/payload, который устройство принимает.</li>
+<li><strong>Яркость перескакивает</strong> — вероятно, у устройства процентная шкала:
+поставьте <code>brightnessMax: 100</code> в редакторе.</li>
+<li><strong>Устройство «офлайн», хотя работает</strong> — настроенный топик
+доступности не публикуется (или пишет не <code>online</code>/<code>true</code>); очистите
+поле в редакторе.</li>
+<li><strong>Список устройств пуст после перезапуска</strong> — реестр лежит в db и
+переживает перезапуски; если строка удалена, добавьте устройства
+заново (буфер поиска поможет).</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: декабрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>← Медиатека (Music Assistant)</a> <a class="btn btn-mint" href="/ru/docs/plugins/obsidian/" data-astro-cid-hcr6y5nv>obsidian — база знаний дома («втор →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

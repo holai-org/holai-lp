@@ -1,0 +1,32 @@
+{
+  "lang": "fr",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 176.236,
+  "title": "esphome — provisioning d'appareils depuis le navigateur",
+  "slug": "plugins/esphome",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 17.633
+    },
+    {
+      "id": "c3",
+      "start": 46.541
+    },
+    {
+      "id": "c4",
+      "start": 112.032
+    },
+    {
+      "id": "c5",
+      "start": 152.339
+    }
+  ]
+}

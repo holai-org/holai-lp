@@ -1,0 +1,52 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1275.987,
+  "title": "Desarrollo de plugins holai (contrato de la API)",
+  "slug": "plugins-api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 63.595
+    },
+    {
+      "id": "c3",
+      "start": 224.181
+    },
+    {
+      "id": "c4",
+      "start": 431.468
+    },
+    {
+      "id": "c5",
+      "start": 522.04
+    },
+    {
+      "id": "c6",
+      "start": 873.882
+    },
+    {
+      "id": "c7",
+      "start": 1031.881
+    },
+    {
+      "id": "c8",
+      "start": 1100.078
+    },
+    {
+      "id": "c9",
+      "start": 1156.211
+    },
+    {
+      "id": "c10",
+      "start": 1230.04
+    }
+  ]
+}

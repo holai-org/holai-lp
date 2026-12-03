@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-z3uholbn> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home Assistant Not Working? Symptom-by-Symptom Fixes (2026) — holai</title><meta name="description" content="Home Assistant won't connect, boots to safe mode, or the host is unreachable? Symptom-by-symptom fixes from the official troubleshooting guides — plus the one-command alternative that removes most of these failure modes."><link rel="canonical" href="https://holai.org/home-assistant-not-working/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="https://holai.org/home-assistant-not-working/"><link rel="alternate" hreflang="ru" href="https://holai.org/ru/home-assistant-not-working/"><link rel="alternate" hreflang="es" href="https://holai.org/es/home-assistant-not-working/"><link rel="alternate" hreflang="de" href="https://holai.org/de/home-assistant-not-working/"><link rel="alternate" hreflang="pl" href="https://holai.org/pl/home-assistant-not-working/"><link rel="alternate" hreflang="fr" href="https://holai.org/fr/home-assistant-not-working/"><link rel="alternate" hreflang="nl" href="https://holai.org/nl/home-assistant-not-working/"><link rel="alternate" hreflang="x-default" href="https://holai.org/home-assistant-not-working/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:title" content="Home Assistant Not Working? Symptom-by-Symptom Fixes (2026) — holai"><meta property="og:description" content="Home Assistant won't connect, boots to safe mode, or the host is unreachable? Symptom-by-symptom fixes from the official troubleshooting guides — plus the one-command alternative that removes most of these failure modes."><meta property="og:type" content="article"><meta property="og:url" content="https://holai.org/home-assistant-not-working/"><meta property="og:site_name" content="holai"><meta property="og:locale" content="en_US"><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my Home Assistant not connecting?","acceptedAnswer":{"@type":"Answer","text":"Three usual causes: a network/address mismatch (check power, same network, try the IP with :8123), a bad config or crashed integration (logs, safe mode), or host problems (full disk, hung container). Work through the symptom list above."}},{"@type":"Question","name":"How do I reboot Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"Settings → System → Restart, or ha core restart in the CLI. If the host itself is hung, power-cycle it and check storage health afterwards."}},{"@type":"Question","name":"Is it safe to expose Home Assistant to the internet?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Port-forwarding :8123 exposes your instance to the whole internet; the recommended paths are the official cloud (Home Assistant Link, formerly Nabu Casa), a VPN, or a carefully hardened reverse proxy. holai's hub gives remote access over an outbound-only tunnel with no open ports — included free."}},{"@type":"Question","name":"Why is Home Assistant unreliable after an update?","acceptedAnswer":{"@type":"Answer","text":"Custom integrations and cards are the usual suspects: boot into safe mode, disable the most recent custom add-ons, and check the logs. Keeping fewer custom parts — or using a hub that doesn't rely on them — is the durable fix."}},{"@type":"Question","name":"How much RAM does Home Assistant need?","acceptedAnswer":{"@type":"Answer","text":"2–4 GB runs Home Assistant itself. If you plan local speech recognition or an LLM assistant on the same box, plan 8–16 GB — that is mini-PC territory, not a Pi board or the Home Assistant Green."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"holai","applicationCategory":"HomeAutomationApplication","operatingSystem":"Linux (self-hosted)","url":"https://holai.org/","description":"holai is a free, open-source local AI smart home system. Ollama, Obsidian, Tuya and Music Assistant run on your own mini PC — one install command, zero cloud accounts, no subscription.","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"holai","url":"https://holai.org/"}}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.site-header[data-astro-cid-nen7h5rs] {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0d0f12d1;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs] {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo[data-astro-cid-nen7h5rs] {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 1px 6px #00000059;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:hover, .hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:focus-visible {
+  color: var(--mint);
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-lang-current[data-astro-cid-nen7h5rs] {
+  color: var(--mint);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .hdr-langs[data-astro-cid-nen7h5rs] {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .hdr-nav[data-astro-cid-nen7h5rs] {
+    gap: 12px;
+  }
+}
+.vs[data-astro-cid-z3uholbn] {
+  padding: 64px 0 24px;
+}
+
+.vs-inner[data-astro-cid-z3uholbn] {
+  max-width: 900px;
+}
+
+.vs-title[data-astro-cid-z3uholbn] {
+  font-size: clamp(30px, 4.6vw, 50px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin: 14px 0;
+}
+
+.info-updated[data-astro-cid-z3uholbn] {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.info-lead[data-astro-cid-z3uholbn] {
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.vs-pos[data-astro-cid-z3uholbn] {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 74ch;
+  margin-bottom: 20px;
+}
+
+.vs-col-holai[data-astro-cid-z3uholbn] {
+  color: var(--mint);
+}
+
+.vs-table-wrap[data-astro-cid-z3uholbn] {
+  overflow-x: auto;
+}
+
+.vs-table[data-astro-cid-z3uholbn] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.vs-table[data-astro-cid-z3uholbn] th[data-astro-cid-z3uholbn], .vs-table[data-astro-cid-z3uholbn] td[data-astro-cid-z3uholbn] {
+  text-align: left;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.vs-table[data-astro-cid-z3uholbn] thead[data-astro-cid-z3uholbn] th[data-astro-cid-z3uholbn] {
+  border-top: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.vs-table[data-astro-cid-z3uholbn] tbody[data-astro-cid-z3uholbn] th[data-astro-cid-z3uholbn] {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.vs-table[data-astro-cid-z3uholbn] td[data-astro-cid-z3uholbn] {
+  color: var(--muted);
+}
+
+.bus-note[data-astro-cid-z3uholbn] {
+  font-size: 13px;
+  margin: 14px 0 20px;
+  max-width: 74ch;
+}
+
+.info-disclaimer[data-astro-cid-z3uholbn] {
+  margin-top: 26px;
+}
+
+.fix-cards[data-astro-cid-z3uholbn] {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vs-h2[data-astro-cid-z3uholbn] {
+  margin: 44px 0 18px;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.vs-faq[data-astro-cid-z3uholbn] {
+  display: grid;
+  gap: 12px;
+}
+
+.vs-qa[data-astro-cid-z3uholbn] {
+  padding: 20px 22px;
+}
+
+.vs-qa[data-astro-cid-z3uholbn] h3[data-astro-cid-z3uholbn] {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.vs-qa[data-astro-cid-z3uholbn] p[data-astro-cid-z3uholbn] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vs-cta[data-astro-cid-z3uholbn] {
+  margin: 34px 0 10px;
+}
+
+.cross-row[data-astro-cid-z3uholbn] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.cross-row[data-astro-cid-z3uholbn] a[data-astro-cid-z3uholbn] {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.cross-row[data-astro-cid-z3uholbn] a[data-astro-cid-z3uholbn]:hover, .cross-row[data-astro-cid-z3uholbn] a[data-astro-cid-z3uholbn]:focus-visible {
+  text-decoration: underline;
+}
+
+@media (width <= 760px) {
+  .vs-table[data-astro-cid-z3uholbn] tbody[data-astro-cid-z3uholbn] th[data-astro-cid-z3uholbn] {
+    white-space: normal;
+  }
+}
+.final[data-astro-cid-ooukawm3] {
+  text-align: center;
+  padding: 96px 0 40px;
+}
+
+.final-text[data-astro-cid-ooukawm3] {
+  max-width: 52ch;
+  margin: 16px auto 30px;
+}
+
+.copyfield[data-astro-cid-ooukawm3] {
+  margin-inline: auto;
+}
+
+.os-switch[data-astro-cid-ooukawm3] {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: #ffffff05;
+}
+
+.os-btn[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.os-btn[data-astro-cid-ooukawm3]:hover {
+  color: var(--text);
+}
+
+.os-btn[data-astro-cid-ooukawm3].active {
+  color: #041410;
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.copy-status[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--amber);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.repo[data-astro-cid-ooukawm3] {
+  margin: 44px auto 0;
+  padding: 22px;
+  max-width: 460px;
+  display: grid;
+  gap: 16px;
+}
+
+.repo-meta[data-astro-cid-ooukawm3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.repo-name[data-astro-cid-ooukawm3] {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo[data-astro-cid-ooukawm3] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.repo-stars[data-astro-cid-ooukawm3] {
+  color: var(--amber);
+}
+
+.repo-actions[data-astro-cid-ooukawm3] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.repo-actions[data-astro-cid-ooukawm3] .btn[data-astro-cid-ooukawm3] {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.client-soon[data-astro-cid-ooukawm3] {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot-links[data-astro-cid-ooukawm3] {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3] {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:hover, .foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:focus-visible {
+  color: var(--mint);
+}
+
+.copyright[data-astro-cid-ooukawm3] {
+  margin-top: 18px;
+  font-size: 13px;
+}
+</style></head> <body data-astro-cid-z3uholbn> <header class="site-header" data-astro-cid-nen7h5rs> <div class="container header-inner" data-astro-cid-nen7h5rs> <a class="hdr-brand" href="/" aria-label="holai — home" data-astro-cid-nen7h5rs><img src="/logo.webp" alt="" width="24" height="24" class="brand-logo" data-astro-cid-nen7h5rs> holai</a> <nav class="hdr-nav" aria-label="Primary" data-astro-cid-nen7h5rs> <a href="/docs/" aria-label="Read the holai documentation" data-astro-cid-nen7h5rs>View documentation</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Browse the holai source on GitHub" data-astro-cid-nen7h5rs>GitHub ↗</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Join the holai Discord community" data-astro-cid-nen7h5rs>Discord ↗</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Open the holai GitHub Discussions" data-astro-cid-nen7h5rs>Discussions ↗</a> <span class="hdr-langs" role="navigation" aria-label="Languages" data-astro-cid-nen7h5rs> <strong class="hdr-lang-current" data-astro-cid-nen7h5rs>en</strong><a href="/ru/" hreflang="ru" data-astro-cid-nen7h5rs>ru</a><a href="/es/" hreflang="es" data-astro-cid-nen7h5rs>es</a><a href="/de/" hreflang="de" data-astro-cid-nen7h5rs>de</a><a href="/pl/" hreflang="pl" data-astro-cid-nen7h5rs>pl</a><a href="/fr/" hreflang="fr" data-astro-cid-nen7h5rs>fr</a><a href="/nl/" hreflang="nl" data-astro-cid-nen7h5rs>nl</a> </span> </nav> </div> </header> <main data-astro-cid-z3uholbn> <section class="vs" data-astro-cid-z3uholbn> <div class="container vs-inner" data-astro-cid-z3uholbn> <p class="mono-eyebrow" data-astro-cid-z3uholbn>// TROUBLESHOOTING, THEN THE ALTERNATIVE</p> <h1 class="vs-title" data-astro-cid-z3uholbn>Home Assistant not working? What to check, by symptom</h1> <p class="vs-pos info-updated mono" data-astro-cid-z3uholbn>Updated December 2026 · based on the official troubleshooting guides</p> <p class="vs-pos info-lead" data-astro-cid-z3uholbn>When Home Assistant stops working, the cause is almost always one of three things: a network/address mismatch, a bad config or a crashed integration, or a problem on the host itself — storage, memory, a hung container. Below are the checks that fix most cases, ordered by symptom — and, at the end, the honest note about which of these failure modes never existed in a zero-YAML hub.</p> <h2 class="vs-h2" data-astro-cid-z3uholbn>Browser or app won&#39;t connect (&quot;This site can&#39;t be reached&quot;)</h2><p class="vs-pos" data-astro-cid-z3uholbn>Verify power, Ethernet/Wi-Fi, and that your device is on the same network as the hub. Try the direct IP address with port :8123; if homeassistant.local stopped resolving, check your router&#39;s client list for the new address (forcing IPv4 with ping homeassistant.local -4 helps locate it). Power-cycle the modem, router, switches and the Home Assistant machine — wait about 30 seconds — if disconnects keep happening. If only remote access fails, check SSL/external URL settings and whether a reverse proxy or cloud setup needs a fallback.</p><h2 class="vs-h2" data-astro-cid-z3uholbn>Boots into recovery or safe mode after an edit or update</h2><p class="vs-pos" data-astro-cid-z3uholbn>YAML mistakes in configuration.yaml can trigger recovery mode. Open Settings → System → Logs, fix the file, restart — or restore a backup. Safe mode (ha core restart --safe-mode, or the UI option) temporarily disables custom integrations, cards and themes. A single buggy integration or library mismatch can crash the core, so disabling recent custom add-ons or HACS items helps isolate the culprit.</p><h2 class="vs-h2" data-astro-cid-z3uholbn>Host hung, container crashed, or out of space</h2><p class="vs-pos" data-astro-cid-z3uholbn>Attach a monitor and keyboard (or open the VM console in Proxmox or similar) to see whether the OS or the container is stopped or throwing disk/log errors. A full disk or a failing SD card is the classic silent killer — check storage first. Supervisor repair commands, or reinstalling the same version via CLI, can recover a dropped UI.</p><h2 class="vs-h2" data-astro-cid-z3uholbn>Automations or voice features failing while the UI loads</h2><p class="vs-pos" data-astro-cid-z3uholbn>Use automation Traces, History and Logbook to see whether the trigger fired at all, or whether a single failing action halted the chain. For companion-app problems, verify notification and background permissions, and restart Home Assistant after changes.</p><h2 class="vs-h2" data-astro-cid-z3uholbn>Restart, reset — and the questions behind them</h2><div class="fix-cards" data-astro-cid-z3uholbn> <div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>How do I force restart Home Assistant?</h3> <p data-astro-cid-z3uholbn>Settings → System → Restart, or ha core restart from the CLI. For a hung host, pull power for about 30 seconds — after checking that storage isn&#39;t the cause.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>How do I fully reset Home Assistant?</h3> <p data-astro-cid-z3uholbn>Re-flash the install media (or reinstall the container) and restore from a backup. A full reset wipes configuration — take Settings → System → Backups first.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>Why is my Home Assistant port not reachable?</h3> <p data-astro-cid-z3uholbn>A closed :8123 usually means the machine is off or unreachable, the port isn&#39;t exposed (container installs), or a firewall blocks it. Check from inside your network before blaming the router.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>Is the Home Assistant server down?</h3> <p data-astro-cid-z3uholbn>Home Assistant is self-hosted — if it is down, it is your instance, not a service outage. Only cloud-linked features (voice, remote access) can fail on the vendor side.</p> </div> </div><h2 class="vs-h2" data-astro-cid-z3uholbn>The maintenance-free angle</h2><p class="vs-pos" data-astro-cid-z3uholbn>Everything above is real skill, and the Home Assistant community fixes problems fast. But notice what the checklist is: log reading, YAML, storage hygiene, container repair. holai removes most of this class of problems: no YAML to corrupt, no add-on stack that can crash the core, remote access included without ports or proxies — and a scenario editor with a dry-run instead of automation traces. Same mini PC, one install command, and the &quot;why is it not reachable&quot; evenings mostly disappear.</p> <h2 class="vs-h2" id="faq" data-astro-cid-z3uholbn>FAQ</h2> <div class="vs-faq" data-astro-cid-z3uholbn> <div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>Why is my Home Assistant not connecting?</h3> <p data-astro-cid-z3uholbn>Three usual causes: a network/address mismatch (check power, same network, try the IP with :8123), a bad config or crashed integration (logs, safe mode), or host problems (full disk, hung container). Work through the symptom list above.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>How do I reboot Home Assistant?</h3> <p data-astro-cid-z3uholbn>Settings → System → Restart, or ha core restart in the CLI. If the host itself is hung, power-cycle it and check storage health afterwards.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>Is it safe to expose Home Assistant to the internet?</h3> <p data-astro-cid-z3uholbn>Not directly. Port-forwarding :8123 exposes your instance to the whole internet; the recommended paths are the official cloud (Home Assistant Link, formerly Nabu Casa), a VPN, or a carefully hardened reverse proxy. holai&#39;s hub gives remote access over an outbound-only tunnel with no open ports — included free.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>Why is Home Assistant unreliable after an update?</h3> <p data-astro-cid-z3uholbn>Custom integrations and cards are the usual suspects: boot into safe mode, disable the most recent custom add-ons, and check the logs. Keeping fewer custom parts — or using a hub that doesn&#39;t rely on them — is the durable fix.</p> </div><div class="vs-qa glass" data-astro-cid-z3uholbn> <h3 data-astro-cid-z3uholbn>How much RAM does Home Assistant need?</h3> <p data-astro-cid-z3uholbn>2–4 GB runs Home Assistant itself. If you plan local speech recognition or an LLM assistant on the same box, plan 8–16 GB — that is mini-PC territory, not a Pi board or the Home Assistant Green.</p> </div> </div>  <div class="vs-cta" data-astro-cid-z3uholbn> <a class="btn btn-mint" href="/" data-astro-cid-z3uholbn>Skip the maintenance — one-command install</a> </div> <p class="cross-row mono" data-astro-cid-z3uholbn> <a href="/vs/home-assistant-yellow/" data-astro-cid-z3uholbn>Home Assistant Yellow is discontinued — what to buy instead →</a><a href="/vs/home-assistant-voice/" data-astro-cid-z3uholbn>Voice assistants compared →</a><a href="/vs/home-assistant-dashboard/" data-astro-cid-z3uholbn>Dashboard cards you never have to assemble →</a><a href="/vs/home-assistant/" data-astro-cid-z3uholbn>holai vs Home Assistant — the full comparison →</a> </p> </div> </section> <footer class="final" id="cta" data-astro-cid-ooukawm3> <div class="container final-inner" data-astro-cid-ooukawm3> <h2 class="h2" data-astro-cid-ooukawm3>Take back control of your smart home</h2> <p class="muted final-text" data-astro-cid-ooukawm3>Deploy holai right now: one install command, zero cloud accounts — and your data stays home.</p> <div class="os-switch os-switch-bottom" role="group" aria-label="Terminal" data-astro-cid-ooukawm3> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ooukawm3>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ooukawm3>PowerShell</button> </div> <div class="copyfield" id="copyfield-bottom" data-astro-cid-ooukawm3> <span class="dollar" id="os-prompt-bottom" aria-hidden="true" data-astro-cid-ooukawm3>$</span> <code id="install-cmd-bottom" data-astro-cid-ooukawm3>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn-bottom" type="button" aria-label="Copy the holai installation command to clipboard" data-label="Copy" data-copied="Copied!" data-copied-status="Copied! Paste the command into your terminal to deploy holai." data-astro-cid-ooukawm3> Copy </button> </div> <p class="copy-status" id="copy-status-bottom" role="status" data-astro-cid-ooukawm3></p> <div class="repo glass" data-astro-cid-ooukawm3> <div class="repo-meta" data-astro-cid-ooukawm3> <span class="repo-name" data-astro-cid-ooukawm3><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-ooukawm3> holai-org/holai</span> <span class="repo-stars" id="stars-count" data-stars-label="stars" data-astro-cid-ooukawm3>2 stars</span> </div> <div class="repo-actions" data-astro-cid-ooukawm3> <a class="btn btn-mint" href="https://github.com/holai-org/holai/stargazers" target="_blank" rel="noopener" aria-label="Star the holai repository on GitHub" data-astro-cid-ooukawm3> Star us on GitHub ⭐ </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/fork" target="_blank" rel="noopener" aria-label="Fork the holai repository on GitHub" data-astro-cid-ooukawm3> Fork </a> <a class="btn btn-ghost" href="/docs/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3> View documentation </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Download the holai Android app (.apk) from GitHub Releases" data-astro-cid-ooukawm3> Android APK ⤓ </a> <a class="btn btn-ghost" href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Open the holai web client (PWA) at client.holai.org" data-astro-cid-ooukawm3> Web client ↗ </a> </div> <p class="client-soon" data-astro-cid-ooukawm3>Google Play &amp; F-Droid — coming soon</p> </div> <nav class="foot-links" aria-label="Footer" data-astro-cid-ooukawm3> <a href="/vs/home-assistant/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>holai vs Home Assistant</a> <a href="/vs/event-bus/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>Event bus: HA vs holai</a> <a href="/vs/home-assistant-yellow/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>HA Yellow discontinued</a> <a href="/vs/home-assistant-voice/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>HA voice alternatives</a> <a href="/vs/home-assistant-dashboard/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>HA dashboard alternatives</a> <a href="/home-assistant-not-working/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>HA not working? Fixes</a> <a href="/alternatives/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>Alternatives</a> <a href="/migrate-from-home-assistant/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>Migrate from Home Assistant</a> <a href="/docs/" aria-label="Read the holai documentation" data-astro-cid-ooukawm3>Docs</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Browse the holai source on GitHub" data-astro-cid-ooukawm3>GitHub</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Join the holai Discord community" data-astro-cid-ooukawm3>Discord</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Open the holai GitHub Discussions" data-astro-cid-ooukawm3>Discussions</a> <a href="/privacy/" aria-label="Read the holai privacy policy" data-astro-cid-ooukawm3>Privacy Policy</a> </nav> <p class="muted copyright" data-astro-cid-ooukawm3>© 2026 holai. Your data stays home. Last updated: December 2026.</p> </div> </footer><script type="module" src="/_astro/FooterCTA.astro_astro_type_script_index_0_lang.YuWduXP6.js"></script> </main> </body> </html>

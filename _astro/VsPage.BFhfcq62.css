@@ -1,0 +1,211 @@
+.vs[data-astro-cid-yutlswhv] {
+  padding: 64px 0 24px;
+}
+
+.vs-inner[data-astro-cid-yutlswhv] {
+  max-width: 900px;
+}
+
+.vs-title[data-astro-cid-yutlswhv] {
+  font-size: clamp(30px, 4.6vw, 50px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin: 14px 0 18px;
+}
+
+.vs-pos[data-astro-cid-yutlswhv] {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 70ch;
+  margin-bottom: 34px;
+}
+
+.vs-col-holai[data-astro-cid-yutlswhv] {
+  color: var(--mint);
+}
+
+.vs-table-wrap[data-astro-cid-yutlswhv] {
+  overflow-x: auto;
+}
+
+.vs-table[data-astro-cid-yutlswhv] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.vs-table[data-astro-cid-yutlswhv] th[data-astro-cid-yutlswhv], .vs-table[data-astro-cid-yutlswhv] td[data-astro-cid-yutlswhv] {
+  text-align: left;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.vs-table[data-astro-cid-yutlswhv] thead[data-astro-cid-yutlswhv] th[data-astro-cid-yutlswhv] {
+  border-top: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.vs-table[data-astro-cid-yutlswhv] tbody[data-astro-cid-yutlswhv] th[data-astro-cid-yutlswhv] {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.vs-table[data-astro-cid-yutlswhv] td[data-astro-cid-yutlswhv] {
+  color: var(--muted);
+}
+
+.vs-table[data-astro-cid-yutlswhv] td[data-astro-cid-yutlswhv].vs-col-holai {
+  color: var(--text);
+}
+
+.vs-calc[data-astro-cid-yutlswhv] {
+  margin-top: 28px;
+  padding: 26px;
+}
+
+.vs-calc[data-astro-cid-yutlswhv] h2[data-astro-cid-yutlswhv] {
+  margin-bottom: 8px;
+}
+
+.calc-inputs[data-astro-cid-yutlswhv] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 18px 0;
+  align-items: center;
+}
+
+.calc-num[data-astro-cid-yutlswhv] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.calc-num[data-astro-cid-yutlswhv] input[data-astro-cid-yutlswhv] {
+  width: 90px;
+  padding: 8px 10px;
+  background: #ffffff08;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.calc-checks[data-astro-cid-yutlswhv] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.calc-checks[data-astro-cid-yutlswhv] input[data-astro-cid-yutlswhv] {
+  accent-color: #00ffa3;
+}
+
+.calc-out[data-astro-cid-yutlswhv] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.calc-col[data-astro-cid-yutlswhv] {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.calc-col-win[data-astro-cid-yutlswhv] {
+  border-color: #00ffa359;
+}
+
+.calc-badge[data-astro-cid-yutlswhv] {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.calc-time[data-astro-cid-yutlswhv] {
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 700;
+  margin: 8px 0 10px;
+  color: var(--mint);
+}
+
+.calc-note[data-astro-cid-yutlswhv] {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.calc-disclaimer[data-astro-cid-yutlswhv] {
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.vs-h2[data-astro-cid-yutlswhv] {
+  margin: 44px 0 18px;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.vs-faq[data-astro-cid-yutlswhv] {
+  display: grid;
+  gap: 12px;
+}
+
+.vs-qa[data-astro-cid-yutlswhv] {
+  padding: 20px 22px;
+}
+
+.vs-qa[data-astro-cid-yutlswhv] h3[data-astro-cid-yutlswhv] {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.vs-qa[data-astro-cid-yutlswhv] p[data-astro-cid-yutlswhv] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vs-cta[data-astro-cid-yutlswhv] {
+  margin: 34px 0 10px;
+}
+
+.cross-row[data-astro-cid-yutlswhv] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.cross-row[data-astro-cid-yutlswhv] a[data-astro-cid-yutlswhv] {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.cross-row[data-astro-cid-yutlswhv] a[data-astro-cid-yutlswhv]:hover, .cross-row[data-astro-cid-yutlswhv] a[data-astro-cid-yutlswhv]:focus-visible {
+  text-decoration: underline;
+}
+
+@media (width <= 760px) {
+  .calc-out[data-astro-cid-yutlswhv] {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-table[data-astro-cid-yutlswhv] tbody[data-astro-cid-yutlswhv] th[data-astro-cid-yutlswhv] {
+    white-space: normal;
+  }
+}

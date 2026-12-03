@@ -1,0 +1,48 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 825.047,
+  "title": "Smart speaker — Raspberry Pi + ReSpeaker",
+  "slug": "speaker",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 31.585
+    },
+    {
+      "id": "c3",
+      "start": 173.975
+    },
+    {
+      "id": "c4",
+      "start": 217.368
+    },
+    {
+      "id": "c5",
+      "start": 243.385
+    },
+    {
+      "id": "c6",
+      "start": 262.071
+    },
+    {
+      "id": "c7",
+      "start": 360.306
+    },
+    {
+      "id": "c8",
+      "start": 447.161
+    },
+    {
+      "id": "c9",
+      "start": 630.812
+    }
+  ]
+}

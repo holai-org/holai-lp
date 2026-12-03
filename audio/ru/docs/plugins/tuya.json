@@ -1,0 +1,56 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1292.846,
+  "title": "tuya — умные устройства экосистемы Tuya",
+  "slug": "plugins/tuya",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 43.319
+    },
+    {
+      "id": "c3",
+      "start": 62.817
+    },
+    {
+      "id": "c4",
+      "start": 167.09
+    },
+    {
+      "id": "c5",
+      "start": 418.918
+    },
+    {
+      "id": "c6",
+      "start": 538.499
+    },
+    {
+      "id": "c7",
+      "start": 625.546
+    },
+    {
+      "id": "c8",
+      "start": 796.631
+    },
+    {
+      "id": "c9",
+      "start": 931.089
+    },
+    {
+      "id": "c10",
+      "start": 996.518
+    },
+    {
+      "id": "c11",
+      "start": 1100.872
+    }
+  ]
+}

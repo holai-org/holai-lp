@@ -1,0 +1,52 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1144.904,
+  "title": "holai-plugins ontwikkelen (API-contract)",
+  "slug": "plugins-api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 50.507
+    },
+    {
+      "id": "c3",
+      "start": 184.8
+    },
+    {
+      "id": "c4",
+      "start": 387.277
+    },
+    {
+      "id": "c5",
+      "start": 470.606
+    },
+    {
+      "id": "c6",
+      "start": 783.322
+    },
+    {
+      "id": "c7",
+      "start": 923.743
+    },
+    {
+      "id": "c8",
+      "start": 993.369
+    },
+    {
+      "id": "c9",
+      "start": 1045.556
+    },
+    {
+      "id": "c10",
+      "start": 1110.309
+    }
+  ]
+}

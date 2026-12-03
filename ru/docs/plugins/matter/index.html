@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>matter — устройства Matter через контроллер Matter Server — holai docs</title><meta name="description" content="Предустановленный плагин, который подключает устройства Matter (светильники, розетки, настенные выключатели, шторы/роллеты, вентиляторы, термостаты, замки, сирены и все датчики, чт"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="matter — устройства Matter через контроллер Matter Server — holai docs"><meta property="og:description" content="Предустановленный плагин, который подключает устройства Matter (светильники, розетки, настенные выключатели, шторы/роллеты, вентиляторы, термостаты, замки, сирены и все датчики, чт"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/plugins/matter/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/plugins/matter/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/matter/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/matter/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/matter/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/matter/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/matter/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/matter/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/matter/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/matter/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/plugins/matter/#doc","name":"matter — устройства Matter через контроллер Matter Server","url":"https://holai.org/ru/docs/plugins/matter/","description":"Предустановленный плагин, который подключает устройства Matter (светильники, розетки, настенные выключатели, шторы/роллеты, вентиляторы, термостаты, замки, сирены и все датчики, чт","inLanguage":"ru","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/plugins/matter/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/ru/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"matter — устройства Matter через контроллер Matter Server","item":"https://holai.org/ru/docs/plugins/matter/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/plugins/matter/#audio","name":"Слушайте страницу — matter — устройства Matter через контроллер Matter Server","description":"Предустановленный плагин, который подключает устройства Matter (светильники, розетки, настенные выключатели, шторы/роллеты, вентиляторы, термостаты, замки, сирены и все датчики, чт","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/plugins/matter.webm","duration":"PT902S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/plugins/matter/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="matter — устройства Matter через контроллер Matter Server" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/matter/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>matter — устройства Matter через контроллер Matter Server</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/mqtt/" class data-astro-cid-hcr6y5nv>mqtt — устройства через MQTT-брокер</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/zigbee/" class data-astro-cid-hcr6y5nv>zigbee — Zigbee-устройства через Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/zwave/" class data-astro-cid-hcr6y5nv>zwave — Z-Wave-устройства через Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/matter/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/plugins/matter/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/matter/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/matter/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/matter/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/matter/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins/matter/" data-astro-cid-hcr6y5nv>matter — устройства Matter через контроллер Matter Server</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/plugins/matter.webm" data-manifest="/audio/ru/docs/plugins/matter.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;matter — устройства Matter через контроллер Matter Server&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Один дом — один контроллер&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Как это работает&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Установка&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Страница админа (/pui/matter)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;История и графики&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Инструмент matter&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Тесты&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Устранение неполадок&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>matter — устройства Matter через контроллер Matter Server</h1>
+<p>Предустановленный плагин, который подключает <strong>устройства Matter</strong>
+(светильники, розетки, настенные выключатели, шторы/роллеты,
+вентиляторы, термостаты, замки, сирены и все датчики, что есть в
+ткани) к holai — как нативные устройства Matter, так и всё, что
+приносят в ткань мосты. Мозг интеграции — <strong><a href="https://github.com/matter-js/python-matter-server">Matter
+Server</a></strong>
+(сертифицированный демон-контроллер Matter от Open Home Foundation):
+он подключает устройства в свою ткань и открывает официально
+документированный <strong>WebSocket-API</strong> на порту 5580 (<code>start_listening</code>
+— снимок узлов, серверные события изменения атрибутов, записи
+<code>device_command</code> / <code>write_attribute</code>, подключение по коду
+<code>commission_with_code</code>). На борту: кэш устройств из дампа узлов,
+живые состояния по событиям, маппер команд с реальными шкалами
+Matter, подключение по коду сопряжения, опрос состояний и история
+с шагом 5 минут.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Инструмент</td>
+<td><code>matter</code> (роль <code>kid</code>; скоупы <code>devices:matter:read</code> / <code>devices:matter:write</code>)</td>
+</tr>
+<tr>
+<td>Дашборд</td>
+<td>Сетка устройств с выключателями/ползунками/датчиками, переименование, сопряжение по коду, графики истории, виджеты</td>
+</tr>
+<tr>
+<td>Настройки</td>
+<td>WebSocket-URL контроллера Matter Server</td>
+</tr>
+<tr>
+<td>Состояние</td>
+<td>строки db <code>plugin-matter-*</code> (<code>config</code>, <code>aliases</code>, <code>hist-…</code>) — файлов на диске нет</td>
+</tr>
+<tr>
+<td>Внешние сервисы</td>
+<td>Контроллер <strong>Matter Server</strong> (плагин везёт свой compose-сайдкар) + достижимая сеть Matter (mDNS, IPv6) — деградация с подсказками, когда их нет</td>
+</tr>
+</tbody></table>
+<h2 id="один-дом-один-контроллер">Один дом — один контроллер</h2>
+<p>Это интеграция <strong>уровня дома</strong>: каждый эндпоинт ткани контроллера
+виден всем, кто проходит проверку роли/скоупа. Имена устройств — те,
+что устройство (или его мост) несёт в <code>nodeLabel</code>; кнопка
+переименования хранит локальный алиас, на который матчит голосовой
+ассистент, не трогая ткань.</p>
+<h2 id="как-это-работает">Как это работает</h2>
+<ul>
+<li><strong>Конфиг: <code>url</code></strong> живёт в <code>ctx.sqlStore</code>; переменная окружения
+<code>MATTER_SERVER_URL</code> служит значением по умолчанию (стор
+побеждает). URL по умолчанию <code>ws://host.docker.internal:5580/ws</code> —
+там свой WebSocket публикует штатный сайдкар (Docker Desktop
+резолвит хост из коробки; на Linux-хосте добавьте
+<code>extra_hosts: [&quot;host.docker.internal:host-gateway&quot;]</code> сервису core
+либо запустите контроллер в сети проекта и используйте
+<code>ws://matter-server:5580/ws</code>).</li>
+<li><strong>Одно WebSocket-соединение.</strong> При подключении контроллер отвечает
+своей информацией (id ткани, версия схемы и SDK); <code>start_listening</code>
+единожды выгружает все подключённые узлы, после чего контроллер
+толкает живые события: <code>attribute_updated</code>
+(<code>[узел, &quot;эндпоинт/кластер/атрибут&quot;, значение]</code>), <code>node_added</code> /
+<code>node_updated</code> / <code>node_removed</code>, <code>endpoint_removed</code>. Чтения не
+ходят в сеть, голосовые ответы мгновенны.</li>
+<li><strong>Эндпоинты = устройства.</strong> Каждый эндпоинт с настоящим типом
+устройства (светильники 0x0100…, розетки, выключатели, дверной
+замок, шторы, термостат, вентилятор, датчики, электросенсор …)
+становится отдельным устройством holai с адресом <code>узел:эндпоинт</code> —
+двухклавишный выключатель это два устройства, номера розеток не
+нужны. Корневые/агрегаторные/мостовые и чисто служебные эндпоинты
+пропускаются. Имена берутся из <code>nodeLabel</code> (у мостовых устройств —
+в кластере BridgedDeviceBasicInformation), с откатом на имя
+продукта и <code>узел N эндпоинт E</code>.</li>
+<li><strong>Команды</strong> отправляются в том виде, в котором их говорит Matter:
+<code>device_command</code> On/Off/Toggle (OnOff), MoveToLevelWithOnOff
+(яркость, уровень 0–254), MoveToHueAndSaturation + запись уровня
+(цвет из произнесённого HSV; оттенок/насыщенность по шкале
+0–254), MoveToColorTemperature (цветовая температура в миредах,
+ограниченная физическим диапазоном лампы), <code>write_attribute</code>
+TargetPositionLiftPercent100ths (шторы — Matter считает 0 =
+открыто, 10000 = закрыто; плагин пересчитывает произнесённые
+0–100 % «открытости»), UpOrOpen/DownOrClose, запись PercentSetting
+(скорость вентилятора: слова low/medium/high или проценты),
+записи Occupied-уставок отопления/охлаждения (°C × 100, выбор по
+SystemMode термостата), запись SystemMode (heat/cool/auto/off …),
+Lock/Unlock (замок). После записи плагин ждёт (до ~2,5 с) эхо
+заявленного атрибута — устройства отчитываются асинхронно, поэтому
+запись подтверждается до ответа.</li>
+<li><strong>Показания приходят в реальных единицах.</strong> Плагин пересчитывает
+шкалы Matter: температура и влажность × 100 → °C/%, давление
+(кПа × 10) → гПа, освещённость (кодирование log10) → лк, мощность/
+ток/напряжение (мВт/мА/мВ) → Вт/А/В, энергия (мВт·ч) → кВт·ч,
+батарея (0–200) → %, позиции штор — в «проценты открытости».
+Произносимое действие <code>value</code> классифицирует показания по
+семантическому ключу, поэтому числовые id кластеров Matter наружу
+не выглядывают.</li>
+<li><strong>Доступность</strong>: флаг <code>available</code> контроллера — это реальное
+состояние устройства; узлы без него считаются в сети (плагин
+никогда не придумывает «офлайн»).</li>
+<li><strong>Подключение новых устройств</strong>: в Matter направление обратное
+радиокнопке сопряжения — <strong>код показывает само устройство</strong>.
+<code>pair</code> отправляет <code>commission_with_code</code> со строкой QR (<code>MT:…</code>)
+или ручным кодом сопряжения устройства в режиме сопряжения;
+обнаружение — только по сети (у сайдкара нет Bluetooth). После
+подключения дамп узлов обновляется, новые эндпоинты появляются в
+сетке.</li>
+<li><strong>Цикл обновления</strong>: каждые 60 с плагин держит WebSocket живым
+(автопереподключение после обрыва, при переподключении снова
+<code>start_listening</code>); каждые 5 минут свежие числовые показания всех
+устройств уходят в историю; ежедневная чистка после 370 дней.
+Всё, что меняет holai, публикует <code>matter.device</code> в шину событий.</li>
+</ul>
+<h2 id="установка">Установка</h2>
+<ol>
+<li><strong>Установите плагин</strong> (локальная папка <code>server/plugins/matter/</code>;
+перезапустите core, чтобы загрузчик его подхватил). Плагин везёт
+compose-файл сайдкара (<code>docker-compose.yml</code>) с контроллером
+<strong>Matter Server</strong>; установщик вливает его в основной стек.
+Контроллеру нужен настоящий сетевой доступ для mDNS: штатный
+сервис работает с <code>network_mode: host</code> (официальная
+рекомендация — на Docker Desktop сначала включите её фичу
+host networking). Запуск: <code>docker compose up -d matter-server</code>.
+Ткань (ключи сопряжения) лежит в Docker-томе — включите её в
+бэкапы.</li>
+<li><strong>Подключите устройства в ткань контроллера.</strong> Либо нажмите
+кнопку сопряжения на устройстве и прочитайте его код (наклейка
+QR / экран «сопряжение» в его приложении), либо — для устройств,
+уже подключённых к другому контроллеру, — откройте окно
+подключения («поделиться» устройством) и вставьте показанный
+код. Введите код на странице плагина (<strong>Сопрячь устройство</strong>) —
+дальше контроллер всё сделает сам.</li>
+<li><strong>Дайте устройствам имена в духе комнат</strong> («кухонный свет») — имя
+попадёт в <code>nodeLabel</code>, который читает плагин (переименование в
+приложении устройства или фронтенде моста тоже работает).</li>
+<li><strong>Наведите страницу плагина на контроллер</strong>: по умолчанию
+<code>ws://host.docker.internal:5580/ws</code> для штатного сайдкара уже
+верно; нажмите <strong>Проверить</strong>.</li>
+<li>Без достижимого контроллера всё деградирует в конкретные
+подсказки с точным недостающим шагом, а не падает.</li>
+</ol>
+<h2 id="страница-админа-pui-matter">Страница админа (<code>#/pui/matter</code>)</h2>
+<ul>
+<li><strong>Подключение</strong> — URL контроллера, <strong>Проверить</strong> (соединяется,
+выгружает ткань и считает устройства), <strong>Удалить</strong>.</li>
+<li><strong>Добавить новые устройства</strong> — поле кода сопряжения + кнопка:
+контроллер подключает устройство по сети; новые эндпоинты
+появляются в сетке ниже (там их и переименуйте).</li>
+<li><strong>Устройства</strong> — сетка карточек (поле фильтра + «показывать
+офлайн»): настоящий выключатель вкл/выкл у каждого
+переключаемого устройства, ползунок яркости на диммерах, позиция
+штор + открыть/закрыть, замок, ±1° термостата, живые показания
+датчиков (температура, влажность, мощность, энергия,
+освещённость, давление, батарея, …) строками карточки, детальный
+просмотр свойств у каждого устройства и общее обновление;
+автообновление каждые 15 с. Клик по имени карточки переименовывает
+устройство инлайн (✓ сохраняет локальный алиас, ✕/Esc отменяет;
+пустое возвращает имя из ткани) — алиас это то, на что матчат
+голосовой ассистент и поиск. Иконка графика открывает
+<strong>историю</strong> (ниже).</li>
+</ul>
+<h2 id="история-и-графики">История и графики</h2>
+<p>Каждые <strong>5 минут</strong> плагин складывает свежие числовые свойства
+каждого устройства в общую базу — по строке на устройство в день,
+чистится после <strong>370 дней</strong> (год графиков). Иконка графика открывает
+окно этого устройства: любое числовое свойство рядом, готовые
+периоды (7 д / 30 д / 3 / 6 / 12 мес.) или свой диапазон, авто- или
+фиксированная корзинка. Для <code>power</code> график интегрирует корзинки в
+энергию (итог периода в <code>кВт·ч</code>, пунктирная накопительная линия);
+для счётчиков (<code>energy</code>, уже в кВт·ч) он суммирует дельты через
+сбросы; для простых датчиков показывает усреднённый ряд с
+min/avg/max.</p>
+<p>Маршрут истории: <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>.</p>
+<h2 id="инструмент-matter">Инструмент <code>matter</code></h2>
+<p><code>POST /api/v1/tools/matter</code> (роли <code>user+</code>; гости не могут — как и в
+других скоупах устройств holai, токенам kid нужен грант скоупа от
+админа):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>аргументы</th>
+<th>что делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td>необязательный <code>query</code></td>
+<td>список устройств с типом, состоянием в сети и последним статусом (фильтруется по имени, если задан <code>query</code>)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, необязательный <code>reading</code> (<code>temperature</code>/<code>humidity</code>/<code>illuminance</code>/<code>pressure</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>читает показания датчиков устройства и отвечает словами — вопросы «какая температура на кухне?»; показания произносятся в реальных единицах (°C/%, лк, гПа, В/А/Вт/кВт·ч — плагин пересчитывает шкалы Matter). Комнатная температура термостата отвечает на «температуру»</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, необязательный <code>value</code></td>
+<td>переключает устройство по (нечётко сматченному) имени: <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>color_temp</code> (кельвины), <code>position</code> (0–100, шторы), <code>speed</code> (<code>low</code>/<code>medium</code>/<code>high</code> или проценты), <code>temp</code> (°C, термостат), <code>mode</code> (heat/cool/auto/off …), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>полные детали, включая сырой список атрибутов (<code>dpCodes</code> с кластером, атрибутом, значением и путём <code>эндпоинт/кластер/атрибут</code>)</td>
+</tr>
+<tr>
+<td><code>pair</code></td>
+<td><code>code</code> (только админ)</td>
+<td>подключает устройство по его коду сопряжения (строка QR <code>MT:…</code> или ручной код); обнаружение только по сети</td>
+</tr>
+<tr>
+<td><code>dp</code></td>
+<td><code>device</code>, <code>dpCode</code>, <code>dpValue</code> (только админ)</td>
+<td>сырая запись атрибута <code>&quot;&lt;эндпоинт&gt;/&lt;кластер&gt;/&lt;атрибут&gt;&quot;</code> для всего, чего не покрыл маппер</td>
+</tr>
+</tbody></table>
+<p>Типовой поток агента: <code>devices {query:&quot;спальня&quot;}</code> → <code>control {device:&quot;свет в спальне&quot;, command:&quot;off&quot;}</code>. Неоднозначные имена
+возвращают ближайшие имена устройств в ошибке, чтобы голосовой
+повтор сработал. Для вопросов о датчиках хватает
+<code>value {device:&quot;кухня&quot;}</code> — текст ответа произносит ассистент.</p>
+<p>Своего хранилища сцен у контроллера нет — сцены живут в
+экосистемах-контроллерах (приложениях на телефоне), поэтому у
+инструмента нет действий scenes/trigger.</p>
+<h2 id="маршруты-бэкенд-страницы-плагина">Маршруты (бэкенд страницы плагина)</h2>
+<table>
+<thead>
+<tr>
+<th>Метод/Путь</th>
+<th>Роль</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>конфиг + состояние соединения + информация о контроллере/ткани</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>сохраняет <code>{url}</code> — переподключается</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/matter/config</code></td>
+<td>admin</td>
+<td>удаляет сохранённый конфиг</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/test</code></td>
+<td>admin</td>
+<td>проба соединения: число устройств + ткань + версия SDK</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/devices</code></td>
+<td>user</td>
+<td>список устройств с последним статусом</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/device/:id</code></td>
+<td>user</td>
+<td>детали, включая сырой список атрибутов</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/matter/device/:id/history</code></td>
+<td>user</td>
+<td>ряды графиков</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/control</code></td>
+<td>user</td>
+<td>смаппленная команда <code>{device, command, value?}</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/matter/device/:id/name</code></td>
+<td>user</td>
+<td>сохранить/удалить локальный алиас</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/refresh</code></td>
+<td>user</td>
+<td>переподключить клиент и выгрузить ткань заново</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/pair</code></td>
+<td>admin</td>
+<td><code>{code}</code> подключить устройство</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/matter/device/:id/commands</code></td>
+<td>admin</td>
+<td>сырая запись атрибута <code>{path: &quot;кластер/атрибут&quot;, value}</code> на эндпоинте устройства</td>
+</tr>
+</tbody></table>
+<h2 id="тесты">Тесты</h2>
+<p><code>server/tests/matter.js</code> гоняется полностью офлайн против
+<strong>фальшивого WebSocket-клиента</strong>, который играет контроллер
+(отвечает на каждую API-команду и умеет толкать события
+атрибутов): <code>node tests/matter.js</code>. Он проверяет поток подключения
+(информация сервера, дамп <code>start_listening</code>), модель
+эндпоинт→устройство (мосты, одиночные узлы, пропуск служебных
+эндпоинтов, имена), семантические ключи состояний со всеми
+пересчётами единиц, живые обновления по событиям
+(атрибут/узел/эндпоинт), маппинг команд для диммеров/выключателей/
+розеток/штор/вентиляторов/термостатов/замков (включая HSV, кельвины,
+перевёрнутую шкалу штор и масштаб уставок), нечёткий матчинг имён с
+подсказками, произносимые формулировки <code>value</code> (многоязычные списки
+слов, en/ru), сопряжение (только админ, сетевой код), маршруты
+конфига, сэмплирование + агрегация истории + маршрут графика и
+контроль ролей.</p>
+<h2 id="устранение-неполадок">Устранение неполадок</h2>
+<ul>
+<li><strong><code>controller unreachable</code></strong> — неверный URL или сайдкар не
+запущен: <code>docker compose up -d matter-server</code>. Внутри Docker
+Desktop <code>ws://host.docker.internal:5580/ws</code> уже верен; на
+Linux-хосте добавьте сервису core отображение host-gateway для
+<code>host.docker.internal</code> (или запустите контроллер в сети проекта и
+используйте <code>ws://matter-server:5580/ws</code>).</li>
+<li><strong>Подключение падает</strong> — устройство не в режиме сопряжения
+(нажмите его кнопку снова), код введён с ошибкой или сетевой путь
+до устройства сломан: Matter требует mDNS + IPv6 в локальной
+сети; логи контроллера скажут, какая сторона виновата.</li>
+<li><strong>Проверка ОК, но устройств нет</strong> — в ткани пока нет подключённых
+устройств: подключите их (см. Установка) и нажмите <strong>Обновить</strong>.</li>
+<li><strong>Устройство отвечает «команда недоступна»</strong> — его кластеры не
+дают подходящей записи (например, чистый датчик): действие <code>dp</code>
+пишет любой сырой атрибут, который устройство принимает (пути
+перечислены в детальном просмотре свойств).</li>
+<li><strong>Устройство офлайн сразу после подключения</strong> — устройства на
+батарейках спят; контроллер отметит их доступными при следующем
+отчёте. Без сигнала доступности плагин считает устройства в сети.</li>
+<li><strong>Код сопряжения уже использован</strong> — устройство держит ограниченное
+число тканей; освободите одну в приложении устройства (или в
+списке тканей контроллера) и попробуйте снова.</li>
+<li><strong>Новые устройства не появляются</strong> — нажмите <strong>Обновить</strong>
+(перевыгрузка ткани) или дождитесь ближайшего тика warmup.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: декабрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/plugins/manage_light/" data-astro-cid-hcr6y5nv>← manage_light — освещение комнат</a> <a class="btn btn-mint" href="/ru/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>Медиатека (Music Assistant) →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 726.891,
+  "title": "Architecture",
+  "slug": "architecture",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 91.377
+    },
+    {
+      "id": "c3",
+      "start": 211.333
+    },
+    {
+      "id": "c4",
+      "start": 450.908
+    },
+    {
+      "id": "c5",
+      "start": 455.579
+    },
+    {
+      "id": "c6",
+      "start": 617.733
+    }
+  ]
+}

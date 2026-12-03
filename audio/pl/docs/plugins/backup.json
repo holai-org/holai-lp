@@ -1,0 +1,40 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 418.003,
+  "title": "backup — kopie zapasowe ZIP na wypadek awarii i ich wycofanie",
+  "slug": "plugins/backup",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 40.81
+    },
+    {
+      "id": "c3",
+      "start": 138.766
+    },
+    {
+      "id": "c4",
+      "start": 184.206
+    },
+    {
+      "id": "c5",
+      "start": 276.562
+    },
+    {
+      "id": "c6",
+      "start": 368.538
+    },
+    {
+      "id": "c7",
+      "start": 378.415
+    }
+  ]
+}

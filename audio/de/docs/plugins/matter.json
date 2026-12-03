@@ -1,0 +1,48 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 916.898,
+  "title": "matter — Matter-Geräte über den Matter-Server-Controller",
+  "slug": "plugins/matter",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 83.822
+    },
+    {
+      "id": "c3",
+      "start": 109.125
+    },
+    {
+      "id": "c4",
+      "start": 415.001
+    },
+    {
+      "id": "c5",
+      "start": 537.02
+    },
+    {
+      "id": "c6",
+      "start": 616.928
+    },
+    {
+      "id": "c7",
+      "start": 679.778
+    },
+    {
+      "id": "c8",
+      "start": 728.256
+    },
+    {
+      "id": "c9",
+      "start": 796.782
+    }
+  ]
+}

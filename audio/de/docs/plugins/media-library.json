@@ -1,0 +1,36 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 323.882,
+  "title": "Mediathek (Music Assistant)",
+  "slug": "plugins/media-library",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 52.151
+    },
+    {
+      "id": "c3",
+      "start": 175.165
+    },
+    {
+      "id": "c4",
+      "start": 234.922
+    },
+    {
+      "id": "c5",
+      "start": 257.139
+    },
+    {
+      "id": "c6",
+      "start": 285.309
+    }
+  ]
+}

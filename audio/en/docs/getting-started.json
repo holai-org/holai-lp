@@ -1,0 +1,44 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 468.694,
+  "title": "Getting started",
+  "slug": "getting-started",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 11.275
+    },
+    {
+      "id": "c3",
+      "start": 140.555
+    },
+    {
+      "id": "c4",
+      "start": 174.991
+    },
+    {
+      "id": "c5",
+      "start": 262.572
+    },
+    {
+      "id": "c6",
+      "start": 403.785
+    },
+    {
+      "id": "c7",
+      "start": 438.347
+    },
+    {
+      "id": "c8",
+      "start": 455.081
+    }
+  ]
+}

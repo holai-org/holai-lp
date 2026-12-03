@@ -1,0 +1,28 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 108.716,
+  "title": "managelight — oświetlenie pomieszczeń",
+  "slug": "plugins/manage_light",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 13.749
+    },
+    {
+      "id": "c3",
+      "start": 39.18
+    },
+    {
+      "id": "c4",
+      "start": 82.708
+    }
+  ]
+}
