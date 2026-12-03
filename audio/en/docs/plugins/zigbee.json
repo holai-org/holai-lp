@@ -1,0 +1,48 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 638.804,
+  "title": "zigbee — Zigbee devices via Zigbee2MQTT",
+  "slug": "plugins/zigbee",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 52.418
+    },
+    {
+      "id": "c3",
+      "start": 75.917
+    },
+    {
+      "id": "c4",
+      "start": 227.013
+    },
+    {
+      "id": "c5",
+      "start": 329.464
+    },
+    {
+      "id": "c6",
+      "start": 417.673
+    },
+    {
+      "id": "c7",
+      "start": 475.01
+    },
+    {
+      "id": "c8",
+      "start": 510.114
+    },
+    {
+      "id": "c9",
+      "start": 553.432
+    }
+  ]
+}

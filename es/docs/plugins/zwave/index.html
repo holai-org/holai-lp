@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>zwave — dispositivos Z-Wave vía Z-Wave JS UI — holai docs</title><meta name="description" content="Un plugin preconstruido que conecta dispositivos Z-Wave (luces, enchufes, interruptores de pared, persianas/estores, ventiladores, termostatos, cerraduras, sirenas y cualquier sens"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="zwave — dispositivos Z-Wave vía Z-Wave JS UI — holai docs"><meta property="og:description" content="Un plugin preconstruido que conecta dispositivos Z-Wave (luces, enchufes, interruptores de pared, persianas/estores, ventiladores, termostatos, cerraduras, sirenas y cualquier sens"><meta property="og:type" content="article"><meta property="og:url" content="/es/docs/plugins/zwave/"><meta property="og:locale" content="es_ES"><link rel="canonical" href="/es/docs/plugins/zwave/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/zwave/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/zwave/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/zwave/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/zwave/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/zwave/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/zwave/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/zwave/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/zwave/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/es/docs/plugins/zwave/#doc","name":"zwave — dispositivos Z-Wave vía Z-Wave JS UI","url":"https://holai.org/es/docs/plugins/zwave/","description":"Un plugin preconstruido que conecta dispositivos Z-Wave (luces, enchufes, interruptores de pared, persianas/estores, ventiladores, termostatos, cerraduras, sirenas y cualquier sens","inLanguage":"es","dateModified":"2026-12-16","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/es/docs/plugins/zwave/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/es/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/es/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/es/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"zwave — dispositivos Z-Wave vía Z-Wave JS UI","item":"https://holai.org/es/docs/plugins/zwave/"}]},{"@type":"AudioObject","@id":"https://holai.org/es/docs/plugins/zwave/#audio","name":"Escucha esta página — zwave — dispositivos Z-Wave vía Z-Wave JS UI","description":"Un plugin preconstruido que conecta dispositivos Z-Wave (luces, enchufes, interruptores de pared, persianas/estores, ventiladores, termostatos, cerraduras, sirenas y cualquier sens","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/es/docs/plugins/zwave.webm","duration":"PT906S","inLanguage":"es","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/es/docs/plugins/zwave/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="zwave — dispositivos Z-Wave vía Z-Wave JS UI" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/es/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/es/docs/" class data-astro-cid-hcr6y5nv>Documentación de holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/getting-started/" class data-astro-cid-hcr6y5nv>Primeros pasos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/architecture/" class data-astro-cid-hcr6y5nv>Arquitectura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>El agente y el idioma de respuesta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/api/" class data-astro-cid-hcr6y5nv>Referencia de la API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel de administración</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/deployment/" class data-astro-cid-hcr6y5nv>Despliegue</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/hub/" class data-astro-cid-hcr6y5nv>Acceso remoto mediante un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/client/" class data-astro-cid-hcr6y5nv>El cliente (app Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/speaker/" class data-astro-cid-hcr6y5nv>Altavoz inteligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Desarrollo de plugins holai (contrato de la API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — copias zip para recuperación ante desastres y su deshacer</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detección de objetos RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acciones en apps SaaS online</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — aprovisionamiento de dispositivos desde el navegador</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — el agente escribe en Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — iluminación de habitaciones</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/matter/" class data-astro-cid-hcr6y5nv>matter — dispositivos Matter a través del controlador Matter Server</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/mqtt/" class data-astro-cid-hcr6y5nv>mqtt — dispositivos por el broker MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento del hogar («segundo cerebro»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día entero</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatizaciones del hogar por condiciones de dispositivos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — dispositivos del ecosistema Tuya</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zigbee/" class data-astro-cid-hcr6y5nv>zigbee — dispositivos Zigbee vía Zigbee2MQTT</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/zwave/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>zwave — dispositivos Z-Wave vía Z-Wave JS UI</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/zwave/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/zwave/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><strong data-astro-cid-hcr6y5nv>ES</strong><a href="/de/docs/plugins/zwave/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/zwave/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/zwave/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/zwave/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copiar" data-copied-label="¡Copiado!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/es/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins/zwave/" data-astro-cid-hcr6y5nv>zwave — dispositivos Z-Wave vía Z-Wave JS UI</a>  </nav> <div class="audioplayer glass" data-ap data-lang="es" data-audio-src="/audio/es/docs/plugins/zwave.webm" data-manifest="/audio/es/docs/plugins/zwave.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;zwave — dispositivos Z-Wave vía Z-Wave JS UI&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Un hogar, un broker&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Cómo funciona&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Puesta en marcha&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Página de administración (/pui/zwave)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Historial y gráficas&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;La herramienta zwave&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Pruebas&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Resolución de problemas&quot;}]" data-labels="{&quot;title&quot;:&quot;Escucha esta página&quot;,&quot;play&quot;:&quot;Reproducir la versión de audio&quot;,&quot;pause&quot;:&quot;Pausar la versión de audio&quot;,&quot;back15&quot;:&quot;Ir atrás 15 segundos&quot;,&quot;fwd15&quot;:&quot;Avanzar 15 segundos&quot;,&quot;speed&quot;:&quot;Velocidad&quot;,&quot;chapters&quot;:&quot;Capítulos&quot;,&quot;linkMoment&quot;:&quot;Copiar enlace a este momento&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;,&quot;loading&quot;:&quot;Cargando el audio…&quot;,&quot;fail&quot;:&quot;La versión de audio no está disponible ahora.&quot;,&quot;progressAria&quot;:&quot;Barra de progreso del audio&quot;,&quot;qWord&quot;:&quot;Pregunta:&quot;,&quot;aWord&quot;:&quot;Respuesta:&quot;,&quot;chIntro&quot;:&quot;Sobre holai&quot;,&quot;chHero&quot;:&quot;En breve&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Escucha esta página</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barra de progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Ir atrás 15 segundos" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Reproducir la versión de audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avanzar 15 segundos" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Velocidad</span> <select data-ap-speed aria-label="Velocidad" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copiar enlace a este momento" title="Copiar enlace a este momento" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Capítulos</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>zwave — dispositivos Z-Wave vía Z-Wave JS UI</h1>
+<p>Un plugin preconstruido que conecta <strong>dispositivos Z-Wave</strong> (luces,
+enchufes, interruptores de pared, persianas/estores, ventiladores,
+termostatos, cerraduras, sirenas y cualquier sensor que entreviste el
+controlador) a holai. El cerebro de la integración es
+<strong><a href="https://zwave-js.github.io/zwave-js-ui/">Z-Wave JS UI</a></strong> (el gateway
+Z-Wave estándar): habla con el controlador USB y publica todo en un
+<strong>broker MQTT</strong>; el plugin dialoga con ese broker usando la API de
+tópicos documentada oficialmente (<code>&lt;prefix&gt;/&lt;nodo&gt;/…/set</code> para escritura
+de valores, las APIs del gateway <code>getNodes</code>/<code>startInclusion</code>/escenas,
+<code>&lt;nodo&gt;/status</code> para disponibilidad, <code>&lt;nodo&gt;/nodeinfo</code> para detalles).
+Incluye caché de dispositivos desde la respuesta <code>getNodes</code>, estado en
+vivo por suscripción, un mapeador de comandos, invocación de escenas,
+gestión de inclusión, un sondeador de estado y muestreo de historial de
+5 minutos.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Herramienta</td>
+<td><code>zwave</code> (rol <code>kid</code>; scopes <code>devices:zwave:read</code> / <code>devices:zwave:write</code>)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Rejilla de dispositivos con interruptores/deslizadores/sensores, renombrar, botón de inclusión, escenas, gráficas de historial, tarjetas widget de runtime</td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td>URL del broker MQTT, tópico base, nombre del gateway, usuario/contraseña</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>filas de db <code>plugin-zwave-*</code> (<code>config</code>, <code>aliases</code>, <code>hist-…</code>) — sin ficheros en disco</td>
+</tr>
+<tr>
+<td>Servicios externos</td>
+<td>Un <strong>broker MQTT</strong> (el plugin trae un sidecar <code>mosquitto</code>) + <strong>Z-Wave JS UI</strong> (sidecar, necesita el controlador USB pasado al contenedor) — ambos degradan con pistas cuando faltan</td>
+</tr>
+</tbody></table>
+<h2 id="un-hogar-un-broker">Un hogar, un broker</h2>
+<p>Esta es una integración <strong>a nivel de casa</strong>: todos los dispositivos de
+la red Z-Wave son visibles para quien pase la verificación de
+rol/scope. Los nombres de dispositivo son los que les diste en el
+gateway (el botón de renombrar guarda un alias local con el que coincide
+el asistente de voz, sin tocar el controlador).</p>
+<h2 id="cómo-funciona">Cómo funciona</h2>
+<ul>
+<li><strong>Config: <code>url</code> / <code>base</code> / <code>name</code> / <code>username</code> / <code>password</code></strong> viven en
+<code>ctx.sqlStore</code>; las variables de entorno <code>ZWAVE_MQTT_URL</code>,
+<code>ZWAVE_MQTT_BASE</code>, <code>ZWAVE_MQTT_NAME</code>, <code>ZWAVE_MQTT_USERNAME</code>,
+<code>ZWAVE_MQTT_PASSWORD</code> funcionan como valores por defecto (la store
+gana). URL por defecto <code>mqtt://mosquitto:1883</code> (el sidecar incluido),
+tópico base por defecto <code>zwave</code>, nombre de gateway por defecto
+<code>zwave-js-ui</code> (el campo «name» de los ajustes MQTT del gateway).</li>
+<li><strong>Una conexión MQTT</strong> se suscribe a <code>&lt;base&gt;/#</code>. La lista de
+dispositivos viene de la <strong>llamada a la API <code>getNodes</code> del gateway</strong>
+(nombres, ubicaciones, información del producto y cada valueId con sus
+capacidades); los tópicos de valores retained llenan la caché de
+estado en vivo, así que las lecturas nunca tocan la red y las
+respuestas de voz son instantáneas. Los tópicos <code>…/status</code> llevan el
+indicador listo/muerto y <code>…/nodeinfo</code> fusiona renombres y cambios de
+producto.</li>
+<li><strong>Modos de tópicos</strong>: el gateway publica los valores bien como
+<code>&lt;ubicación&gt;/&lt;nombre&gt;/&lt;Clase&gt;/endpoint_N/&lt;Propiedad&gt;</code> (modo named),
+bien como <code>&lt;ubicación&gt;/&lt;id&gt;/&lt;cc&gt;/&lt;endpoint&gt;/&lt;property&gt;</code> (modo
+valueId), además de formas con ubicación-nombre unidas para
+status/nodeinfo. El plugin registra todas las formas por nodo desde la
+respuesta <code>getNodes</code> y atribuye cada tópico entrante con exactitud: el
+valor de un contador se registra bajo ambas claves de propiedad, un
+enchufe multicanal bajo sus endpoints.</li>
+<li><strong>Control</strong> publica <code>{&quot;value&quot;: …}</code> al tópico del valor + <code>/set</code>:
+<code>targetValue</code> <code>true/false</code> (interruptores binarios), niveles <code>0–99</code>
+(dimmers: on/off lleva al máximo/mínimo), <code>targetColor</code> <code>&quot;#rrggbb&quot;</code>
+(convertido del HSV hablado), <code>setpoint</code> en °C (termostatos, recortado
+al rango del valor), <code>mode</code> por etiqueta de estado, <code>targetMode</code>
+<code>true/false</code> (cerraduras). Los dispositivos multicanal aceptan un
+número de enchufe que mapea al endpoint. Tras publicar, el plugin
+espera (hasta ~3 s) el eco del valor reportado (<code>currentValue</code>) antes
+de responder — los dispositivos Z-Wave reportan de forma asíncrona.</li>
+<li><strong>Disponibilidad</strong>: los nodos con reporte de estado muestran su estado
+real; sin él cuentan como en línea (el plugin nunca inventa
+&quot;desconectado&quot;).</li>
+<li><strong>Inclusión</strong>: <code>permit</code> inicia la inclusión (API <code>startInclusion</code>) y la
+detiene sola tras la ventana (10–300 s, por defecto 60); la página de
+administración muestra la cuenta atrás. Los dispositivos seguros (S2)
+confirman su clave en el frontend del gateway; el emparejamiento es el
+botón del dispositivo.</li>
+<li><strong>Bucle de refresco</strong>: cada 60 s el plugin mantiene viva la conexión
+MQTT (el cliente reconecta solo) y recarga la lista de nodos tras una
+reconexión; cada 5 minutos las lecturas numéricas frescas de todos los
+dispositivos se muestrean en el historial; poda diaria tras 370 días.
+Todo lo que holai cambia publica <code>zwave.device</code> en el bus de eventos.</li>
+</ul>
+<h2 id="puesta-en-marcha">Puesta en marcha</h2>
+<ol>
+<li><strong>Instala el plugin</strong> (carpeta local <code>server/plugins/zwave/</code>;
+reinicia el core para que el cargador lo recoja). El plugin trae un
+fichero compose de sidecars opcional (<code>docker-compose.yml</code>) con
+<strong>mosquitto + zwave-js-ui</strong>; el instalador lo fusiona en la pila
+principal. Z-Wave JS UI necesita el <strong>controlador USB</strong>: ajusta el
+mapeo <code>devices:</code> del servicio (la ruta estable <code>/dev/serial/by-id/…</code>
+de tu stick, mapeada a <code>/dev/zwave</code>) y arranca: <code>docker compose up -d mosquitto zwave-js-ui</code>.</li>
+<li><strong>Configuración inicial en el frontend del gateway</strong> (puerto <code>8091</code>
+del contenedor, publicado en <code>127.0.0.1:8098</code>): Ajustes → Z-Wave →
+Serial Port <code>/dev/zwave</code>; luego Ajustes → MQTT: activa el gateway,
+URL del broker <code>mqtt://mosquitto:1883</code>, prefijo de tópicos <code>zwave</code> (la
+base por defecto del plugin). Esta configuración única se hace en la
+interfaz propia del gateway — no ofrece configuración por variables
+de entorno.</li>
+<li><strong>Incluye dispositivos</strong> (frontend del gateway → &quot;Add node&quot;/inclusión,
+o el botón <strong>Abrir red</strong> de la página del plugin → botón de
+emparejamiento del dispositivo) y ponles <strong>nombres de habitación</strong>
+(&quot;kitchen light&quot;).</li>
+<li><strong>Configura el plugin</strong> en su página: URL del broker (dentro de la red
+compose <code>mqtt://mosquitto:1883</code> ya es correcta), tópico base, nombre
+del gateway (el de los ajustes MQTT del gateway) y credenciales
+opcionales del broker; pulsa <strong>Probar</strong>.</li>
+<li>Sin un broker accesible todo degrada a pistas accionables con el paso
+que falta exacto, en lugar de fallar.</li>
+</ol>
+<p>Ejecutar Z-Wave JS UI en otro sitio (una Raspberry Pi, el add-on Z-Wave
+JS de Home Assistant con su propio gateway MQTT, …) es igual de válido —
+el plugin solo necesita la URL del broker, el tópico base y el nombre
+del gateway.</p>
+<h2 id="página-de-administración-pui-zwave">Página de administración (<code>#/pui/zwave</code>)</h2>
+<ul>
+<li><strong>Conexión</strong> — URL del broker, tópico base, nombre del gateway,
+usuario/contraseña (contraseña write-only), <strong>Probar</strong> (conecta, carga
+la lista de nodos y cuenta dispositivos), <strong>Quitar</strong>.</li>
+<li><strong>Añadir dispositivos nuevos</strong> — un botón de inclusión con chip de
+cuenta atrás: abre la red durante 60 s (o la duración elegida), se
+detiene solo; los dispositivos seguros confirman su clave en el
+frontend del gateway.</li>
+<li><strong>Dispositivos</strong> — una rejilla de tarjetas (caja de filtro + &quot;mostrar
+desconectados&quot;): un interruptor on/off real para cada dispositivo
+conmutable (incluidos enchufes de dispositivos multicanal), un
+deslizador de brillo en dimmers, posición de persiana + abrir/cerrar,
+cerradura, ±1° de termostato, lecturas de sensores en vivo
+(temperatura, humedad, potencia, energía, iluminancia, presión,
+batería, …) como líneas de tarjeta, vista de detalle de propiedades
+por dispositivo y un refresco global; auto-refresco cada 15 s. Pulsar
+el nombre de la tarjeta renombra el dispositivo en línea (✓ guarda el
+alias local, ✕/Esc cancela; vacío vuelve al nombre del gateway) — el
+alias es con lo que coinciden el asistente de voz y la búsqueda. El
+icono de gráfica de la tarjeta abre el <strong>historial</strong> (abajo).</li>
+<li><strong>Escenas</strong> — cada escena guardada en el gateway con un botón de
+ejecución.</li>
+</ul>
+<h2 id="historial-y-gráficas">Historial y gráficas</h2>
+<p>Cada <strong>5 minutos</strong> el plugin muestrea las propiedades numéricas frescas
+de cada dispositivo en la base central — una fila por dispositivo y día,
+podada tras <strong>370 días</strong> (un año de gráficas). El icono de gráfica abre
+un modal para ese dispositivo: cualquier propiedad numérica como serie,
+periodos predefinidos (7 d / 30 d / 3 / 6 / 12 meses) o un rango propio,
+agrupación automática o fija. Para <code>power</code> la gráfica integra los
+intervalos en energía (total del periodo en <code>kWh</code>, línea acumulada
+punteada); para contadores (<code>energy</code>, ya en kWh) suma los deltas a
+través de los reinicios; para sensores simples muestra la serie promedio
+con min/avg/max.</p>
+<p>Ruta de historial: <code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code>.</p>
+<h2 id="la-herramienta-zwave">La herramienta <code>zwave</code></h2>
+<p><code>POST /api/v1/tools/zwave</code> (roles <code>user+</code>; los invitados no pueden —
+como en los demás scopes de dispositivos de holai, los tokens kid
+necesitan el grant de scope del admin):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>argumentos</th>
+<th>qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td><code>query</code> opcional</td>
+<td>lista de dispositivos con tipo, estado en línea y último estado (filtrada por nombre si se da <code>query</code>)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, opcional <code>reading</code> (<code>temperature</code>/<code>humidity</code>/<code>illuminance</code>/<code>pressure</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>lee los valores de sensores de un dispositivo y responde en palabras — preguntas del estilo «¿qué temperatura hace en la cocina?»; las lecturas se pronuncian en unidades reales (°C/%, lx, hPa, V/A/W/kWh — Z-Wave informa unidades reales, sin escalado). Clasificación por unidad: el registro en vatios de un contador es <code>power</code>, el de kWh es <code>energy</code></td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, opcional <code>value</code>, <code>outlet</code></td>
+<td>conmuta un dispositivo por nombre (con coincidencia difusa): <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>position</code> (0–100, persianas), <code>speed</code> (<code>low</code>/<code>medium</code>/<code>high</code> o porcentaje), <code>temp</code> (°C, termostato), <code>mode</code> (por etiqueta de estado: heat/cool/auto/off …), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>detalle completo incluida la lista de valueIds en crudo (<code>dpCodes</code> con propiedad, clase de comando, endpoint, unidad, lectura/escritura)</td>
+</tr>
+<tr>
+<td><code>scenes</code></td>
+<td>—</td>
+<td>las escenas guardadas en el gateway</td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td><code>sceneId</code></td>
+<td>invoca una escena (por id o nombre)</td>
+</tr>
+<tr>
+<td><code>permit</code></td>
+<td>opcional <code>value</code> (segundos, por defecto 60)</td>
+<td>abre la red para dispositivos nuevos (solo admin)</td>
+</tr>
+<tr>
+<td><code>dp</code></td>
+<td><code>device</code>, <code>dpCode</code>, <code>dpValue</code>, opcional <code>outlet</code></td>
+<td>escritura de propiedad en crudo <code>{&quot;&lt;dpCode&gt;&quot;: &lt;dpValue&gt;}</code> para dispositivos no mapeados (solo admin)</td>
+</tr>
+</tbody></table>
+<p>El flujo típico del agente: <code>devices {query:&quot;dormitorio&quot;}</code> → <code>control {device:&quot;luz del dormitorio&quot;, command:&quot;off&quot;}</code>. Los nombres ambiguos
+devuelven los nombres más cercanos en el error para que el seguimiento
+por voz funcione. Para preguntas de sensores basta <code>value {device:&quot;cocina&quot;}</code> — el texto de la respuesta es lo que habla el
+asistente.</p>
+<h2 id="rutas-backend-de-la-página-del-plugin">Rutas (backend de la página del plugin)</h2>
+<table>
+<thead>
+<tr>
+<th>Método/Ruta</th>
+<th>Rol</th>
+<th>Qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/zwave/config</code></td>
+<td>admin</td>
+<td>config enmascarada + estado de conexión + versión del gateway</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/zwave/config</code></td>
+<td>admin</td>
+<td>guarda <code>{url, base, name, username, password}</code> — <code>password</code> vacío conserva la guardada; reconecta</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/zwave/config</code></td>
+<td>admin</td>
+<td>elimina la config guardada</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/zwave/test</code></td>
+<td>admin</td>
+<td>sonda de conexión: número de nodos + nombre del cliente del gateway + versión</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/zwave/devices</code></td>
+<td>user</td>
+<td>lista de dispositivos con el último estado</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/zwave/device/:id</code></td>
+<td>user</td>
+<td>detalle incluida la lista de valueIds</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/zwave/device/:id/history</code></td>
+<td>user</td>
+<td>series de gráficas</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/zwave/control</code></td>
+<td>user</td>
+<td>control mapeado <code>{device, command, value?, outlet?}</code></td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/zwave/device/:id/name</code></td>
+<td>user</td>
+<td>guarda/elimina el alias local</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/zwave/refresh</code></td>
+<td>user</td>
+<td>reconecta el cliente MQTT y vuelve a pedir la lista de nodos</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/zwave/permit</code></td>
+<td>admin</td>
+<td><code>{seconds?}</code> inicia la ventana de inclusión</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/zwave/scenes</code></td>
+<td>user</td>
+<td>las escenas del gateway</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/zwave/trigger</code></td>
+<td>user</td>
+<td><code>{sceneId}</code> invoca una escena (publica <code>zwave.scene</code>)</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/zwave/device/:id/commands</code></td>
+<td>admin</td>
+<td>escritura en crudo <code>{property, value, endpoint?}</code></td>
+</tr>
+</tbody></table>
+<h2 id="pruebas">Pruebas</h2>
+<p><code>server/tests/zwave.js</code> se ejecuta completamente offline contra un
+<strong>cliente MQTT falso</strong> que representa al gateway (responde cada llamada
+<code>api/&lt;name&gt;/set</code>): <code>node tests/zwave.js</code>. Verifica el enrutado de
+tópicos en ambos modos del gateway (named/valueId, con y sin ubicación,
+valores de contador por claves de propiedad, node status/nodeinfo,
+filtrado de ecos), el mapeo de comandos para dimmers/interruptores/
+enchufes/persianas/ventiladores/termostatos/cerraduras (incluida la
+conversión HSV→RGB y el recorte de rangos), la coincidencia difusa de
+nombres con sugerencias, las formulaciones de <code>value</code> (listas de
+palabras multilingües, clasificación por unidades, en/ru), la invocación
+de escenas por la API del gateway, la inclusión (solo admin, ventana
+recortada), las rutas de configuración (contraseña enmascarada,
+write-only), el muestreo + agregación de historial y la ruta de
+gráficas, y el control de roles.</p>
+<h2 id="resolución-de-problemas">Resolución de problemas</h2>
+<ul>
+<li><strong><code>MQTT broker unreachable</code></strong> — URL errónea o mosquitto sin arrancar:
+<code>docker compose up -d mosquitto</code>. Dentro de la red compose el broker
+se alcanza como <code>mosquitto:1883</code>, no <code>localhost</code>.</li>
+<li><strong><code>the gateway did not answer the getNodes API call</code></strong> — el gateway
+MQTT no está activado en Z-Wave JS UI (Ajustes → MQTT) o su prefijo de
+tópicos difiere de la base del plugin. El botón Probar dice exactamente
+qué lado corregir.</li>
+<li><strong>Prueba OK pero sin dispositivos</strong> — el controlador aún no tiene
+nodos incluidos o la lista está vieja: pulsa <strong>Actualizar</strong>
+(reconecta y repite <code>getNodes</code>).</li>
+<li><strong>Un dispositivo responde &quot;command not available&quot;</strong> — sus valueIds no
+traen coincidencia escribible (p. ej. un sensor puro): la acción <code>dp</code>
+escribe cualquier propiedad en crudo que el gateway acepte.</li>
+<li><strong>Un dispositivo está desconectado justo tras la inclusión</strong> — los
+dispositivos a batería duermen; el reporte de estado sigue al estado
+del nodo en el gateway. Sin tópico de estado el plugin cuenta los
+dispositivos como en línea.</li>
+<li><strong>La inclusión no encuentra el dispositivo</strong> — la ventana es corta:
+pulsa el botón de emparejamiento mientras el chip de cuenta atrás es
+visible; los dispositivos seguros (S2) confirman su clave en el
+frontend del gateway.</li>
+<li><strong>Escenas vacías</strong> — aún no hay escenas guardadas en el gateway
+(créalas en su frontend).</li>
+<li><strong>No aparecen dispositivos nuevos</strong> — la lista de nodos viene de
+<code>getNodes</code>: pulsa <strong>Actualizar</strong> o espera el siguiente tic de warmup.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Actualizado: diciembre de 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/es/docs/plugins/zigbee/" data-astro-cid-hcr6y5nv>← zigbee — dispositivos Zigbee vía Z</a> <span data-astro-cid-hcr6y5nv></span> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

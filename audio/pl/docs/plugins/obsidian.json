@@ -1,0 +1,40 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 489.57,
+  "title": "obsidian — baza wiedzy domu („drugi mózg\")",
+  "slug": "plugins/obsidian",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 32.993
+    },
+    {
+      "id": "c3",
+      "start": 90.679
+    },
+    {
+      "id": "c4",
+      "start": 225.564
+    },
+    {
+      "id": "c5",
+      "start": 319.105
+    },
+    {
+      "id": "c6",
+      "start": 357.603
+    },
+    {
+      "id": "c7",
+      "start": 389.306
+    }
+  ]
+}

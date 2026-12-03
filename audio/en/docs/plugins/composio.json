@@ -1,0 +1,44 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 446.789,
+  "title": "composio — actions inside online SaaS apps",
+  "slug": "plugins/composio",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 28.075
+    },
+    {
+      "id": "c3",
+      "start": 129.166
+    },
+    {
+      "id": "c4",
+      "start": 182.79
+    },
+    {
+      "id": "c5",
+      "start": 247.321
+    },
+    {
+      "id": "c6",
+      "start": 322.208
+    },
+    {
+      "id": "c7",
+      "start": 352.095
+    },
+    {
+      "id": "c8",
+      "start": 364.649
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 753,
+  "title": "mqtt — urządzenia przez brokera MQTT",
+  "slug": "plugins/mqtt",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 42.199
+    },
+    {
+      "id": "c3",
+      "start": 64.868
+    },
+    {
+      "id": "c4",
+      "start": 313.497
+    },
+    {
+      "id": "c5",
+      "start": 417.793
+    },
+    {
+      "id": "c6",
+      "start": 506.374
+    },
+    {
+      "id": "c7",
+      "start": 566.728
+    },
+    {
+      "id": "c8",
+      "start": 606.898
+    },
+    {
+      "id": "c9",
+      "start": 658.409
+    }
+  ]
+}

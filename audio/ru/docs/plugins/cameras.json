@@ -1,0 +1,36 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 644.92,
+  "title": "cameras — обнаружение объектов по RTSP",
+  "slug": "plugins/cameras",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 26.761
+    },
+    {
+      "id": "c3",
+      "start": 109.375
+    },
+    {
+      "id": "c4",
+      "start": 546.7
+    },
+    {
+      "id": "c5",
+      "start": 607.438
+    },
+    {
+      "id": "c6",
+      "start": 628.59
+    }
+  ]
+}

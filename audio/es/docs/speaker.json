@@ -1,0 +1,48 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 930.703,
+  "title": "Altavoz inteligente — Raspberry Pi + ReSpeaker",
+  "slug": "speaker",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 32.844
+    },
+    {
+      "id": "c3",
+      "start": 192.161
+    },
+    {
+      "id": "c4",
+      "start": 239.778
+    },
+    {
+      "id": "c5",
+      "start": 267.822
+    },
+    {
+      "id": "c6",
+      "start": 286.422
+    },
+    {
+      "id": "c7",
+      "start": 389.214
+    },
+    {
+      "id": "c8",
+      "start": 505.007
+    },
+    {
+      "id": "c9",
+      "start": 718.803
+    }
+  ]
+}

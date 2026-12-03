@@ -1,0 +1,56 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1267.032,
+  "title": "tuya — slimme apparaten uit het Tuya-ecosysteem",
+  "slug": "plugins/tuya",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 40.759
+    },
+    {
+      "id": "c3",
+      "start": 60.066
+    },
+    {
+      "id": "c4",
+      "start": 159.389
+    },
+    {
+      "id": "c5",
+      "start": 407.204
+    },
+    {
+      "id": "c6",
+      "start": 515.681
+    },
+    {
+      "id": "c7",
+      "start": 598.237
+    },
+    {
+      "id": "c8",
+      "start": 760.874
+    },
+    {
+      "id": "c9",
+      "start": 905.497
+    },
+    {
+      "id": "c10",
+      "start": 974.35
+    },
+    {
+      "id": "c11",
+      "start": 1080.967
+    }
+  ]
+}

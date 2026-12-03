@@ -1,0 +1,24 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 70.719,
+  "title": "holai-documentatie",
+  "slug": "",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 44.745
+    },
+    {
+      "id": "c3",
+      "start": 54.291
+    }
+  ]
+}

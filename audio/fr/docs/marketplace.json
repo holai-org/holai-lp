@@ -1,0 +1,52 @@
+{
+  "lang": "fr",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 592.213,
+  "title": "Marketplace de plugins (npm)",
+  "slug": "marketplace",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 32.097
+    },
+    {
+      "id": "c3",
+      "start": 98.141
+    },
+    {
+      "id": "c4",
+      "start": 126.257
+    },
+    {
+      "id": "c5",
+      "start": 251.803
+    },
+    {
+      "id": "c6",
+      "start": 297.927
+    },
+    {
+      "id": "c7",
+      "start": 425.007
+    },
+    {
+      "id": "c8",
+      "start": 514.204
+    },
+    {
+      "id": "c9",
+      "start": 551.24
+    },
+    {
+      "id": "c10",
+      "start": 555.87
+    }
+  ]
+}

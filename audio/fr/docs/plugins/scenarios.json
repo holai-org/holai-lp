@@ -1,0 +1,44 @@
+{
+  "lang": "fr",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 490.73,
+  "title": "scenarios — automatisations de la maison à partir des conditions d'appareils",
+  "slug": "plugins/scenarios",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 52.364
+    },
+    {
+      "id": "c3",
+      "start": 138.719
+    },
+    {
+      "id": "c4",
+      "start": 206.369
+    },
+    {
+      "id": "c5",
+      "start": 281.928
+    },
+    {
+      "id": "c6",
+      "start": 416.22
+    },
+    {
+      "id": "c7",
+      "start": 421.681
+    },
+    {
+      "id": "c8",
+      "start": 460.381
+    }
+  ]
+}

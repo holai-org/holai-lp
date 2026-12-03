@@ -1,0 +1,48 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 798.593,
+  "title": "matter — Matter devices via the Matter Server controller",
+  "slug": "plugins/matter",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 60.782
+    },
+    {
+      "id": "c3",
+      "start": 81.072
+    },
+    {
+      "id": "c4",
+      "start": 351.725
+    },
+    {
+      "id": "c5",
+      "start": 460.048
+    },
+    {
+      "id": "c6",
+      "start": 531.508
+    },
+    {
+      "id": "c7",
+      "start": 589.215
+    },
+    {
+      "id": "c8",
+      "start": 631.06
+    },
+    {
+      "id": "c9",
+      "start": 694.039
+    }
+  ]
+}

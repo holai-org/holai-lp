@@ -1,0 +1,40 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 416.837,
+  "title": "backup — noodherstel-zip & restore",
+  "slug": "plugins/backup",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 44.097
+    },
+    {
+      "id": "c3",
+      "start": 136.69
+    },
+    {
+      "id": "c4",
+      "start": 182.045
+    },
+    {
+      "id": "c5",
+      "start": 268.548
+    },
+    {
+      "id": "c6",
+      "start": 361.292
+    },
+    {
+      "id": "c7",
+      "start": 369.771
+    }
+  ]
+}

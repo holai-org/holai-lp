@@ -1,0 +1,48 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 877.462,
+  "title": "matter — urządzenia Matter przez kontroler Matter Server",
+  "slug": "plugins/matter",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 71.651
+    },
+    {
+      "id": "c3",
+      "start": 98.019
+    },
+    {
+      "id": "c4",
+      "start": 379.713
+    },
+    {
+      "id": "c5",
+      "start": 505.507
+    },
+    {
+      "id": "c6",
+      "start": 586.717
+    },
+    {
+      "id": "c7",
+      "start": 643.189
+    },
+    {
+      "id": "c8",
+      "start": 693.386
+    },
+    {
+      "id": "c9",
+      "start": 765.752
+    }
+  ]
+}
