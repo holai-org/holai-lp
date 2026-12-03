@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;) — holai docs</title><meta name="description" content="Een kant-en-klare plugin die een Obsidian-kluis omsmelt tot het langetermijngeheugen van de AI: feiten, recepten, garanties, routines, ideeën — gewone markdown-notities die de agen"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="obsidian — de kennisbank van het huis (&quot;tweede brein&quot;) — holai docs"><meta property="og:description" content="Een kant-en-klare plugin die een Obsidian-kluis omsmelt tot het langetermijngeheugen van de AI: feiten, recepten, garanties, routines, ideeën — gewone markdown-notities die de agen"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/plugins/obsidian/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/plugins/obsidian/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/obsidian/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/obsidian/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/obsidian/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/obsidian/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/obsidian/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/obsidian/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/obsidian/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/obsidian/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/plugins/obsidian/#doc","name":"obsidian — de kennisbank van het huis (\"tweede brein\")","url":"https://holai.org/nl/docs/plugins/obsidian/","description":"Een kant-en-klare plugin die een Obsidian-kluis omsmelt tot het langetermijngeheugen van de AI: feiten, recepten, garanties, routines, ideeën — gewone markdown-notities die de agen","inLanguage":"nl","dateModified":"2026-11-15","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/plugins/obsidian/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/nl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"obsidian — de kennisbank van het huis (\"tweede brein\")","item":"https://holai.org/nl/docs/plugins/obsidian/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/plugins/obsidian/#audio","name":"Luister naar deze pagina — obsidian — de kennisbank van het huis (\"tweede brein\")","description":"Een kant-en-klare plugin die een Obsidian-kluis omsmelt tot het langetermijngeheugen van de AI: feiten, recepten, garanties, routines, ideeën — gewone markdown-notities die de agen","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/plugins/obsidian.webm","duration":"PT464S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/plugins/obsidian/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/obsidian/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/obsidian/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/obsidian/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/obsidian/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/obsidian/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/obsidian/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins/obsidian/" data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/plugins/obsidian.webm" data-manifest="/audio/nl/docs/plugins/obsidian.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;obsidian — de kennisbank van het huis (\&quot;tweede brein\&quot;)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Waar de kluis leeft&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Hoe de AI-kant verbindt (drie transports)&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Setup (de gebruikerskant)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Admin-pagina (/pui/obsidian)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Tool-acties (POST /api/v1/tools/obsidian)&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Troubleshooting&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</h1>
+<p>Een kant-en-klare plugin die een <strong><a href="https://obsidian.md/">Obsidian-kluis</a></strong>
+omsmelt tot het langetermijngeheugen van de AI: feiten, recepten,
+garanties, routines, ideeën — gewone markdown-notities die de agent kan
+doorzoeken, lezen, uitbreiden en snoeien. De familie werkt ermee in de
+<strong>echte Obsidian-app</strong>; de agent werkt ermee via de
+<strong>obsidian-mcp-server</strong>, en alles staat onder git-versiebeheer en wordt
+meegedragen door elke backup-zip.</p>
+<h2 id="waar-de-kluis-leeft">Waar de kluis leeft</h2>
+<p>Alle md-bestanden leven in de data dir van de plugin:</p>
+<pre><code class="language-text">&lt;data&gt;/plugin-data/obsidian/vault/     # ← the Obsidian vault
+</code></pre>
+<ul>
+<li>De bewerkingen van de agent landen hier; elke kluiswijziging wordt
+gecommit in een lokale git-repo binnen de kluis (<code>isomorphic-git</code>,
+berichten zoals <code>agent: Remembered.md (append)</code> /
+<code>vault sync (file changes)</code>).</li>
+<li>De kluis is een skin die Obsidian direct opent — geen import/export,
+geen sync-service: Obsidian bewerkt dezelfde bestanden die de agent
+schrijft.</li>
+<li>De manifest declareert <code>backup.include: [&quot;vault&quot;]</code>, waardoor de
+format-3-zip van de backup-plugin elk md-bestand inpakt
+(<a href="/nl/docs/plugins/backup/">plugins/backup</a>). <code>.git</code> en node_modules worden nooit
+ingepakt — de historie is een lokaal sync-gemak, de zip is de
+noodherstellaag.</li>
+</ul>
+<h2 id="hoe-de-ai-kant-verbindt-drie-transports">Hoe de AI-kant verbindt (drie transports)</h2>
+<p>Het zware werk wordt gedaan door <code>obsidian-mcp-server</code> — de plugin
+reimplementeert de kluislogica nooit, hij spreekt het MCP-protocol
+tegen hem:</p>
+<table>
+<thead>
+<tr>
+<th>transport</th>
+<th>hoe</th>
+<th>wanneer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sidecar</code> (HTTP)</td>
+<td>de plugin levert zijn eigen <code>docker-compose.yml</code> mee die de voorgebouwde image <code>ghcr.io/cyanheads/obsidian-mcp-server</code> draait (service <code>obsidian-mcp</code>, poort 3010); de core roept <code>http://obsidian-mcp:3010/mcp</code> aan</td>
+<td>Docker-deployment (aanbevolen — de core-image draait Node 20, de MCP-server-image draait op zijn eigen runtime)</td>
+</tr>
+<tr>
+<td><code>spawn</code> (stdio)</td>
+<td>de plugin start de vendored obsidian-mcp-server als MCP-childproces (vereist Node ≥ 24 op die HOST — een bare-metal <code>npm start</code>-host komt meestal in aanmerking; de Docker-core-container niet)</td>
+<td>bare metal</td>
+</tr>
+<tr>
+<td><code>off</code> / fallback</td>
+<td>helemaal geen MCP — de agent leest en schrijft de markdownbestanden direct</td>
+<td>altijd beschikbaar als de gedegradeerde modus</td>
+</tr>
+</tbody></table>
+<p>Werking:</p>
+<ul>
+<li>obsidian-mcp-server praat met je <strong>Obsidian-app</strong>, die de
+community-plugin <strong>&quot;Local REST API with MCP&quot;</strong> moet draaien. De
+API-key wordt plugin-zijde bewaard (write-only in de UI) of via de
+env-variabele <code>OBSIDIAN_API_KEY</code>.</li>
+<li><strong>De bridge bereikt de app via diens HTTPS-poort (27124)</strong> — die staat
+altijd aan, niets extra&#39;s te activeren; het zelfondertekend certificaat
+wordt geaccepteerd omdat de certificaatcontrole standaard uit staat
+(<code>OBSIDIAN_VERIFY_SSL=false</code>, zowel bij de sidecar als bij de gestarte
+server).</li>
+<li><strong>Loopback-notitie</strong>: vanuit de Docker-core is <code>127.0.0.1</code> de container
+zelf — de plugin zet de REST-URL in de Docker-deployment daarom
+standaard op <code>https://host.docker.internal:27124</code> (bare metal houdt
+<code>https://127.0.0.1:27124</code>). Hetzelfde geldt voor de <code>OBSIDIAN_BASE_URL</code>
+van de sidecar.</li>
+<li>Wanneer de Obsidian-app gesloten is (of de sidecar neer is), neemt de
+file-fallback automatisch over: search/read/write/append/list/tags
+blijven op de platte bestanden werken. <code>status</code> vermeldt welke kant
+antwoordde (<code>via: mcp</code> vs <code>via: file-fallback</code>).</li>
+<li>Extra endpoints/tools van de MCP-server (frontmatter-chirurgie,
+tags-beheer, latest-file-introspectie) zijn ook bereikbaar als de
+MCP-server ze aanbiedt — het aan de agent gerichte oppervlak blijft
+de kleine enum hieronder.</li>
+</ul>
+<h2 id="setup-de-gebruikerskant">Setup (de gebruikerskant)</h2>
+<ol>
+<li>Installeer/activeer de plugin. De kluismap bestaat meteen (een
+<code>Welcome.md</code> legt dezelfde stappen uit).</li>
+<li><strong>Maak de werkruimte-koppeling</strong>: installeer Obsidian op je
+computer, open het, → <em>File → Open folder as vault</em> → kies de
+kluismap op de pc die op de plugin-pagina staat: in de
+Docker-deployment bindt het compose-bestand de kluis al op de host
+als <code>&lt;repo&gt;/server/data/plugin-data/obsidian/vault</code>; een
+bare-metal-server serves diezelfde map native.</li>
+<li>In Obsidian: <em>Settings → Community plugins → enable community
+plugins → install &quot;Local REST API with MCP&quot; → enable it</em>, maak een
+API-key in diens instellingen (de HTTPS-poort 27124 staat altijd
+aan — niets anders te activeren).</li>
+<li>Plak dezelfde key in de plugin-pagina (bridge-sectie) of zet
+<code>OBSIDIAN_API_KEY</code> in <em>Dashboard → Settings → Env variables</em>. Kies
+het transport en druk op <strong>Test connection</strong>.</li>
+</ol>
+<p>De docker-bind-mount zit standaard in <code>docker-compose.yml</code> (één regel
+op de service <code>core</code>, zoals het mediavolume van de cameras) — geen
+handmatige bewerking nodig:</p>
+<pre><code class="language-yaml">services:
+  core:
+    volumes:
+      - ./server/data/plugin-data/obsidian/vault:/app/data/plugin-data/obsidian/vault
+</code></pre>
+<h2 id="admin-pagina-pui-obsidian">Admin-pagina (<code>#/pui/obsidian</code>)</h2>
+<ul>
+<li>Status: aantal notities, kluisgrootte, de op de pc in Obsidian te
+openen map en het serverpad van de kluis, bridge-toestand (bereikbaar /
+niet bereikbaar / alleen file-fallback).</li>
+<li>Bridge-instellingen: transport (<code>sidecar</code> / <code>spawn</code> / <code>off</code>), MCP-URL,
+Local REST API with MCP-URL (spawn-modus), API-key (write-only), auto-commit
+aan/uit, knop <strong>Test connection</strong>.</li>
+<li>Git: sync-toestand, <strong>Commit now</strong> (berichtvak), historielijst (hash,
+tijd, auteur, bericht).</li>
+</ul>
+<h2 id="tool-acties-post-api-v1-tools-obsidian">Tool-acties (<code>POST /api/v1/tools/obsidian</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>args</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>search</code></td>
+<td><code>query</code>, <code>limit</code></td>
+<td>overeenkomende notities vinden (fragmenten; hoofd-ingang van de agent)</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td><code>path</code></td>
+<td>de markdown van één notitie</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td><code>path</code>, <code>content</code></td>
+<td>een notitie aanmaken of volledig vervangen</td>
+</tr>
+<tr>
+<td><code>append</code></td>
+<td><code>path</code>, <code>content</code>, <code>heading?</code></td>
+<td>tekst aan het einde toevoegen (of onder een heading); ontbrekende notitie → aangemaakt</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>path?</code></td>
+<td>notities en mappen onder een pad</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td><code>limit</code></td>
+<td>kluistags op gebruik</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td><code>path</code>, <code>confirm=true</code></td>
+<td>één notitie verwijderen (geweigerd zonder <code>confirm</code>)</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td><code>limit</code></td>
+<td>recente git-commits van de kluis</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>—</td>
+<td>kluisstatistieken + welke kant antwoordde</td>
+</tr>
+</tbody></table>
+<p>De aan de agent gerichte manifest-omschrijving stuurt de huis-AI
+hierheen voor &quot;onthoud dat …&quot;, &quot;wat weten we over …&quot; — met de lokale
+Ollama-fallback krijgt zo het kleine model een doorzoekbaar
+langetermijngeheugen.
+De <a href="/nl/docs/api/">dictaat</a>-functie gebruikt de <code>append</code>-actie serverzijdig: de transcriptie van een lange stemopname wordt toegevoegd aan een notitie (standaard <code>Dictation.md</code>) wanneer de gebruiker naar de vault dicteert.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>&quot;bridge niet bereikbaar&quot;</strong> — de Obsidian-app is gesloten, Local
+REST API staat uit, de key verschilt of de sidecar is niet met de
+stack meegekomen: <code>curl -k https://&lt;host&gt;:27124/</code> vanaf de serverhost
+toont of de app antwoordt; <code>docker compose ps obsidian-mcp</code> de
+sidecar. Ondertussen blijft het tool in bestandsmodus werken.</li>
+<li><strong><code>fetch failed</code> op een <code>127.0.0.1</code>-URL</strong> — er is een loopback-URL
+gebruikt vanuit een container, waar <code>127.0.0.1</code> de container zelf is.
+De REST-URL moet <code>https://host.docker.internal:27124</code> zijn (de plugin
+zet die standaard in de Docker-deployment; bare metal houdt de
+loopback).</li>
+<li><strong>spawn faalt</strong> — de host draait Node &lt; 24 (de vendored
+obsidian-mcp-server vereist ≥ 24): gebruik het sidecar-transport of
+zet de modus op <code>off</code>.</li>
+<li><strong>Notities niet zichtbaar in Obsidian</strong> — de desktop-app heeft een
+ANDERE map als kluis geopend. Het kluispad moet exact dat op de
+plugin-pagina zijn.</li>
+<li><strong>Restore veegde een notitie weg</strong> — kijk eerst in de git-historie op
+de plugin-pagina; de backup-zip herstelt de hele kluis zoals die was
+bij de backup, notities die daarna bewerkt zijn leven voort in de
+lokale git-historie.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>← Muziekbibliotheek (Music Assistant</a> <a class="btn btn-mint" href="/nl/docs/plugins/ollama/" data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

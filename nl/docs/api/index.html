@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>API-referentie — holai docs</title><meta name="description" content="Basis-URL: /api/v1 (poort 8080, zelfde host als het dashboard). Alle routes behalve /auth/login en /health vereisen Authorization: Bearer <JWT>; scope-afdwanging volgt architecture"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="API-referentie — holai docs"><meta property="og:description" content="Basis-URL: /api/v1 (poort 8080, zelfde host als het dashboard). Alle routes behalve /auth/login en /health vereisen Authorization: Bearer <JWT>; scope-afdwanging volgt architecture"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/api/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/api/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/api/"><link rel="alternate" hreflang="ru" href="/ru/docs/api/"><link rel="alternate" hreflang="es" href="/es/docs/api/"><link rel="alternate" hreflang="de" href="/de/docs/api/"><link rel="alternate" hreflang="pl" href="/pl/docs/api/"><link rel="alternate" hreflang="fr" href="/fr/docs/api/"><link rel="alternate" hreflang="nl" href="/nl/docs/api/"><link rel="alternate" hreflang="x-default" href="/docs/api/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/api/#doc","name":"API-referentie","url":"https://holai.org/nl/docs/api/","description":"Basis-URL: /api/v1 (poort 8080, zelfde host als het dashboard). Alle routes behalve /auth/login en /health vereisen Authorization: Bearer <JWT>; scope-afdwanging volgt architecture","inLanguage":"nl","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/api/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"API-referentie","item":"https://holai.org/nl/docs/api/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/api/#audio","name":"Luister naar deze pagina — API-referentie","description":"Basis-URL: /api/v1 (poort 8080, zelfde host als het dashboard). Alle routes behalve /auth/login en /health vereisen Authorization: Bearer <JWT>; scope-afdwanging volgt architecture","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/api.webm","duration":"PT236S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/api/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="API-referentie" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/api/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/api/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/api/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/api/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/api/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/api/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/api/" data-astro-cid-hcr6y5nv>API-referentie</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/api.webm" data-manifest="/audio/nl/docs/api.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;API-referentie&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Auth &amp; health&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Voice &amp; uitvoering&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Plugins&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Instellingen, gebruikers, audit, registry&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Machine-tokens (plugin → core / sidecar-auth)&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>API-referentie</h1>
+<p>Basis-URL: <code>/api/v1</code> (poort 8080, zelfde host als het dashboard). Alle routes
+behalve <code>/auth/login</code> en <code>/health</code> vereisen <code>Authorization: Bearer &lt;JWT&gt;</code>;
+scope-afdwanging volgt <a href="/nl/docs/architecture/">architecture</a>.</p>
+<h2 id="auth-amp-health">Auth &amp; health</h2>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Omschrijving</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POST</td>
+<td><code>/auth/login</code></td>
+<td>public</td>
+<td><code>{username, password, remember?}</code> → <code>{token, user}</code> (JWT, ingebedde rol)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/guest</code></td>
+<td>public</td>
+<td>Wachtloze guest-sessie (rol met de minste rechten); accepteert dezelfde <code>remember</code>-flag</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>public</td>
+<td>Status van core + STT + TTS + plugins</td>
+</tr>
+</tbody></table>
+<p>Standaard verloopt het uitgegeven JWT na <code>JWT_TTL</code> (12 h). Het meegeven
+van <code>&quot;remember&quot;: true</code> geeft in plaats daarvan een langlevende token
+(<code>JWT_LONG_TTL</code>, standaard 90 dagen), zodat mobiele clients de sessie
+over app-herstarts heen behouden — ze slaan hem al lokaal op en
+hergebruiken hem via <code>/auth/me</code>. De token is zelfvoorzienend: een
+rol-/wachtwoordwijziging gaat pas in na het opnieuw inloggen, en alle
+eerder uitgegeven tokens worden tegelijk ongeldig gemaakt door
+<code>JWT_SECRET</code> te roteren.</p>
+<h2 id="voice-amp-uitvoering">Voice &amp; uitvoering</h2>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Omschrijving</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POST</td>
+<td><code>/voice</code></td>
+<td>elke geauthenticeerde</td>
+<td>Multipart <code>.wav</code> (16 kHz PCM), veld <strong><code>audio</code></strong> — volledige pipeline STT → Agent → Tool → TTS; optioneel multipart-veld <code>history</code> (<code>JSON-string van [{mine, text}]</code>, zoals bij <code>/chat</code>) zodat de assistent de dialoog in de voice-pipeline houdt; zonder levert het rollende per-gebruiker geheugen van de core de context. Geeft JSON + <code>audioId</code> terug</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/chat</code></td>
+<td>elke geauthenticeerde</td>
+<td>Tekstvariant: JSON <code>{text, language?, history?}</code> <strong>of</strong> multipart met <code>text</code> + een bijgevoegd <code>media</code>-bestand (foto/video). <code>history</code> is de recente gesprekscontext (<code>[{mine, text}, …]</code>, laatste ~20 beurten) die clients meesturen zodat de Agent het lopende dialoog ziet, en niet alleen het huidige bericht. Bijgevoegde media wordt opgeslagen, geaudite en aan de Agent getoond als onderdeel van de berichtcontext</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/tts</code></td>
+<td>elke geauthenticeerde</td>
+<td><code>{text, language?}</code> — synthetiseert willekeurige tekst aan clientzijde via de piper-pipeline; geeft <code>audio/wav</code>-bytes terug. De stem wordt op dezelfde manier gekozen als voor opgeslagen antwoorden (map per taal via <code>/settings/speech</code>); zonder de TTS-container → 502. Markdown-nadruk in <code>text</code> wordt uit de gesproken versie verwijderd, zoals bij antwoorden</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/tools/:name</code></td>
+<td>per-plugin scopes</td>
+<td>Directe tool-aanroep zonder voice; args worden gevalideerd tegen de manifest-<code>parameters</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/tools</code></td>
+<td>elke geauthenticeerde</td>
+<td>Tools beschikbaar voor de <em>huidige gebruiker</em> (al gefilterd op rol)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/audio/:id</code></td>
+<td>elke geauthenticeerde</td>
+<td>Haalt een gegenereerd TTS-antwoord op id op</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/media</code></td>
+<td>elke geauthenticeerde</td>
+<td>Losse upload van een chat-bijlage (multipart <code>file</code>, ≤ 25 MB) — geeft <code>{id, kind, mime, size, url}</code> terug</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/media/:id</code></td>
+<td>elke geauthenticeerde</td>
+<td>Eerder geüploade media</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/notify</code></td>
+<td>elke geauthenticeerde</td>
+<td><code>{title, body, audioId?}</code> — publiceert een in-app-notificatie (telefoonpush bij extern gebruik)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/dictation</code></td>
+<td>elke geauthenticeerde</td>
+<td>Eén wav-chunk van een <strong>lang dictaat</strong> — minuten- tot urenlang opgenomen stem, geleverd als DATA, nooit als commando. Multipart <code>audio</code> (wav-chunk) of JSON <code>{id, audioBase64, target, doc, final}</code> (de hubtunnelweg). Velden: <code>id</code> (sessie-id, clientgegenereerd), <code>target</code> (<code>message</code> | <code>docs</code> | <code>obsidian</code> — gehonoreerd op de EERSTE chunk), <code>doc</code> (document-/notitienaam, optioneel), <code>final</code> (<code>1</code> op de laatste chunk; een final zonder audio finaliseert de transcriptie zoals die is). Elke chunk wordt meteen getranscribeerd (faster-whisper per chunk houdt de latency vlak; de in de eerste chunk gedetecteerde taal pint de hint voor de rest); een respons met <code>final: true</code> draagt <code>{text, minutes, chars, reply, confirmAudioId, audioId, delivered}</code> — <code>audioId</code> is een <code>/media/:id</code>-item met de SAMENGEBRECHTE opname (doel message), <code>confirmAudioId</code> een korte gesproken bevestiging. Sessies leven onder <code>data/dictation/&lt;id&gt;/</code> en overleven een core-herstart; de harde limiet is 2 h (de sessie finaliseert zichzelf op de limiet)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/dictation/:id</code></td>
+<td>elke geauthenticeerde</td>
+<td>Sessiestatus: <code>{id, target, doc, language, seconds, chars, final, text}</code> — de transcriptie tot nu toe</td>
+</tr>
+</tbody></table>
+<p>Een afgerond dictaat wordt naar alle clients uitgezonden als
+<strong><code>dictation</code>-gebeurtenis</strong> (<code>{by, id, minutes, chars, target, doc, audioId, text (eerste 4000 tekens), truncated}</code>) — andere apparaten
+renderen het als feedkaart; de volledige transcriptie blijft beschikbaar
+via <code>GET /dictation/:id</code>. Afleverdoelen: <code>message</code> → feedkaart plus de
+volledige opname (media-item); <code>docs</code> → de tekst gaat via de
+<a href="/nl/docs/plugins/google_docs/">google_docs</a>-tool (gedateerd blok bovenaan het
+document, standaardtitel &quot;holai notes&quot;); <code>obsidian</code> → de tekst wordt
+toegevoegd aan een notitie (standaard <code>Dictation.md</code>) via de
+<a href="/nl/docs/plugins/obsidian/">obsidian</a>-tool. Is het doelplugin niet
+geïnstalleerd/verbonden, dan degradeert het dictaat eerlijk naar een
+berichtkaart.</p>
+<p>De <code>/voice</code>-pipeline draagt ook de dictaat-START: zinnen als &quot;dictation&quot;,
+&quot;dictation to my document&quot; matchen VÓÓR de agent en
+antwoorden met <code>tool: &quot;dictation&quot;</code>, <code>args: {action: &quot;start&quot;, target}</code>
+(gesproken bevestiging) — de speakerbrug gaat hierdoor in zijn
+lange-opname-toestand; het wekwoord (speaker) of de stopknop (client)
+EINDIGT het dictaat.</p>
+<p>Voorbeeld-response van <code>/voice</code>:</p>
+<pre><code class="language-json">{
+  &quot;transcript&quot;: &quot;turn off the lights in the kitchen&quot;,
+  &quot;tool&quot;: &quot;manage_light&quot;,
+  &quot;args&quot;: { &quot;room&quot;: &quot;kitchen&quot;, &quot;action&quot;: &quot;off&quot; },
+  &quot;result&quot;: { &quot;success&quot;: true, &quot;message&quot;: &quot;The lighting in the kitchen is off.&quot; },
+  &quot;audioId&quot;: &quot;resp_ab12cd&quot;
+}
+</code></pre>
+<p>Zonder bereikbare STT/TTS-containers geeft <code>/voice</code> 502 terug met de service-
+URL — dat is de bedoelde degradatie, geen bug; <code>/chat</code> werkt zelfstandig
+(TTS-falen laat alleen <code>audioId</code> vallen).</p>
+<h2 id="plugins">Plugins</h2>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Omschrijving</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/plugins</code></td>
+<td>elke geauthenticeerde</td>
+<td>Geïnstalleerde plugins: versie, enabled-status, toegekende scopes, <code>minRole</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/:name/manifest</code></td>
+<td>elke geauthenticeerde</td>
+<td>Raw <code>manifest.json</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/enable</code></td>
+<td><code>plugins:update</code></td>
+<td>Registreert het tool bij de Agent</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/disable</code></td>
+<td><code>plugins:update</code></td>
+<td>Schrijft het tool uit, instance wordt ontladen</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/install</code></td>
+<td><code>plugins:install</code></td>
+<td>npm-package (naam/versie) → staged install; ongeverifieerde packages (niet in de @holai-org-scope, niet op de goedgekeurde lijst) vereisen <code>acknowledgeRisk: true</code> (docs/marketplace.md „Plugin-verificatie &amp; vertrouwen”)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/apply-update</code></td>
+<td><code>plugins:update</code></td>
+<td>Voert validate → migrate → swap → health check uit; geeft de permission-diff terug als admin-goedkeuring nodig is</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/rollback</code></td>
+<td><code>plugins:update</code></td>
+<td>Keert terug naar de vorige versie</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/:name/migrations</code></td>
+<td>elke geauthenticeerde</td>
+<td>Lijst van toegepaste / openstaande migrations</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/updates</code></td>
+<td>elke geauthenticeerde</td>
+<td>Geïnstalleerde vs. nieuwste versies voor gelockte packages</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/plugins/:name</code></td>
+<td><code>plugins:remove</code></td>
+<td>De-installatie (status blijft bewaard voor herinstallatie)</td>
+</tr>
+<tr>
+<td>*</td>
+<td><code>/plugins/&lt;plugin&gt;/&lt;path&gt;</code></td>
+<td>per-route role/scope</td>
+<td>Eigen HTTP-routes van de plugin — het contract staat in <a href="/nl/docs/plugins-api/">plugins-api</a></td>
+</tr>
+</tbody></table>
+<p>Plugin-UI-pagina&#39;s worden (statisch) geserveerd op
+<code>GET /plugins-ui/&lt;plugin&gt;/&lt;path&gt;</code>; ze authenticeren door bovenstaande API aan
+te roepen met het dashboard-token.</p>
+<h2 id="instellingen-gebruikers-audit-registry">Instellingen, gebruikers, audit, registry</h2>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Omschrijving</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET/PUT</td>
+<td><code>/settings/ai-provider</code></td>
+<td><code>settings:ai-provider</code></td>
+<td>Provider, model, temperature, fallback</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/settings/env</code></td>
+<td><code>env:read</code> / <code>env:write</code></td>
+<td>Env-variabelen; secrets zijn write-only en gemaskeerd in GET</td>
+</tr>
+<tr>
+<td>GET/POST</td>
+<td><code>/users</code></td>
+<td><code>users:manage</code></td>
+<td>Huishoudprofielen, rollen, kid-beperkingen, voice-enrollment</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/audit</code></td>
+<td><code>audit:read</code></td>
+<td>Raadpleegbare log (filter op gebruiker, tool, periode van/tot; paginering via <code>limit</code> + <code>offset</code>).De tool-filter omvat standaard; <code>toolExclude=1</code> laat in plaats daarvan de items van de tool weg. Elke rij draagt ook de reactie: tool-resultaat, antwoord van de agent, JSON van een plugin-route</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/events/priorities</code></td>
+<td><code>settings:events</code></td>
+<td>Prioriteitsregels voor gebeurtenissen (dashboard → Gebeurtenisprioriteiten): een regel matcht type, bron en/of een tekstfragment en wijst <code>moderate</code> of <code>alarm</code> toe; de eerste match wint, zonder regel geldt <code>normal</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/events/recent</code></td>
+<td><code>settings:events</code></td>
+<td>De laatste ~200 gepubliceerde gebeurtenissen (ring, sinds de herstart) — de „markeer een voorbije gebeurtenis”-lijst van de regeleditor</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/events/alarms?since=ISO</code></td>
+<td>elke geauthenticeerde</td>
+<td>Moderate/alarm-gebeurtenissen nieuwer dan <code>since</code> — gepolld door thin clients (de luidspreker leest ALARMEN hardop voor)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/consent/pending</code></td>
+<td>elke geauthenticeerde</td>
+<td>Open AI-rechtenverzoeken (<a href="/nl/docs/architecture/">architecture</a> „AI-rechten &amp; consent”) — eigen verzoeken; de admin ziet alles. Antwoord <code>{requests: [{id, userId, username, kind, key, name, at}]}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/consent/respond</code></td>
+<td>eigenaar of admin</td>
+<td><code>{id, allow, always?}</code> beantwoordt een open verzoek; <code>always:true</code> verheft de modus van het object naar <code>allow</code>. Fouten: 403 (niet de eigenaar), 404 (al beantwoord/verlopen)</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/permissions/:userId</code></td>
+<td><code>settings:ai-permissions</code></td>
+<td>AI-rechtenmodi per gebruiker: maps <code>{provider, tool, device, scenario}</code> met <code>allow/ask/deny</code> (standaard <code>ask</code>); de PUT neemt <code>{kind, key, mode}</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/permissions/catalog</code></td>
+<td><code>settings:ai-permissions</code></td>
+<td>Wat überhaupt toegestaan kan worden: externe providers + de <code>control</code>-acties van elke tool; apparaatsleutels levert <code>GET /plugins/tuya/devices</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/stt</code></td>
+<td>elke geauthenticeerde</td>
+<td>Naakte transcriptie: multipart <code>audio</code> (wav 16 kHz PCM) → <code>{text, language}</code> — de gesproken consent-antwoorden van de luidspreker; zonder agent en tools</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/registry/search?q=</code></td>
+<td><code>plugins:install</code></td>
+<td>npm-marketplace-zoekopdracht</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/registry/:pkg</code></td>
+<td><code>plugins:install</code></td>
+<td>Package-details + manifest-preview + scopes + <code>trust</code> (officieel/goedgekeurd/ongeverifieerd)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/updates</code></td>
+<td>elke geauthenticeerde</td>
+<td>Software-updatestatus van de core: huidige versie, kanaal, nieuwste release van het kanaal, <code>updateAvailable</code>, verzoek in de wachtrij, live status van de updater, geschiedenis (docs/deployment.md „Software-updates &amp; terugrollen”)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/check</code></td>
+<td>elke geauthenticeerde</td>
+<td>GitHub-releases nu forceren (feedcache 10 min; <code>HOLO_GH_API</code> vervangt de API-basis — voor tests/forks)</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/updates/channel</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{channel: stable|unstable, repo?: owner/name}</code> — het kanaal beslist of voorversies meetellen</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/apply</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{version?}</code> (standaard: de nieuwste van het kanaal) — momentopname van de db → verzoek in de wachtrij voor de host-updater; alleen docker-modus (anders 409 met de handmatige commando&#39;s)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/rollback</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{version?}</code> (standaard: de vorige versie) — legt hetzelfde vormgegeven terugrolverzoek neer (vorige image + momentopname van de db van vóór de update)</td>
+</tr>
+</tbody></table>
+<p><strong>WebSocket</strong> <code>ws://…/api/v1/events</code> — pusht live events naar het dashboard:
+plugin-status gewijzigd, update-voortgang, migration-stappen, fouten,
+inkomende commando&#39;s, <code>speech.language</code>-wissels. Externe telefoons ontvangen
+dezelfde events als <code>push</code>-frames via de hub (zie <a href="/nl/docs/hub/">hub</a>). Elke gebeurtenis draagt een <code>priority</code> wanneer een regel past (<code>moderate</code>/<code>alarm</code> — zie <code>/events/priorities</code>).
+De AI-rechtenpoort publiceert <code>consent.request</code> (een dialoog in de app / een gesproken vraag op de luidspreker) en <code>consent.done</code> (het antwoord of de timeout) voor elke gecontroleerde aanroep — zie docs/architecture.md.</p>
+<h2 id="machine-tokens-plugin-core-sidecar-auth">Machine-tokens (plugin → core / sidecar-auth)</h2>
+<p><code>ctx.token(ttl=&#39;10m&#39;)</code> smeedt een kortlopende JWT met admin-rol en
+<code>sub: plugin-&lt;name&gt;</code> — de standaard-auth tussen een plugin, de core-API
+en de eigen worker-containers. Cameras-worker is de referentiegebruiker:
+worker → core ingest-calls dragen een zelfgesmade machine-JWT; revoke =
+<code>JWT_SECRET</code> roteren.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/agent-and-language/" data-astro-cid-hcr6y5nv>← De agent en de antwoordtaal</a> <a class="btn btn-mint" href="/nl/docs/dashboard/" data-astro-cid-hcr6y5nv>Admin-dashboard →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

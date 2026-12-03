@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="pl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Wdrożenie — holai docs</title><meta name="description" content="Wdrożenie znajduje się w docker-compose.yml w katalogu głównym repozytorium (jeden plik, trzy usługi plus opcjonalne profile) — docker compose up -d --build instaluje cały stos na"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Wdrożenie — holai docs"><meta property="og:description" content="Wdrożenie znajduje się w docker-compose.yml w katalogu głównym repozytorium (jeden plik, trzy usługi plus opcjonalne profile) — docker compose up -d --build instaluje cały stos na"><meta property="og:type" content="article"><meta property="og:url" content="/pl/docs/deployment/"><meta property="og:locale" content="pl_PL"><link rel="canonical" href="/pl/docs/deployment/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/deployment/"><link rel="alternate" hreflang="ru" href="/ru/docs/deployment/"><link rel="alternate" hreflang="es" href="/es/docs/deployment/"><link rel="alternate" hreflang="de" href="/de/docs/deployment/"><link rel="alternate" hreflang="pl" href="/pl/docs/deployment/"><link rel="alternate" hreflang="fr" href="/fr/docs/deployment/"><link rel="alternate" hreflang="nl" href="/nl/docs/deployment/"><link rel="alternate" hreflang="x-default" href="/docs/deployment/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/pl/docs/deployment/#doc","name":"Wdrożenie","url":"https://holai.org/pl/docs/deployment/","description":"Wdrożenie znajduje się w docker-compose.yml w katalogu głównym repozytorium (jeden plik, trzy usługi plus opcjonalne profile) — docker compose up -d --build instaluje cały stos na","inLanguage":"pl","dateModified":"2026-11-21","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/pl/docs/deployment/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/pl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/pl/docs/"},{"@type":"ListItem","position":3,"name":"Wdrożenie","item":"https://holai.org/pl/docs/deployment/"}]},{"@type":"AudioObject","@id":"https://holai.org/pl/docs/deployment/#audio","name":"Posłuchaj tej strony — Wdrożenie","description":"Wdrożenie znajduje się w docker-compose.yml w katalogu głównym repozytorium (jeden plik, trzy usługi plus opcjonalne profile) — docker compose up -d --build instaluje cały stos na","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/pl/docs/deployment.webm","duration":"PT475S","inLanguage":"pl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/pl/docs/deployment/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Wdrożenie" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/pl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/pl/docs/" class data-astro-cid-hcr6y5nv>Dokumentacja holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Pierwsze kroki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent i język odpowiedzi</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/api/" class data-astro-cid-hcr6y5nv>Dokumentacja API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel administratora</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/deployment/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Wdrożenie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/hub/" class data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/client/" class data-astro-cid-hcr6y5nv>Klient (aplikacja Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/speaker/" class data-astro-cid-hcr6y5nv>Głośnik inteligentny — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Tworzenie pluginów holai (kontrakt API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace pluginów (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — kopie zapasowe ZIP na wypadek awarii i ich wycofanie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detekcja obiektów RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — akcje w internetowych aplikacjach SaaS</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning urządzeń z przeglądarki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent zapisuje w Google Docs i Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — oświetlenie pomieszczeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteka muzyki (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — baza wiedzy domu („drugi mózg&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — wewnętrzny lokalny LLM asystenta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — miejsce, czas i cały Twój dzień</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatyzacje domu z warunków urządzeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — urządzenia smart z ekosystemu Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/deployment/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/deployment/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/deployment/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/deployment/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><strong data-astro-cid-hcr6y5nv>PL</strong><a href="/fr/docs/deployment/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/deployment/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiuj" data-copied-label="Skopiowano!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/pl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/deployment/" data-astro-cid-hcr6y5nv>Wdrożenie</a>  </nav> <div class="audioplayer glass" data-ap data-lang="pl" data-audio-src="/audio/pl/docs/deployment.webm" data-manifest="/audio/pl/docs/deployment.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Stos bazowy&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Profile opcjonalne&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Autodkrywanie compose w pluginach&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Kontenery backendowe zarządzane przez rdzeń (na życzenie)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Aktualizacje oprogramowania i wycofanie&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Alternatywa bez Dockera (bare metal)&quot;}]" data-labels="{&quot;title&quot;:&quot;Posłuchaj tej strony&quot;,&quot;play&quot;:&quot;Odtwórz wersję audio&quot;,&quot;pause&quot;:&quot;Zatrzymaj wersję audio&quot;,&quot;back15&quot;:&quot;Cofnij o 15 sekund&quot;,&quot;fwd15&quot;:&quot;Do przodu o 15 sekund&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Rozdziały&quot;,&quot;linkMoment&quot;:&quot;Skopiuj link do tego momentu&quot;,&quot;copied&quot;:&quot;Link skopiowany&quot;,&quot;loading&quot;:&quot;Wczytujemy audio…&quot;,&quot;fail&quot;:&quot;Wersja audio jest teraz niedostępna.&quot;,&quot;progressAria&quot;:&quot;Pasek postępu audio&quot;,&quot;qWord&quot;:&quot;Pytanie:&quot;,&quot;aWord&quot;:&quot;Odpowiedź:&quot;,&quot;chIntro&quot;:&quot;O holai&quot;,&quot;chHero&quot;:&quot;W skrócie&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Posłuchaj tej strony</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Pasek postępu audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Cofnij o 15 sekund" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Odtwórz wersję audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Do przodu o 15 sekund" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Skopiuj link do tego momentu" title="Skopiuj link do tego momentu" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Rozdziały</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Wdrożenie</h1>
+<h2 id="stos-bazowy">Stos bazowy</h2>
+<p>Wdrożenie znajduje się w <code>docker-compose.yml</code> w katalogu głównym repozytorium (jeden plik, trzy usługi plus opcjonalne profile) — <code>docker compose up -d --build</code> instaluje cały stos na dowolnym systemie operacyjnym. Na porcie hosta publikowany jest tylko rdzeń (8080); STT i TTS są wewnętrzne dla sieci compose.</p>
+<pre><code class="language-yaml">services:
+  core:  # build: ./server (Node.js + wbudowany dashboard) — port hosta 8080
+         # environment: STT_URL=http://stt:8000, TTS_URL=http://tts:5000, TTS_TTS_PATH=/synthesize
+  stt:   # image: ghcr.io/speaches-ai/speaches:latest-cpu (faster-whisper ASR, :8000)
+         # volume: nazwany wolumen na cache modeli HuggingFace (pobierany przy pierwszym użyciu)
+  tts:   # build: ./tts (python piper-tts[http] serwer web, :5000)
+         # POST /synthesize {text, voice}; głosy pobierane do ./ai-models/piper przez PIPER_VOICES
+  ollama: # opcjonalny (profil llm) lokalny LLM dla Agenta
+</code></pre>
+<p>Obraz rdzenia buduje SPA panelu administratora podczas <code>docker build</code>
+(<code>server/Dockerfile</code>) i serwuje go pod <code>/admin</code>. Tożsamość domu, ustawienia i
+dane audytu są utrwalane w nazwanym wolumenie (<code>DB_PATH=/app/data/holai.db</code>); pluginy pozostają w bind mouncie (<code>./server/plugins</code>).</p>
+<p>Kontener TTS to nowoczesny serwer HTTP piper (piper1-gpl): <code>POST /synthesize</code> z <code>{&quot;text&quot;: &quot;...&quot;, &quot;voice&quot;: &quot;...&quot;}</code> zwraca WAV — rdzeń mapuje wykryty język STT na nazwę głosu z <code>/api/v1/settings/speech</code>
+(<code>ttsVoices</code>).</p>
+<p>Gdy sieć wdrożenia dochodzi do internetu tylko przez proxy (niektóre
+pluginy wołają publiczne API, np. pogodowe/świąteczne usługi orbit),
+dodaj do środowiska usługi <code>core</code> <code>NODE_USE_ENV_PROXY=1</code> oraz
+<code>HTTPS_PROXY=http://&lt;host&gt;:&lt;port&gt;</code> — Node&#39;owy <code>fetch</code> uwzględni wtedy
+proxy.</p>
+<h2 id="profile-opcjonalne">Profile opcjonalne</h2>
+<table>
+<thead>
+<tr>
+<th>Profil</th>
+<th>Co uruchamia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>llm</code></td>
+<td>lokalny kontener LLM <code>ollama</code> dla Agenta</td>
+</tr>
+<tr>
+<td><code>flash</code></td>
+<td>lekka usługa kompilacji ESPHome (~+2 GB; patrz <a href="/pl/docs/plugins/esphome/">plugins/esphome</a>)</td>
+</tr>
+<tr>
+<td><code>cameras</code></td>
+<td>kontener detekcji z kamer (patrz <a href="/pl/docs/plugins/cameras/">plugins/cameras</a>)</td>
+</tr>
+</tbody></table>
+<p>Rezerwacje GPU podpina instalator przez sąsiedni plik <code>docker-compose.gpu.yml</code> (patrz <a href="/pl/docs/getting-started/">getting-started</a>).</p>
+<h2 id="autodkrywanie-compose-w-pluginach">Autodkrywanie compose w pluginach</h2>
+<p>Pluginy mogą dostarczać własny <code>docker-compose.yml</code> obok <code>index.js</code> (usługi sidecar). Instalator scala te pliki z głównym stosem:
+<code>COMPOSE_FILE=docker-compose.yml[:…]:server/plugins/&lt;name&gt;/docker-compose.yml</code>
+w <code>.env</code> — dzięki temu usługi dołączają do sieci holai i rdzeń dociera do nich po nazwie usługi zwykłym HTTP, a ŻADEN plugin nigdy nie potrzebuje docker socketa ani <code>require()</code> SDK dockera. Doctor ostrzega, gdy zainstalowany plugin dostarcza plik compose jeszcze niescalony, i wypisuje dokładną linię do dodania.</p>
+<p>Zasady dla plików compose pluginów:</p>
+<ul>
+<li>nazwy usług sidecar nie mogą kolidować z nazwami usług rdzenia (plugin ollama dostarcza <code>ollama-local</code>, ponieważ opcjonalny profil <code>llm</code> definiuje <code>ollama</code>);</li>
+<li>opcjonalny sąsiedni <code>docker-compose.gpu.yml</code> jest dopisywany do łańcucha, gdy zaakceptowano tryb GPU;</li>
+<li>sieci/wolumeny mają zakres projektu — plik compose pluginu dodaje tylko swoją usługę, swój wolumen i nic więcej.</li>
+</ul>
+<p>Przykład wzorcowy: <a href="/pl/docs/plugins/ollama/">plugins/ollama</a>.</p>
+<h2 id="kontenery-backendowe-zarządzane-przez-rdzeń-na-życzenie">Kontenery backendowe zarządzane przez rdzeń (na życzenie)</h2>
+<p>Niektóre pluginy są tylko front-endami dla kontenera wykonującego ciężką pracę; rdzeń/plugin nie może sam wykonać (<code>docker build</code>) tej budowy, więc profil musi być raz uruchomiony przez administratora:</p>
+<ul>
+<li><strong>cameras-worker</strong> — <code>docker compose --profile cameras up -d --build</code>.
+Szczegóły przechowywania/UI pluginu: <a href="/pl/docs/plugins/cameras/">plugins/cameras</a>.</li>
+<li><strong>esphome flash</strong> — <code>docker compose --profile flash up -d</code>.
+Szczegóły: <a href="/pl/docs/plugins/esphome/">plugins/esphome</a>.</li>
+</ul>
+<p>Zmiany wewnątrz <code>server/src/…</code> są wypiekane w obraz rdzenia → wykonaj
+<code>docker compose up -d --build core</code>. Zmiany w pluginach są bind-mountowane — zwykły
+<code>docker restart &lt;container&gt;</code> wystarczy. Worker kamer zawiera własną kopię <code>app.py</code> → przebuduj go po edycjach.</p>
+<h2 id="aktualizacje-oprogramowania-i-wycofanie">Aktualizacje oprogramowania i wycofanie</h2>
+<p>Nowe wydania rdzenia publikowane są na GitHubie (<code>holai-org/holai</code>): tag
+<code>vX.Y.Z</code> na wydanie; każdy przegląd (<code>vX.Y.Z-rc.N</code>, flaga „pre-release”
+na GitHubie) liczy się jako <strong>niestabilny</strong>. Wydanie zawiera gotowe obrazy
+Docker: <code>ghcr.io/holai-org/holai/core:&lt;tag&gt;</code> — na maszynie użytkownika
+nic się nie buduje. Pluginy aktualizują się niezależnie przez marketplace
+npm z własną etapą pośrednią i wycofaniem (<a href="/pl/docs/marketplace/">marketplace</a>).</p>
+<p>Panel ma stronę <strong>Aktualizacje oprogramowania</strong> (admin):</p>
+<ul>
+<li><strong>Sprawdź</strong> — rdzeń odpytuje feed wydań GitHub (co 6 h w tle, przyciskiem
+na żądanie) i porównuje ze swoją wersją. <strong>Kanał</strong> decyduje, co się
+liczy: <code>stable</code> widzi tylko prawdziwe wydania, <code>unstable</code> też przeglądy.</li>
+<li><strong>Aktualizuj teraz</strong> — prosi o potwierdzenie (rdzeń się zrestartuje).
+Po potwierdzeniu rdzeń robi <strong>migawkę bazy danych</strong>, odkłada płaski
+plik-żądanie do <code>server/data/updates/</code> — i na tym jego praca się kończy:
+kontener nie może zastąpić samego siebie.</li>
+<li><strong>Aktualizator hosta</strong> (<code>updater/holai-updater.sh</code>, uruchamiany raz:
+<code>./updater/holai-updater.sh install-service</code> lub na pierwszym planie)
+podchwytuje żądanie:
+bash + docker CLI — działa na Linux/RPi/macOS/Git-Bash-Windows; wymaga
+Compose, a gdy go brak, cofa się do samodzielnego binarnego
+<code>docker-compose</code>. <code>install-service</code> rejestruje usługę systemd użytkownika
+na Linux/RPi; na macOS/Windows polecenie drukuje przepis launchd /
+Harmonogram zadań zamiast instalować (albo uruchom je w terminalu, gdy
+trzeba). pobiera obraz wydania, taguje działający obraz jako
+<code>holai-core:rollback</code>, odtwarza kontener rdzenia i czeka na sprawdzenie
+zdrowia HTTP. Żywy postęp (pull → swap → health) widać na tej samej
+stronie panelu.</li>
+<li><strong>Bezpieczna porażka</strong>: jeśli nowa wersja nigdy nie odpowie, aktualizator
+sam przywróci poprzedni obraz + migawkę bazy i zgłosi błąd. <strong>Wycofanie</strong>
+też jest jednym kliknięciem (lub <code>./updater/holai-updater.sh once</code> po
+żądaniu przez API) — powrót do poprzedniej wersji i migawki bazy sprzed
+aktualizacji; zmiany dokonane po aktualizacji przepadają (to uczciwa
+cena).</li>
+</ul>
+<p>Tryb ręczny (bez aktualizatora hosta albo instalacje bare-metal): panel
+zamiast przycisku pokazuje polecenia — <code>docker compose pull core &amp;&amp; docker compose up -d core</code>, albo <code>git fetch --tags &amp;&amp; git checkout vX.Y.Z &amp;&amp; cd server &amp;&amp; npm install &amp;&amp; npm start</code>. Feed wydań jest konfigurowalny
+(<code>HOLO_REPO</code> env / pole <code>repo</code> w endpoint kanału) — dla forków.</p>
+<h2 id="alternatywa-bez-dockera-bare-metal">Alternatywa bez Dockera (bare metal)</h2>
+<p>Proces Node (<code>cd server &amp;&amp; npm install &amp;&amp; npm start</code>) działa bez Dockera; adresy URL STT/TTS stają się zwykłymi override&#39;ami zmiennych środowiskowych. Plugin ollama uruchamia swój plik compose przez docker CLI w tym trybie. Tryb dev panelu:</p>
+<pre><code class="language-bash">cd server &amp;&amp; npm install &amp;&amp; npm start             # rdzeń na :8080
+cd server/dashboard &amp;&amp; npm install &amp;&amp; npm run dev # dashboard na :5173 (proxy /api)
+</code></pre>
+<h2 id="stop-reset">Stop / reset</h2>
+<pre><code class="language-bash">docker compose down        # zatrzymanie (wolumeny danych są zachowywane)
+docker compose down -v     # zatrzymanie i usunięcie WSZYSTKICH danych (modele, użytkownicy, db)
+</code></pre>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Zaktualizowano: listopad 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/pl/docs/dashboard/" data-astro-cid-hcr6y5nv>← Panel administratora</a> <a class="btn btn-mint" href="/pl/docs/hub/" data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

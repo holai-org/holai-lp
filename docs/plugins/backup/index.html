@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>backup — disaster-recovery zip &amp; restore — holai docs</title><meta name="description" content="The safety net for the whole holai installation: it packs one zip file that carries the complete configuration — the SQLite home database only, which contains everything (users, se"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="backup — disaster-recovery zip &amp; restore — holai docs"><meta property="og:description" content="The safety net for the whole holai installation: it packs one zip file that carries the complete configuration — the SQLite home database only, which contains everything (users, se"><meta property="og:type" content="article"><meta property="og:url" content="/docs/plugins/backup/"><meta property="og:locale" content="en_US"><link rel="canonical" href="/docs/plugins/backup/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/backup/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/backup/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/backup/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/backup/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/backup/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/backup/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/backup/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/backup/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/docs/plugins/backup/#doc","name":"backup — disaster-recovery zip & restore","url":"https://holai.org/docs/plugins/backup/","description":"The safety net for the whole holai installation: it packs one zip file that carries the complete configuration — the SQLite home database only, which contains everything (users, se","inLanguage":"en","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/docs/plugins/backup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"backup — disaster-recovery zip & restore","item":"https://holai.org/docs/plugins/backup/"}]},{"@type":"AudioObject","@id":"https://holai.org/docs/plugins/backup/#audio","name":"Listen to this page — backup — disaster-recovery zip & restore","description":"The safety net for the whole holai installation: it packs one zip file that carries the complete configuration — the SQLite home database only, which contains everything (users, se","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/en/docs/plugins/backup.webm","duration":"PT378S","inLanguage":"en","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/docs/plugins/backup/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="backup — disaster-recovery zip &amp; restore" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/docs/" class data-astro-cid-hcr6y5nv>holai documentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/getting-started/" class data-astro-cid-hcr6y5nv>Getting started</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" class data-astro-cid-hcr6y5nv>Architecture</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent and answer language</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/api/" class data-astro-cid-hcr6y5nv>API reference</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/hub/" class data-astro-cid-hcr6y5nv>Remote access through a hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/client/" class data-astro-cid-hcr6y5nv>The client (Flutter app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Developing holai plugins (API contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/backup/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>backup — disaster-recovery zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP object detection</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — actions inside online SaaS apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — device provisioning from the browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent writes into Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — room lighting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Media library (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — the household&#39;s knowledge base (&quot;second brain&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — the assistant&#39;s internal local LLM</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — place, time &amp; the day around you</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — home automations from device conditions</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — smart devices from the Tuya ecosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <strong data-astro-cid-hcr6y5nv>EN</strong><a href="/ru/docs/plugins/backup/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/backup/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/backup/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/backup/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/backup/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/backup/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copy" data-copied-label="Copied!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/plugins/backup/" data-astro-cid-hcr6y5nv>backup — disaster-recovery zip &amp; restore</a>  </nav> <div class="audioplayer glass" data-ap data-lang="en" data-audio-src="/audio/en/docs/plugins/backup.webm" data-manifest="/audio/en/docs/plugins/backup.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;backup — disaster-recovery zip &amp; restore&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;What goes into the zip&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Schedule &amp; retention&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Storage destinations (Google Drive by default)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Restore&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Tool actions (POST /api/v1/tools/backup, admin role)&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Troubleshooting&quot;}]" data-labels="{&quot;title&quot;:&quot;Listen to this page&quot;,&quot;play&quot;:&quot;Play the audio version&quot;,&quot;pause&quot;:&quot;Pause the audio version&quot;,&quot;back15&quot;:&quot;Back 15 seconds&quot;,&quot;fwd15&quot;:&quot;Forward 15 seconds&quot;,&quot;speed&quot;:&quot;Speed&quot;,&quot;chapters&quot;:&quot;Chapters&quot;,&quot;linkMoment&quot;:&quot;Copy a link to this moment&quot;,&quot;copied&quot;:&quot;Link copied&quot;,&quot;loading&quot;:&quot;Loading audio…&quot;,&quot;fail&quot;:&quot;The audio version is unavailable right now.&quot;,&quot;progressAria&quot;:&quot;Audio progress bar&quot;,&quot;qWord&quot;:&quot;Question:&quot;,&quot;aWord&quot;:&quot;Answer:&quot;,&quot;chIntro&quot;:&quot;About holai&quot;,&quot;chHero&quot;:&quot;The short version&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Listen to this page</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio progress bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Back 15 seconds" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Play the audio version" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Forward 15 seconds" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Speed</span> <select data-ap-speed aria-label="Speed" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copy a link to this moment" title="Copy a link to this moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Chapters</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>backup — disaster-recovery zip &amp; restore</h1>
+<p>The safety net for the whole holai installation: it packs <strong>one zip file</strong>
+that carries the complete configuration — the SQLite home database only,
+which contains everything (users, settings, env variables, plugin
+selection/lock, config table and every plugin&#39;s own state rows), so a
+fresh instance on new hardware becomes the old home again after a restore.
+If the box dies, the zip is on Google Drive (default) or FTP/S3.</p>
+<p>The plugin is admin-only (admin scope), everything is managed on the
+&quot;Backup &amp; restore&quot; plugin page.</p>
+<h2 id="what-goes-into-the-zip">What goes into the zip</h2>
+<pre><code>manifest.json          app &quot;holai&quot;, kind &quot;backup&quot;, createdAt, dbBytes
+db/holai.db            consistent SQLite snapshot (WAL) with ALL state
+files/&lt;plugin&gt;/…       the folders a plugin DECLARES for backup
+</code></pre>
+<p>All of holai&#39;s state lives in <code>data/</code> (see
+<a href="/docs/architecture/">../architecture</a>); each plugin&#39;s state is rows of
+the central db (<code>ctx.sqlStore</code>), not per-plugin files. That is why a zip
+plus a fresh install is the complete home: users, logins, voices, plugins,
+their connected accounts and their settings. On top of that the archive
+carries every folder a plugin declares as <code>backup.include</code> (e.g. the
+<a href="/docs/plugins/obsidian/">Obsidian vault</a> — user-edited md files living only on the
+file system); the <strong>&quot;Back up plugin data folders&quot;</strong> checkbox on the plugin
+page (on by default) decides whether they are included. Limits: one file
+up to 12 MB, 192 MB per backup, larger attachments are skipped. A restore
+changes exactly the declared folders; plugins without a declaration keep
+their current files.</p>
+<ul>
+<li>Media (<code>data/audio</code>, camera clips in their own volume, response speech)
+is deliberately <strong>not</strong> included — it is regenerable, not configuration.</li>
+<li>The zip contains <strong>secrets</strong> (tokens, API keys of the env store) — store
+it in the connected cloud only, do not mail it around.</li>
+</ul>
+<h2 id="schedule-amp-retention">Schedule &amp; retention</h2>
+<p>Periodicity (plugin page, also settable by voice via the agent):</p>
+<table>
+<thead>
+<tr>
+<th>mode</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>change</code></td>
+<td>a backup after every settings change — the core db&#39;s mtime fingerprint is watched; a 5-minute quiet period collapses bursts of edits into one backup</td>
+</tr>
+<tr>
+<td><code>daily</code></td>
+<td>once a day (default)</td>
+</tr>
+<tr>
+<td><code>weekly</code></td>
+<td>once every 7 days</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>backups only via the &quot;Create backup now&quot; button / the agent tool</td>
+</tr>
+</tbody></table>
+<p><strong>Retains</strong> (default <strong>3</strong>): the last N backups are kept — both as local
+zips (<code>data/plugin-data/backup/backups/</code>) and in each cloud destination;
+older ones are deleted automatically. The page&#39;s list is a <strong>log of runs</strong>
+(the last 50), not the set of stored zips: rows whose zip was removed by
+retention stay in it — dimmed, marked &quot;removed by retention&quot;, without
+download/apply — and such a row can be cleared with Delete like any other.</p>
+<h2 id="storage-destinations-google-drive-by-default">Storage destinations (Google Drive by default)</h2>
+<ul>
+<li><strong>Google Drive</strong> (default, expanded): the same one-button OAuth connect
+as the other Google plugins — press <em>Connect</em>, consent in the popup,
+done. Needs <code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code> in the Env
+variables screen (and the registered redirect
+<code>/api/v1/oauth/google/callback</code> — see <a href="/docs/agent-and-language/">../agent-and-language</a>).
+Uploads go into a Drive folder (name configurable, default <code>holai backups</code>,
+created when missing). Any number of accounts can be connected; the
+first one uploads.</li>
+<li><strong>FTP</strong> (collapsed by default): host, port, user, password, optional
+directory. Plain FTP over TCP (no FTPS), passive mode.</li>
+<li><strong>S3</strong> (collapsed by default): endpoint, region, bucket, access key,
+secret key, optional prefix. Works with AWS and any S3-compatible store
+(MinIO, B2, Scaleway …), signature V4.</li>
+</ul>
+<p>Each backup is uploaded to <strong>every configured destination</strong> at once (a
+hardware crash may kill the network too — more than one destination is
+cheap insurance), plus the local copy on the box.</p>
+<h2 id="restore">Restore</h2>
+<ol>
+<li><strong>Upload</strong> the zip on the plugin page (or drag it in) — the plugin
+reads the manifest, validates the db and shows a summary: backup
+timestamp, db size and the plugin list recorded in the manifest.</li>
+<li><strong>Apply</strong> — behind a confirmation dialog, because applying wipes the
+current configuration (the confirm text spells this out; typing is not
+required, the intent question is enough). Before the wipe the plugin
+automatically creates a <strong>safety backup</strong> of the current state, so an
+apply is always reversible.</li>
+<li><strong>Restart</strong> the core (the page says so) — the SQLite file is swapped
+on disk and the fresh process loads the restored users/settings.
+After any docker/core restart the restored home is live (login data
+comes back from the backup — including the admin password that was
+valid when the zip was created).</li>
+<li><strong>Undo</strong> — while a safety copy exists, &quot;Undo last restore&quot; applies the
+pre-restore state again (with its own confirmation + restart).</li>
+</ol>
+<p>Fresh install without any prior instance: run holai once, log in, enable
+the backup plugin, upload the zip, confirm, restart. Done.</p>
+<h2 id="tool-actions-post-api-v1-tools-backup-admin-role">Tool actions (POST /api/v1/tools/backup, admin role)</h2>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td>current schedule, retain count, destinations, last backup (when, size, where it went), last restore</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>create a backup now (same as the button)</td>
+</tr>
+</tbody></table>
+<p>The restore has <strong>no</strong> agent tool on purpose — wiping the home by voice
+is a UI-only, confirmed operation.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>The Connect button reports missing credentials → set
+<code>GOOGLE_CLIENT_ID</code>/<code>GOOGLE_CLIENT_SECRET</code> (Env variables screen) first.</li>
+<li>&quot;no storage destination configured&quot; → connect a Drive account (or fill
+in FTP/S3); local backups are still created without any destination.</li>
+<li>Restore refuses the zip → it must be a holai backup (manifest with
+<code>app: &quot;holai&quot;</code>, <code>kind: &quot;backup&quot;</code>) and contain <code>db/holai.db</code>.</li>
+<li>After an apply everything behaves odd → run &quot;Undo last restore&quot; (it
+restores exactly the state from before the apply) or upload an older
+zip from the cloud.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Last updated: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/docs/marketplace/" data-astro-cid-hcr6y5nv>← Plugin marketplace (npm)</a> <a class="btn btn-mint" href="/docs/plugins/cameras/" data-astro-cid-hcr6y5nv>cameras — RTSP object detection →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

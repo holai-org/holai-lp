@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="fr" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>scenarios — automatisations de la maison à partir des conditions d&#39;appareils — holai docs</title><meta name="description" content="Un plugin préconstruit qui transforme la maison en un ensemble d'automatisations : un scénario surveille les données d'ENTRÉE (états des appareils venus des plugins d'appareils, he"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="scenarios — automatisations de la maison à partir des conditions d'appareils — holai docs"><meta property="og:description" content="Un plugin préconstruit qui transforme la maison en un ensemble d'automatisations : un scénario surveille les données d'ENTRÉE (états des appareils venus des plugins d'appareils, he"><meta property="og:type" content="article"><meta property="og:url" content="/fr/docs/plugins/scenarios/"><meta property="og:locale" content="fr_FR"><link rel="canonical" href="/fr/docs/plugins/scenarios/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/scenarios/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/scenarios/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/scenarios/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/scenarios/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/scenarios/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/scenarios/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/scenarios/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/scenarios/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/fr/docs/plugins/scenarios/#doc","name":"scenarios — automatisations de la maison à partir des conditions d'appareils","url":"https://holai.org/fr/docs/plugins/scenarios/","description":"Un plugin préconstruit qui transforme la maison en un ensemble d'automatisations : un scénario surveille les données d'ENTRÉE (états des appareils venus des plugins d'appareils, he","inLanguage":"fr","dateModified":"2026-11-23","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/fr/docs/plugins/scenarios/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/fr/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/fr/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/fr/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"scenarios — automatisations de la maison à partir des conditions d'appareils","item":"https://holai.org/fr/docs/plugins/scenarios/"}]},{"@type":"AudioObject","@id":"https://holai.org/fr/docs/plugins/scenarios/#audio","name":"Écouter cette page — scenarios — automatisations de la maison à partir des conditions d'appareils","description":"Un plugin préconstruit qui transforme la maison en un ensemble d'automatisations : un scénario surveille les données d'ENTRÉE (états des appareils venus des plugins d'appareils, he","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/fr/docs/plugins/scenarios.webm","duration":"PT491S","inLanguage":"fr","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/fr/docs/plugins/scenarios/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="scenarios — automatisations de la maison à partir des conditions d'appareils" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/fr/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/fr/docs/" class data-astro-cid-hcr6y5nv>Documentation holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/getting-started/" class data-astro-cid-hcr6y5nv>Premiers pas</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/architecture/" class data-astro-cid-hcr6y5nv>Architecture</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>L&#39;agent et la langue de réponse</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/api/" class data-astro-cid-hcr6y5nv>Référence de l&#39;API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/dashboard/" class data-astro-cid-hcr6y5nv>Tableau de bord d&#39;administration</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/deployment/" class data-astro-cid-hcr6y5nv>Déploiement</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/hub/" class data-astro-cid-hcr6y5nv>Accès distant via un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/client/" class data-astro-cid-hcr6y5nv>Le client (application Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/speaker/" class data-astro-cid-hcr6y5nv>Enceinte intelligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Développer des plugins holai (contrat d&#39;API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip de reprise après sinistre &amp; restauration</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — détection d&#39;objets RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — actions dans les apps SaaS en ligne</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning d&#39;appareils depuis le navigateur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — l&#39;agent écrit dans Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — éclairage des pièces</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Bibliothèque musicale (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de connaissances de la maison (« second cerveau »)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — le LLM local interne de l&#39;assistant</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — le lieu, l&#39;heure et la journée autour de vous</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/scenarios/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>scenarios — automatisations de la maison à partir des conditions d&#39;appareils</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — appareils connectés de l&#39;écosystème Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/scenarios/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/scenarios/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/scenarios/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/scenarios/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/scenarios/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><strong data-astro-cid-hcr6y5nv>FR</strong><a href="/nl/docs/plugins/scenarios/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copier" data-copied-label="Copié !" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/fr/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/fr/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/fr/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/fr/docs/plugins/scenarios/" data-astro-cid-hcr6y5nv>scenarios — automatisations de la maison à partir des conditions d&#39;appareils</a>  </nav> <div class="audioplayer glass" data-ap data-lang="fr" data-audio-src="/audio/fr/docs/plugins/scenarios.webm" data-manifest="/audio/fr/docs/plugins/scenarios.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;scenarios — automatisations de la maison à partir des conditions d'appareils&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Comment le moteur travaille&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Fournisseurs — d'où viennent les appareils&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;À la voix&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Page du tableau de bord (/pui/scenarios)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;L'outil scenarios&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Stockage et limites&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Tester&quot;}]" data-labels="{&quot;title&quot;:&quot;Écouter cette page&quot;,&quot;play&quot;:&quot;Lire la version audio&quot;,&quot;pause&quot;:&quot;Mettre la version audio en pause&quot;,&quot;back15&quot;:&quot;Reculer de 15 secondes&quot;,&quot;fwd15&quot;:&quot;Avancer de 15 secondes&quot;,&quot;speed&quot;:&quot;Vitesse&quot;,&quot;chapters&quot;:&quot;Chapitres&quot;,&quot;linkMoment&quot;:&quot;Copier le lien vers ce moment&quot;,&quot;copied&quot;:&quot;Lien copié&quot;,&quot;loading&quot;:&quot;Chargement de l’audio…&quot;,&quot;fail&quot;:&quot;La version audio n’est pas disponible pour le moment.&quot;,&quot;progressAria&quot;:&quot;Barre de progression audio&quot;,&quot;qWord&quot;:&quot;Question :&quot;,&quot;aWord&quot;:&quot;Réponse :&quot;,&quot;chIntro&quot;:&quot;À propos de holai&quot;,&quot;chHero&quot;:&quot;L’essentiel&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Écouter cette page</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barre de progression audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Reculer de 15 secondes" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Lire la version audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avancer de 15 secondes" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Vitesse</span> <select data-ap-speed aria-label="Vitesse" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copier le lien vers ce moment" title="Copier le lien vers ce moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Chapitres</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>scenarios — automatisations de la maison à partir des conditions d&#39;appareils</h1>
+<p>Un plugin préconstruit qui transforme la maison en un ensemble
+d&#39;<strong>automatisations</strong> : un scénario surveille les données d&#39;ENTRÉE
+(états des appareils venus des plugins d&#39;appareils, heure de la journée)
+et, quand ses conditions sont vraies, déclenche une CASCADE d&#39;actions
+(commuter des appareils, attendre entre les étapes, envoyer une
+notification, appeler n&#39;importe quel autre outil). Les scénarios se
+créent et se lancent <strong>à la voix</strong> et s&#39;éditent dans le <strong>tableau de
+bord</strong> — la page du plugin sous <code>#/pui/scenarios</code>.</p>
+<p>Les deux moitiés classiques de toute application de maison connectée,
+réunies : un registre d&#39;appareils (ce qui existe et ce que ça rapporte)
+et un moteur d&#39;automatisation (QUAND quelque chose → FAIRE quelque
+chose). holai a déjà les appareils — ce plugin ajoute par-dessus la
+couche QUAND→FAIRE.</p>
+<h2 id="modèle-de-scénario">Modèle de scénario</h2>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Je sors&quot;,
+  &quot;phrases&quot;: [&quot;je quitte la maison&quot;],
+  &quot;enabled&quot;: true,
+  &quot;trigger&quot;: { &quot;type&quot;: &quot;condition&quot;, &quot;provider&quot;: &quot;tuya&quot;, &quot;device&quot;: &quot;Capteur du couloir&quot;,
+               &quot;attribute&quot;: &quot;temperature&quot;, &quot;op&quot;: &quot;&gt;&quot;, &quot;value&quot;: 30, &quot;forSeconds&quot;: 120 },
+  &quot;conditions&quot;: [ { &quot;window&quot;: { &quot;start&quot;: &quot;08:00&quot;, &quot;end&quot;: &quot;23:00&quot; } } ],
+  &quot;actions&quot;: [
+    { &quot;type&quot;: &quot;device&quot;, &quot;provider&quot;: &quot;tuya&quot;, &quot;device&quot;: &quot;Prise du radiateur&quot;, &quot;command&quot;: &quot;off&quot; },
+    { &quot;type&quot;: &quot;notify&quot;, &quot;text&quot;: &quot;Il fait chaud dans le couloir — le radiateur est coupé.&quot; }
+  ],
+  &quot;cooldownSeconds&quot;: 600
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>partie</th>
+<th>c&#39;est quoi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td>CE QUI lance le scénario — exactement un parmi : <strong>condition</strong> (une lecture d&#39;appareil franchit un seuil : <code>{device, provider, attribute, op, value, forSeconds?}</code>), <strong>horaire</strong> (<code>{kind:&quot;daily&quot;, time:&quot;22:00&quot;, weekdays:[1..7]?}</code> ou <code>{kind:&quot;interval&quot;, minutes:30}</code>), <strong>manuel</strong> (phrase vocale ou bouton Lancer du tableau de bord)</td>
+</tr>
+<tr>
+<td><code>conditions</code></td>
+<td>conditions optionnelles qui doivent TOUTES être vraies au déclenchement : comparaisons d&#39;appareils (même forme qu&#39;un trigger de condition) et/ou une fenêtre horaire (<code>{window:{start,end}}</code>, les fenêtres de nuit enjambent minuit)</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>la cascade ordonnée : <code>{type:&quot;device&quot;, …}</code> (commander un appareil), <code>{type:&quot;wait&quot;, seconds}</code> (pause entre les étapes, ≤ 300 s), <code>{type:&quot;notify&quot;, text}</code> (push sur les téléphones), <code>{type:&quot;tool&quot;, plugin, args}</code> (appeler n&#39;importe quel autre outil holai), <code>{type:&quot;scenario&quot;, name}</code> (lancer un scénario existant — les chaînes sont plafonnées à la profondeur 3 et un scénario ne peut pas se lancer lui-même, donc une boucle accidentelle A→B→A s&#39;arrête)</td>
+</tr>
+<tr>
+<td><code>phrases</code></td>
+<td>alias parlés supplémentaires pour l&#39;appariement au lancement vocal (« je sors », « bonne nuit », …)</td>
+</tr>
+<tr>
+<td><code>cooldownSeconds</code></td>
+<td>secondes minimales entre deux déclenchements du même scénario (300 par défaut) — un capteur qui pique-du-yaourt ne doit pas mitrailler la cascade</td>
+</tr>
+</tbody></table>
+<h2 id="comment-le-moteur-travaille">Comment le moteur travaille</h2>
+<ul>
+<li>Un <strong>tick de minuterie</strong> (toutes les 20 s par défaut, <code>checkSeconds</code>
+dans les réglages du plugin) évalue les scénarios activés dans le
+processus du noyau — le même motif de planificateur en processus avec
+fuseau que le plugin orbit. Pas de sidecar, pas de planificateur
+externe.</li>
+<li>Les lectures viennent des <strong>plugins d&#39;appareils</strong> : à chaque tick le
+moteur rafraîchit un instantané par chaque <strong>fournisseur</strong> configuré
+(<code>tuya</code> par défaut) en appelant son action d&#39;outil <code>devices</code>
+(l&#39;instantané est mis en cache une minute — une maison calme ne coûte
+qu&#39;un appel par fournisseur).</li>
+<li><strong>Les déclencheurs de condition partent à la TRANSITION</strong> : la lecture
+doit sortir de la zone du seuil puis y revenir avant que le scénario
+puisse repartir (plus le temps de repos). <code>forSeconds</code> exige que la
+condition tienne aussi longtemps d&#39;affilée (p. ex. « au-dessus de 30°
+pendant 2 minutes ») — un soubresaut du capteur ne déclenche pas la
+cascade.</li>
+<li><strong>Les horaires</strong> partent une fois par minute correspondante (chaque
+jour, avec un masque de jours optionnel) ou toutes les N minutes
+(intervalle).</li>
+<li>Les actions courent <strong>dans l&#39;ordre</strong> ; une étape ratée est journalisée
+et la cascade continue (un appareil hors ligne ne bloque pas le
+reste) ; chaque déclenchement est consigné sur le scénario
+(<code>lastFiredAt</code>, <code>firedCount</code>, <code>lastError</code>) et poussé comme événement
+<code>scenarios.fired</code> vers les téléphones.</li>
+</ul>
+<h2 id="fournisseurs-d-39-où-viennent-les-appareils">Fournisseurs — d&#39;où viennent les appareils</h2>
+<p>Le moteur parle UNE convention à chaque plugin d&#39;appareils : son outil
+doit accepter <code>devices</code> (→ <code>data.devices</code> : lignes avec <code>id</code>, <code>name</code>,
+carte <code>status</code> de codes DP, <code>online</code>) et <code>control</code>
+(<code>{device, command, value, outlet}</code> — noms appariés de façon floue).
+<code>tuya</code> l&#39;implémente aujourd&#39;hui ; une future intégration d&#39;appareils
+n&#39;a besoin que de ces deux actions, puis son nom d&#39;outil entre dans la
+liste des fournisseurs de la page du plugin (panneau Réglages) — et
+tous ses appareils deviennent aussitôt du matériel à scénarios.</p>
+<p>L&#39;action <code>devices</code> montre le registre vivant — les appareils de chaque
+fournisseur avec leurs grandeurs — et c&#39;est aussi ainsi que l&#39;assistant
+apprend ce qu&#39;on peut câbler dans un scénario.
+Les références d’appareils survivent aux renommages : un scénario lie ses appareils par id (le nom n’est gardé que pour l’affichage), donc renommer un appareil chez son fournisseur ne bloque ni l’édition ni le déclenchement — l’éditeur montre les noms actuels et l’enregistrement canonise ceux qui sont stockés.</p>
+<h2 id="à-la-voix">À la voix</h2>
+<p>Phrases typiques (l&#39;assistant compose le scénario structuré ; l&#39;outil
+valide les noms contre le registre et répond, en cas de raté, avec les
+appareils existants les plus proches) :</p>
+<ul>
+<li>« Crée un scénario : si la température du couloir dépasse 30 degrés
+pendant deux minutes, coupe la prise du radiateur et dis-le-moi. »</li>
+<li>« Tous les soirs à vingt-trois heures éteins toutes les lumières et
+ferme les volets. » (un scénario-horaire ; l&#39;assistant liste une action
+par lampe)</li>
+<li>« Lance le scénario Je sors. » — et la forme courte marche aussi :
+« <strong>Je sors</strong> » / « bonne nuit » lancent un scénario dont le NOM ou
+les <code>phrases</code> correspondent aux mots prononcés (exact → préfixe →
+recouvrement de mots). Si rien ne correspond, la réponse liste les
+noms disponibles — et le « crée-le » qui suit coule de source.</li>
+<li>« Quels scénarios y a-t-il ? », « Active/Désactive le scénario … »,
+« Supprime le scénario … ».</li>
+</ul>
+<p>Un scénario part à la voix même si son déclencheur est une condition ou
+un horaire — le lancement manuel exécute simplement la cascade tout de
+suite.</p>
+<h2 id="page-du-tableau-de-bord-pui-scenarios">Page du tableau de bord (<code>#/pui/scenarios</code>)</h2>
+<ul>
+<li><strong>Cartes de scénarios</strong> — nom, résumé du déclencheur, conditions,
+liste d&#39;actions, interrupteur, <strong>Lancer</strong>, info du dernier
+déclenchement (heure, compteur, dernière erreur), édition et
+suppression.</li>
+<li><strong>Éditeur</strong> — nom + alias vocaux ; choix du déclencheur (manuel /
+condition / chaque jour / intervalle) avec des listes fournisseur,
+appareil et grandeur alimentées par le registre vivant ; constructeur
+de conditions (conditions en plus + fenêtre horaire) ; constructeur
+d&#39;actions (étape appareil, pause, notification, appel générique
+d&#39;outil) avec réordonnancement ; temps de repos.
+L&#39;éditeur suit le registre vivant : les listes d&#39;appareils ne
+montrent par défaut que les appareils en ligne (la case « inclure
+hors ligne » lève le filtre partout), les grandeurs proposent
+exactement les codes rapportés par l&#39;appareil choisi, l&#39;opérateur et
+le champ de valeur suivent le type de la grandeur (booléens →
+« = »/« ≠ » et un choix on/off, numériques → la gamme complète et un
+champ numérique), et les actions d&#39;appareil ne listent que les
+appareils commandables — un capteur s&#39;observe dans un déclencheur ou
+une garde, mais ne se commute pas. La fenêtre s&#39;ouvre avec un guide
+bref : création manuelle, « maintenir (s) », temps de recharge et
+convention des secondes.</li>
+<li><strong>Débogage (essai à blanc)</strong> — le bouton Déboguer (sur les cartes et
+dans l&#39;éditeur) évalue le scénario contre le registre vivant : la
+condition du déclencheur vaut-elle maintenant (avec la mesure
+actuelle de l&#39;appareil), quelles gardes valent, et que ferait chaque
+action — rien n&#39;est exécuté ni enregistré. L&#39;éditeur a une case
+« essai à blanc » (cochée par défaut) ; la décocher pour lancer
+vraiment la cascade (en arrière-plan). Le débogage de l&#39;éditeur
+fonctionne sur l&#39;état NON enregistré — testable avant l&#39;enregistrement.</li>
+<li><strong>Réglages (admin)</strong> — liste d&#39;outils fournisseurs (séparés par des
+virgules) et l&#39;intervalle de vérification.</li>
+</ul>
+<h2 id="l-39-outil-scenarios">L&#39;outil <code>scenarios</code></h2>
+<p><code>POST /api/v1/tools/scenarios</code> (rôles <code>user+</code>) :</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>args</th>
+<th>c&#39;est quoi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list</code></td>
+<td>—</td>
+<td>les scénarios avec leurs résumés déclencheur/actions et l&#39;état des déclenchements</td>
+</tr>
+<tr>
+<td><code>devices</code></td>
+<td>—</td>
+<td>le registre vivant d&#39;appareils (par fournisseur : appareils + codes de grandeurs)</td>
+</tr>
+<tr>
+<td><code>create</code></td>
+<td><code>name</code>, <code>trigger</code>, <code>actions</code>, optionnels <code>phrases</code>, <code>conditions</code>, <code>cooldownSeconds</code>, <code>enabled</code></td>
+<td>créer un scénario (validé : aux appareils/grandeurs inconnus répondent les existants les plus proches)</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>name</code> ou <code>query</code></td>
+<td>lancer un scénario maintenant (appariement flou sur noms + phrases)</td>
+</tr>
+<tr>
+<td><code>enable</code> / <code>disable</code></td>
+<td><code>name</code></td>
+<td>activer/désactiver un scénario</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td><code>name</code></td>
+<td>supprimer un scénario</td>
+</tr>
+</tbody></table>
+<h2 id="routes-backend-de-la-page-du-plugin">Routes (backend de la page du plugin)</h2>
+<table>
+<thead>
+<tr>
+<th>Méthode/Chemin</th>
+<th>Rôle</th>
+<th>C&#39;est quoi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/scenarios/scenarios</code></td>
+<td>user</td>
+<td>liste complète des scénarios</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/scenarios</code></td>
+<td>admin</td>
+<td>créer/mettre à jour (le body porte <code>id</code> pour la mise à jour)</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/scenarios/scenarios?id=</code></td>
+<td>admin</td>
+<td>supprimer</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/run</code></td>
+<td>user</td>
+<td><code>{id}</code> — lancer maintenant</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/toggle</code></td>
+<td>admin</td>
+<td><code>{id, enabled}</code></td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/scenarios/registry</code></td>
+<td>user</td>
+<td>instantané d&#39;appareils par fournisseur</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/scenarios/settings</code></td>
+<td>user</td>
+<td>fournisseurs + intervalle de vérification</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/scenarios/settings</code></td>
+<td>admin</td>
+<td><code>{providers: [outils], checkSeconds}</code></td>
+</tr>
+</tbody></table>
+<h2 id="stockage-et-limites">Stockage et limites</h2>
+<p>Tout vit dans <code>ctx.sqlStore(&#39;scenarios&#39;)</code> (la base centrale — elle
+voyage dans le zip de sauvegarde avec le reste de l&#39;état de la maison) ;
+le moteur ne garde qu&#39;en mémoire l&#39;état d&#39;exécution (marqueurs
+« armé depuis », drapeaux de lancement), donc après un redémarrage les
+déclencheurs de condition se rechargent à zéro — la comptabilité du
+repos (<code>lastFiredAt</code>, <code>lastFiredDay</code>) est persistée et survit. Les
+actions <code>notify</code> et les push de déclenchement réutilisent le bus
+d&#39;événements du noyau (type <code>notify</code>) — les téléphones les reçoivent
+comme tout autre événement de la maison.</p>
+<h2 id="tester">Tester</h2>
+<p><code>server/tests/scenarios.js</code> tourne entièrement hors ligne contre un
+outil fournisseur factice (<code>node tests/scenarios.js</code>) : validation de la
+création, sémantique transition + durée + repos, conditions et fenêtres
+horaires, cascades ordonnées avec pauses, lancement flou sur noms et
+phrases, horaires quotidiens/par intervalle, activer/désactiver/
+supprimer et survie au redémarrage du moteur.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Mis à jour: novembre 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/fr/docs/plugins/orbit/" data-astro-cid-hcr6y5nv>← orbit — le lieu, l&#39;heure et la jou</a> <a class="btn btn-mint" href="/fr/docs/plugins/tuya/" data-astro-cid-hcr6y5nv>tuya — appareils connectés de l&#39;éc →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

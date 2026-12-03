@@ -1,0 +1,56 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1168.138,
+  "title": "tuya — smart devices from the Tuya ecosystem",
+  "slug": "plugins/tuya",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 41.367
+    },
+    {
+      "id": "c3",
+      "start": 59.287
+    },
+    {
+      "id": "c4",
+      "start": 149.425
+    },
+    {
+      "id": "c5",
+      "start": 372.035
+    },
+    {
+      "id": "c6",
+      "start": 482.014
+    },
+    {
+      "id": "c7",
+      "start": 556.934
+    },
+    {
+      "id": "c8",
+      "start": 709.458
+    },
+    {
+      "id": "c9",
+      "start": 837.505
+    },
+    {
+      "id": "c10",
+      "start": 900.129
+    },
+    {
+      "id": "c11",
+      "start": 996.761
+    }
+  ]
+}

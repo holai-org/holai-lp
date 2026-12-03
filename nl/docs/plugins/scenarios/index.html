@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>scenarios — huisautomatisering uit apparaatvoorwaarden — holai docs</title><meta name="description" content="Een vooraf gebouwde plugin die het huis omzet in een reeks automatiseringen: een scenario bewaakt de INVOERGEYGEGEVENS (apparaattoestanden uit de apparaat-plugins, het uur van de d"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="scenarios — huisautomatisering uit apparaatvoorwaarden — holai docs"><meta property="og:description" content="Een vooraf gebouwde plugin die het huis omzet in een reeks automatiseringen: een scenario bewaakt de INVOERGEYGEGEVENS (apparaattoestanden uit de apparaat-plugins, het uur van de d"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/plugins/scenarios/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/plugins/scenarios/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/scenarios/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/scenarios/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/scenarios/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/scenarios/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/scenarios/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/scenarios/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/scenarios/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/scenarios/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/plugins/scenarios/#doc","name":"scenarios — huisautomatisering uit apparaatvoorwaarden","url":"https://holai.org/nl/docs/plugins/scenarios/","description":"Een vooraf gebouwde plugin die het huis omzet in een reeks automatiseringen: een scenario bewaakt de INVOERGEYGEGEVENS (apparaattoestanden uit de apparaat-plugins, het uur van de d","inLanguage":"nl","dateModified":"2026-11-23","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/plugins/scenarios/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/nl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"scenarios — huisautomatisering uit apparaatvoorwaarden","item":"https://holai.org/nl/docs/plugins/scenarios/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/plugins/scenarios/#audio","name":"Luister naar deze pagina — scenarios — huisautomatisering uit apparaatvoorwaarden","description":"Een vooraf gebouwde plugin die het huis omzet in een reeks automatiseringen: een scenario bewaakt de INVOERGEYGEGEVENS (apparaattoestanden uit de apparaat-plugins, het uur van de d","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/plugins/scenarios.webm","duration":"PT508S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/plugins/scenarios/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="scenarios — huisautomatisering uit apparaatvoorwaarden" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/scenarios/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/scenarios/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/scenarios/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/scenarios/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/scenarios/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/scenarios/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins/scenarios/" data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/plugins/scenarios.webm" data-manifest="/audio/nl/docs/plugins/scenarios.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;scenarios — huisautomatisering uit apparaatvoorwaarden&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Hoe de engine werkt&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Providers — waar de apparaten vandaan komen&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Via stem&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Dashboardpagina (/pui/scenarios)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Het scenarios-gereedschap&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Opslag en grenzen&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Testen&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>scenarios — huisautomatisering uit apparaatvoorwaarden</h1>
+<p>Een vooraf gebouwde plugin die het huis omzet in een reeks
+<strong>automatiseringen</strong>: een scenario bewaakt de INVOERGEYGEGEVENS
+(apparaattoestanden uit de apparaat-plugins, het uur van de dag) en als
+zijn voorwaarden gelden, draait een ACTIECASCADE (apparaten schakelen,
+wachten tussen stappen, een melding sturen, willekeurig ander
+gereedschap aanroepen). Scenario&#39;s ontstaan en starten <strong>via stem</strong> en
+worden bewerkt in het <strong>dashboard</strong> — de pluginpagina onder
+<code>#/pui/scenarios</code>.</p>
+<p>De klassieke twee helften van elke smart-home-app, verenigd: een
+apparaatregister (wat bestaat er en wat rapporteert het) en een
+automatiseringsengine (WANNEER iets → IETS DOEN). holai heeft de
+apparaten al — deze plugin legt de WANNEER→DOEN-laag erbovenop.</p>
+<h2 id="scenariomodel">Scenariomodel</h2>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Ik ga weg&quot;,
+  &quot;phrases&quot;: [&quot;ik verlaat het huis&quot;],
+  &quot;enabled&quot;: true,
+  &quot;trigger&quot;: { &quot;type&quot;: &quot;condition&quot;, &quot;provider&quot;: &quot;tuya&quot;, &quot;device&quot;: &quot;Sensor in de gang&quot;,
+               &quot;attribute&quot;: &quot;temperature&quot;, &quot;op&quot;: &quot;&gt;&quot;, &quot;value&quot;: 30, &quot;forSeconds&quot;: 120 },
+  &quot;conditions&quot;: [ { &quot;window&quot;: { &quot;start&quot;: &quot;08:00&quot;, &quot;end&quot;: &quot;23:00&quot; } } ],
+  &quot;actions&quot;: [
+    { &quot;type&quot;: &quot;device&quot;, &quot;provider&quot;: &quot;tuya&quot;, &quot;device&quot;: &quot;Verwarming-stekker&quot;, &quot;command&quot;: &quot;off&quot; },
+    { &quot;type&quot;: &quot;notify&quot;, &quot;text&quot;: &quot;Het is heet in de gang — de verwarming staat uit.&quot; }
+  ],
+  &quot;cooldownSeconds&quot;: 600
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>deel</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td>WAT het scenario start — precies één van: <strong>voorwaarde</strong> (een apparaatmeting kruist een drempel: <code>{device, provider, attribute, op, value, forSeconds?}</code>), <strong>planning</strong> (<code>{kind:&quot;daily&quot;, time:&quot;22:00&quot;, weekdays:[1..7]?}</code> of <code>{kind:&quot;interval&quot;, minutes:30}</code>), <strong>handmatig</strong> (stemzin of de Start-knop in het dashboard)</td>
+</tr>
+<tr>
+<td><code>conditions</code></td>
+<td>optionele voorwaarden die ALLE moeten gelden bij het afgaan: apparaatvergelijkingen (zelfde vorm als een voorwaarde-trigger) en/of een tijdvenster (<code>{window:{start,end}}</code>, nachtvensters omhelzen middernacht)</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>de geordende cascade: <code>{type:&quot;device&quot;, …}</code> (een apparaat sturen), <code>{type:&quot;wait&quot;, seconds}</code> (pauze tussen stappen, ≤ 300 s), <code>{type:&quot;notify&quot;, text}</code> (push naar de telefoons), <code>{type:&quot;tool&quot;, plugin, args}</code> (willekeurig ander holai-gereedschap aanroepen), <code>{type:&quot;scenario&quot;, name}</code> (een bestaand scenario starten — kettingen eindigen op diepte 3 en een scenario kan zichzelf niet starten, dus een per ongeluk A→B→A-lus stopt)</td>
+</tr>
+<tr>
+<td><code>phrases</code></td>
+<td>extra spreekaliassen voor het matchen bij stemstart („ik ga weg”, „goedenacht”, …)</td>
+</tr>
+<tr>
+<td><code>cooldownSeconds</code></td>
+<td>minimaal aantal seconden tussen twee afgaan van hetzelfde scenario (standaard 300) — een trillerige sensor mag de cascade niet machineweel aftuigen</td>
+</tr>
+</tbody></table>
+<h2 id="hoe-de-engine-werkt">Hoe de engine werkt</h2>
+<ul>
+<li>Een <strong>timer-tik</strong> (standaard elke 20 s, <code>checkSeconds</code> in de
+plugininstellingen) evalueert de ingeschakelde scenario&#39;s in het
+kernproces — hetzelfde tijdzonebewuste in-proces planningspatroon als
+het orbit-plugin. Geen sidecar, geen externe planner.</li>
+<li>Apparaatmetingen komen van de <strong>apparaat-plugins</strong>: elke tik
+ververst een momentopname via elke geconfigureerde <strong>provider</strong>
+(standaard <code>tuya</code>) door zijn gereedschapsactie <code>devices</code> aan te roepen
+(de momentopname wordt een minuut gecachet — een rustig huis kost één
+provideraanroep).</li>
+<li><strong>Voorwaarde-triggers gaan af op de OVERGANG</strong>: de meting moet de
+drempelzone verlaten en opnieuw binnengaan voordat het scenario weer
+kan afgaan (plus de afkoeltijd). <code>forSeconds</code> eist dat de voorwaarde
+zo lang aaneengesloten geldt (bijv. „boven 30° gedurende 2 minuten”) —
+een sensorvliegje lost de cascade niet uit.</li>
+<li><strong>Planningen</strong> gaan één keer per passende minuut af (dagelijks,
+optioneel met een weekdagmasker) of elke N minuten (interval).</li>
+<li>Acties lopen <strong>op volgorde</strong>; een mislukte stap wordt gelogd en de
+cascade loopt door (één offline apparaat blokkeert de rest niet);
+elke afgang wordt op het scenario genoteerd (<code>lastFiredAt</code>,
+<code>firedCount</code>, <code>lastError</code>) en gepusht als een <code>scenarios.fired</code>-
+gebeurtenis naar de telefoons.</li>
+</ul>
+<h2 id="providers-waar-de-apparaten-vandaan-komen">Providers — waar de apparaten vandaan komen</h2>
+<p>De engine spreekt ÉÉN conventie met elke apparaat-plugin: zijn
+gereedschap moet <code>devices</code> accepteren (→ <code>data.devices</code>: rijen met
+<code>id</code>, <code>name</code>, <code>status</code>-DP-kaart, <code>online</code>) en <code>control</code>
+(<code>{device, command, value, outlet}</code> — namen worden vaag gematcht).
+<code>tuya</code> implementeert dat vandaag; een toekomstige apparaatintegratie
+heeft alleen dezelfde twee acties nodig, waarna zijn gereedschapsnaam
+in de providerlijst op de pluginpagina gaat (Instellingen-paneel) — en
+al zijn apparaten zijn onmiddellijk scenariomateriaal.</p>
+<p>De <code>devices</code>-actie toont het live register — de apparaten van elke
+provider met hun grootheden — en zo leert ook de assistent wat er in
+een scenario gewisseld kan worden.
+Apparaatverwijzingen overleven hernoemingen: een scenario koppelt zijn apparaten op id (de naam is alleen voor weergave), dus een apparaat bij de provider hernoemen blokkeert noch bewerken noch triggeren — de editor toont de actuele namen en het opslaan kanoniseert de opgeslagen.</p>
+<h2 id="via-stem">Via stem</h2>
+<p>Typische zinnen (de assistent stelt het gestructureerde scenario samen;
+het gereedschap controleert namen tegen het register en antwoordt bij
+een misherkenning met de dichtstbijzijnde bestaande apparaten):</p>
+<ul>
+<li>„Maak een scenario: als de temperatuur in de gang boven 30 graden komt
+en twee minuten blijft, schakel de stekker van de verwarming uit en
+vertel het me.”</li>
+<li>„Elke avond om elf uur al het licht uit en de gordijnen dicht.”
+(een planningscenario; de assistent zet per lamp één apparaatstap
+neer)</li>
+<li>„Start het scenario Ik ga weg.” — en de korte vorm werkt ook:
+„<strong>Ik ga weg</strong>” / „goedenacht” starten een scenario waarvan de NAAM of
+<code>phrases</code> bij de gesproken woorden past (exact → voorvoegsel →
+woordoverlap). Past niets, dan somt het antwoord de beschikbare
+namen op — en het daaropvolgende „maak het” loopt vanzelf.</li>
+<li>„Welke scenario&#39;s zijn er?”, „Schakel het scenario … in/uit”, „Verwijder
+het scenario …”.</li>
+</ul>
+<p>Een scenario gaat ook via stem af als zijn trigger een voorwaarde of
+planning is — de handmatige start voert de cascade gewoon nu uit.</p>
+<h2 id="dashboardpagina-pui-scenarios">Dashboardpagina (<code>#/pui/scenarios</code>)</h2>
+<ul>
+<li><strong>Scenario-kaarten</strong> — naam, triggersamenvatting, voorwaarden,
+actielijst, schakelaar, <strong>Nu starten</strong>, info over de laatste afgang
+(tijd, teller, laatste fout), bewerken en verwijderen.</li>
+<li><strong>Editor</strong> — naam + stemaliassen; triggerkeuze (handmatig /
+voorwaarde / dagelijks / interval) met provider-, apparaat- en
+grootheidskeuzelijsten uit het live register; voorwaardenbouwer
+(extra voorwaarden + tijdvenster); actiebouwer (apparaatstap, pauze,
+melding, generieke gereedschapsaanroep) met herordenen; afkoeltijd.
+De editor volgt het live register: apparaatlijsten tonen standaard
+alleen online apparaten (het vinkje „offline opnemen” heft het filter
+overal op), grootheden bieden exact de codes die het gekozen apparaat
+rapporteert, operator en waardeveld volgen het type (booleans →
+„=”/„≠” en een aan/uit-keuze, getallen → het volledige bereik en een
+numeriek veld), en apparaatacties tonen alleen bestuurbare apparaten
+— een sensor is te observeren in een trigger of voorwaarde, maar niet
+te schakelen. Het venster opent met een korte gids: handmatig
+aanmaken, „vasthouden (s)”, afkoeltijd en de secondenconventie.</li>
+<li><strong>Debuggen (proefdraai)</strong> — de Debug-knop (op de kaarten en in de
+editor) toetst het scenario aan het live register: geldt de
+triggervoorwaarde nu (met de huidige meting van het apparaat),
+welke waakjes gelden en wat elke actie zou doen — er wordt niets
+uitgevoerd of vastgelegd. De editor heeft een vinkje „proefdraai”
+(standaard aan); vink het uit om de cascade echt te starten (op de
+achtergrond). Het debuggen in de editor werkt op de NIET
+opgeslagen stand — testen vóór het opslaan kan.</li>
+<li><strong>Instellingen (admin)</strong> — provider-gereedschapslijst (kommagescheiden)
+en het controle-interval.</li>
+</ul>
+<h2 id="het-scenarios-gereedschap">Het <code>scenarios</code>-gereedschap</h2>
+<p><code>POST /api/v1/tools/scenarios</code> (rollen <code>user+</code>):</p>
+<table>
+<thead>
+<tr>
+<th>actie</th>
+<th>args</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list</code></td>
+<td>—</td>
+<td>de scenario&#39;s met hun trigger-/actiesamenvattingen en afgangstand</td>
+</tr>
+<tr>
+<td><code>devices</code></td>
+<td>—</td>
+<td>het live apparaatregister (per provider: apparaten + grootheidscodes)</td>
+</tr>
+<tr>
+<td><code>create</code></td>
+<td><code>name</code>, <code>trigger</code>, <code>actions</code>, optioneel <code>phrases</code>, <code>conditions</code>, <code>cooldownSeconds</code>, <code>enabled</code></td>
+<td>een scenario aanmaken (gecontroleerd: onbekende apparaten/grootheden krijgen de dichtstbijzijnde bestaande)</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>name</code> of <code>query</code></td>
+<td>een scenario nu starten (vaag matchen over namen + zinnen)</td>
+</tr>
+<tr>
+<td><code>enable</code> / <code>disable</code></td>
+<td><code>name</code></td>
+<td>een scenario aan-/uitzetten</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td><code>name</code></td>
+<td>een scenario verwijderen</td>
+</tr>
+</tbody></table>
+<h2 id="routes-backend-van-de-pluginpagina">Routes (backend van de pluginpagina)</h2>
+<table>
+<thead>
+<tr>
+<th>Methode/Pad</th>
+<th>Rol</th>
+<th>Wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/scenarios/scenarios</code></td>
+<td>user</td>
+<td>volledige scenariolijst</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/scenarios</code></td>
+<td>admin</td>
+<td>aanmaken/bijwerken (de body draagt <code>id</code> voor updates)</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/scenarios/scenarios?id=</code></td>
+<td>admin</td>
+<td>verwijderen</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/run</code></td>
+<td>user</td>
+<td><code>{id}</code> — nu starten</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/scenarios/toggle</code></td>
+<td>admin</td>
+<td><code>{id, enabled}</code></td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/scenarios/registry</code></td>
+<td>user</td>
+<td>apparaatmomentopname per provider</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/scenarios/settings</code></td>
+<td>user</td>
+<td>providers + controle-interval</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/scenarios/settings</code></td>
+<td>admin</td>
+<td><code>{providers: [gereedschapsnamen], checkSeconds}</code></td>
+</tr>
+</tbody></table>
+<h2 id="opslag-en-grenzen">Opslag en grenzen</h2>
+<p>Alles leeft in <code>ctx.sqlStore(&#39;scenarios&#39;)</code> (de centrale database — ze
+reist in de backup-zip met de rest van de huisstaat); de engine houdt
+alleen runtime-toestand in het geheugen („gewapend sinds”-markeringen,
+draaiende vlaggen), dus na een herstart laden voorwaarde-triggers opnieuw
+— de afkoelboekhouding (<code>lastFiredAt</code>, <code>lastFiredDay</code>) wordt
+gepersisteerd en overleeft. <code>notify</code>-acties en de afgang-pushes hergebruiken
+de gebeurtenisbus van de kern (type <code>notify</code>) — telefoons ontvangen ze
+als elke andere huisgebeurtenis.</p>
+<h2 id="testen">Testen</h2>
+<p><code>server/tests/scenarios.js</code> draait volledig offline tegen een
+nep-provider-gereedschap (<code>node tests/scenarios.js</code>): aanmaakvalidatie,
+overgangs- + duur- + afkoelsemantiek, voorwaarden en tijdvensters,
+geordende cascades met pauzes, vaag starten over namen en zinnen,
+dagelijkse/intervalplanningen, aan-/uit-/verwijderen en overleven van
+een engineherstart.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/plugins/orbit/" data-astro-cid-hcr6y5nv>← orbit — plaats, tijd &amp; de dag om j</a> <a class="btn btn-mint" href="/nl/docs/plugins/tuya/" data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tu →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

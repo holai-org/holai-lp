@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 296.213,
+  "title": "Media library (Music Assistant)",
+  "slug": "plugins/media-library",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 49.229
+    },
+    {
+      "id": "c3",
+      "start": 170.354
+    },
+    {
+      "id": "c4",
+      "start": 216.778
+    },
+    {
+      "id": "c5",
+      "start": 237.695
+    },
+    {
+      "id": "c6",
+      "start": 260.008
+    }
+  ]
+}

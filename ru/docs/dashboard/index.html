@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Админ-дашборд — holai docs</title><meta name="description" content="Веб-SPA, который подаёт ядро по /admin (Vite + Svelte 5 runes + Tailwind v4; сборка живёт в server/dashboard, собранный бандл запекается в образ ядра). Видимость экранов зависит от"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Админ-дашборд — holai docs"><meta property="og:description" content="Веб-SPA, который подаёт ядро по /admin (Vite + Svelte 5 runes + Tailwind v4; сборка живёт в server/dashboard, собранный бандл запекается в образ ядра). Видимость экранов зависит от"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/dashboard/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/dashboard/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/dashboard/"><link rel="alternate" hreflang="ru" href="/ru/docs/dashboard/"><link rel="alternate" hreflang="es" href="/es/docs/dashboard/"><link rel="alternate" hreflang="de" href="/de/docs/dashboard/"><link rel="alternate" hreflang="pl" href="/pl/docs/dashboard/"><link rel="alternate" hreflang="fr" href="/fr/docs/dashboard/"><link rel="alternate" hreflang="nl" href="/nl/docs/dashboard/"><link rel="alternate" hreflang="x-default" href="/docs/dashboard/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/dashboard/#doc","name":"Админ-дашборд","url":"https://holai.org/ru/docs/dashboard/","description":"Веб-SPA, который подаёт ядро по /admin (Vite + Svelte 5 runes + Tailwind v4; сборка живёт в server/dashboard, собранный бандл запекается в образ ядра). Видимость экранов зависит от","inLanguage":"ru","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/dashboard/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Админ-дашборд","item":"https://holai.org/ru/docs/dashboard/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/dashboard/#audio","name":"Слушайте страницу — Админ-дашборд","description":"Веб-SPA, который подаёт ядро по /admin (Vite + Svelte 5 runes + Tailwind v4; сборка живёт в server/dashboard, собранный бандл запекается в образ ядра). Видимость экранов зависит от","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/dashboard.webm","duration":"PT685S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/dashboard/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Админ-дашборд" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/dashboard/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/dashboard/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/dashboard/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/dashboard/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/dashboard/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/dashboard/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/dashboard/" data-astro-cid-hcr6y5nv>Админ-дашборд</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/dashboard.webm" data-manifest="/audio/ru/docs/dashboard.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Админ-дашборд&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;i18n дашборда&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Заметки по разработке&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Админ-дашборд</h1>
+<p>Веб-SPA, который подаёт ядро по <code>/admin</code> (Vite + Svelte 5 runes + Tailwind v4;
+сборка живёт в <code>server/dashboard</code>, собранный бандл запекается в образ ядра).
+Видимость экранов зависит от роли пользователя — полный набор видит только
+<code>admin</code>.</p>
+<pre><code class="language-text">Login
+└── Overview
+    ├── Plugins ── Plugin detail
+    ├── Marketplace (npm)
+    ├── Voice console
+    ├── Users &amp; roles
+    ├── AI provider
+    ├── Env variables
+    ├── Software updates (admin)
+    ├── Remote access
+    └── Audit log
+</code></pre>
+<ol>
+<li><strong>Login</strong> — имя пользователя/пароль → JWT; роль определяет видимые экраны
+и доступные инструменты.</li>
+<li><strong>Dashboard</strong> — сетка виджетов на раскладке из 4 колонок (2 на телефонах,
+широкие виджеты сжимаются под узкую сетку). Над сеткой закреплена
+<strong>системная панель</strong> (пульсирующие точки здоровья ядра / STT / TTS —
+пульс чисто косметический, сама проверка идёт по обновлению раз в 30 с,
+число включённых плагинов и активный ИИ-провайдер прижаты вправо без
+точек — это счётчики, а не живые статусы). Каждый <strong>плагин может предлагать
+виджеты</strong> (декларируются в манифесте — см.
+<a href="/ru/docs/plugins-api/">plugins-api</a>, «Dashboard widgets»): cameras
+показывает последний снимок движения, Tuya совмещает быстрые
+переключатели устройств с <strong>графиками сенсоров</strong> — спарклайн за 24 ч на
+каждое показание (температура, напряжение, ток, мощность, энергия,
+влажность, освещённость, батарея) с текущим значением и стрелкой ↑/↓
+относительно среднего за 24 ч — и через рантайм-хук даёт <strong>карточку с
+графиками на каждое устройство</strong> (добавляется из пикера, те же графики
+плюс переключатель), scenarios — кнопки запуска сценариев,
+Orbit — текущую погоду, backup — возраст последней копии; ядро также
+даёт плитку живых событий. Каждый пользователь раскладывает свой дашборд
+сам: <strong>Edit layout</strong> включает режим перетаскивания (на pointer-событиях,
+работает и на тач-экранах) — перетаскивание плитки двигает её в потоке,
+кнопка размера перебирает её площадь в пределах min/max из манифеста
+(1×1, 2×1, 1×2, 2×2 …), ✕ убирает плитку, а добавление — через пикер
+ещё не размещённых виджетов; Save сохраняет раскладку per user,
+Cancel откатывает. Кнопка ⚙ есть только у плиток виджетов, заявивших
+настройки (см. <a href="/ru/docs/plugins-api/">plugins-api</a>, «Widget
+settings») — открывается модальное окно с его собственными опциями —
+обзор Tuya фильтрует только онлайн против всех устройств плюс список
+галочек по устройствам, карточка устройства выбирает период графика
+(24 ч / 7 д / 30 д) и отображаемые параметры. Обзор Tuya — только
+переключатели, карточки устройств — только графики; пикер настроек
+показывает только устройства с переключателем, а щелчок по тумблеру на
+плитке сначала просит подтверждение ✓/✕ (само отменяется через пару
+секунд); один и тот же виджет
+можно разместить несколько раз с разными настройками — две карточки
+одного устройства, одна для температуры, другая для влажности.</li>
+<li><strong>Plugins</strong> — таблица (имя, версия, включённость, scopes, <code>minRole</code>) с
+включением/отключением, обновлением и откатом. Поток обновления показывает
+<strong>диалог diff разрешений</strong> («новая версия запрашивает <code>system:exec</code> —
+одобрить?») и полосу прогресса стадий migrate → swap → health-check.</li>
+<li><strong>Plugin detail</strong> — просмотр манифеста, история версий, статус миграций,
+журнал аудита по конкретному плагину.</li>
+<li><strong>Marketplace (npm)</strong> — поиск, установка и обновление плагинов из
+npm-реестра; каждая строка несёт бейдж доверия (официальный = npm-скоуп
+организации, одобрен = проверенный орг-список, не проверен = явное
+подтверждение на свой риск); см. <a href="/ru/docs/marketplace/">marketplace</a>.</li>
+<li><strong>Voice console</strong> — запись с микрофона браузера → отправка <code>.wav</code> на
+<code>/voice</code>, проигрывание TTS-ответа; показывает расшифровку + выбранный
+инструмент + аргументы. Главный экран для отладки матчинга инструментов
+агента.</li>
+<li><strong>Users &amp; roles</strong> — члены домохозяйства, выпадающий список ролей
+(admin/user/guest/kid), ограничения по времени для детей, регистрация
+голосовых профилей для распознавания говорящего.</li>
+<li><strong>AI provider</strong> — переключение провайдера (mock / локальный Ollama /
+Llama.cpp / OpenAI / Anthropic / OpenRouter), выбор модели, температура, фолбэк-провайдер.
+Each provider keeps its own settings (model, base URL, key); the
+selected one is the default that answers requests.</li>
+<li><strong>Env variables</strong> — список ключей с замаскированными значениями; секреты
+можно перезаписать, но после сохранения их больше никогда не увидеть.</li>
+<li><strong>Обновления ПО</strong> (админ) — текущая версия, канал stable/unstable, «проверить обновления», доступный релиз с его заметками и подтверждаемый поток <strong>Обновить сейчас</strong> (снимок базы → хост-апдейтер → проверка здоровья, живой прогресс) плюс откат в один клик; подробности в <a href="/ru/docs/deployment/">deployment</a> → «Обновления ПО и откат».</li>
+<li><strong>Remote access</strong> — статус хаб-туннеля, QR-код подключения
+(закодирован как <code>holai://connect?hub=…&amp;home=…&amp;key=…&amp;ek=…</code>), учётные
+данные хаба, register / rotate pair key; см. <a href="/ru/docs/hub/">hub</a>.</li>
+<li><strong>Audit log</strong> — фильтруемая таблица: кто, когда, какой инструмент,
+аргументы, результат; экспорт в CSV. Колонка Result показывает
+сохранённый ответ — результат инструмента, ответ агента или JSON-тело
+маршрута плагина (полный текст — в подсказке); в CSV есть колонка
+result.
+Галочка над полем инструмента переключает его между «только» и
+«скрыть» (отмечено — показывать лишь этот инструмент, снято — спрятать
+его записи).
+   Every chat/voice request also logs the AGENT step as tool &quot;agent&quot;:
+   which provider decided and answered (e.g. &quot;openrouter/nvidia/…&quot; —
+   external LLM usage is visible here), the question, the language and
+   the tool it called — plus the answer that came back.</li>
+<li><strong>Приоритеты событий</strong> — теги событий дома: правило совпадает по типу, источнику и/или фрагменту текста события и присваивает <code>moderate</code> (уведомление на телефонах — например, человек на камере) или <code>alarm</code> (телефоны играют сирену даже в фоне, спикер проговаривает сообщение — пожар, газ, вода). События случаются только в будущем, поэтому правила создаются вручную; список «недавние события» (с момента рестарта) позволяет отметить прошедшее событие и получить готовое правило; список фильтруется (тип, источник, приоритет, свободный поиск по тексту и параметрам) и показывает параметры каждого события — строка <code>tool.call</code> раскрывает, какой инструмент сработал, кто его вызвал и с каким результатом. Первое совпадение побеждает, без правила — normal; события moderate/alarm попадают в журнал аудита как инструмент <code>events</code>.</li>
+<li><strong>Разрешения ИИ</strong> (админ) — что ИИ может использовать сам, по каждому пользователю (<a href="/ru/docs/architecture/">architecture</a> «Разрешения ИИ и согласие»): три режима на объект — <code>всегда разрешать</code>, <code>спрашивать каждый раз</code> (по умолчанию: диалог в приложении / произносимое да-нет на колонке) и <code>запретить</code>. На странице перечислены внешние ИИ-сервисы, управляющие действия каждого инструмента и устройства tuya; ожидающий запрос можно косвенно подтвердить и здесь — кнопка «Всегда» в диалоге приложения пишет в то же хранилище. Смена режимов попадает в аудит.</li>
+<li><strong>Страницы плагинов</strong> — каждый установленный плагин с блоком <code>ui</code> в
+манифесте автоматически получает пункт навигации и отрисовывается внутри
+дашборда на <code>#/pui/&lt;plugin-name&gt;</code>; инструменты сообщества с интерфейсом
+настройки ведут себя как полноценные экраны (контракт страницы:
+<a href="/ru/docs/plugins-api/">plugins-api</a>).</li>
+</ol>
+<h2 id="i18n-дашборда">i18n дашборда</h2>
+<p>Интерфейс поставляет en/ru/es/de/pl/fr/nl. Строки живут в одном файле
+(<code>dashboard/src/lib/i18n.ts</code>); язык автодетектится из локали браузера,
+переключатель переопределения находится внизу сайдбара и сохраняется в
+<code>localStorage &#39;holai_lang&#39;</code>; отсутствующие ключи откатываются к английскому
+(никогда — пустой текст). <code>dashboard/tests/i18n-keys.mjs</code> гарантирует, что
+каждый язык покрывает НАБОР КЛЮЧЕЙ. Смена языка живо обновляет открытые
+страницы плагинов (storage-событие, без перезагрузки). Переключатель
+солнце/луна рядом с выбором языка меняет общую чёрно-белую тему — по
+умолчанию чёрная, выбор сохраняется в браузере (localStorage), а страницы
+плагинов тоже следуют ей.</p>
+<h2 id="заметки-по-разработке">Заметки по разработке</h2>
+<ul>
+<li>Dev-режим: <code>npm run dev</code> в <code>server/dashboard</code> (Vite проксирует <code>/api</code> + WS
+на порт 8080).</li>
+<li>Изменение стиля компонента становится живым в <code>/admin</code> только после
+<code>npm run build</code> в <code>server/dashboard</code> и рестарта/пересборки ядра.</li>
+<li>Конвенции: Svelte 5 runes (<code>$state</code>, <code>$derived</code>) — не старая реактивность
+через <code>let</code>; шадцн-подобные примитивы в <code>src/lib/ui/*.svelte</code>; весь HTTP
+через <code>src/lib/api.ts</code> (JWT из auth-хранилища).</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: ноябрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/api/" data-astro-cid-hcr6y5nv>← Справочник API</a> <a class="btn btn-mint" href="/ru/docs/deployment/" data-astro-cid-hcr6y5nv>Развёртывание →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="de" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>composio — Aktionen in Online-SaaS-Apps — holai docs</title><meta name="description" content="Ein fertig gebautes Plugin, das dem Assistenten Hände in 1000+ Online- Apps gibt (gmail, google_calendar, slack, github, notion, todoist, spotify, linkedin, …) über die Composio-Pl"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="composio — Aktionen in Online-SaaS-Apps — holai docs"><meta property="og:description" content="Ein fertig gebautes Plugin, das dem Assistenten Hände in 1000+ Online- Apps gibt (gmail, google_calendar, slack, github, notion, todoist, spotify, linkedin, …) über die Composio-Pl"><meta property="og:type" content="article"><meta property="og:url" content="/de/docs/plugins/composio/"><meta property="og:locale" content="de_DE"><link rel="canonical" href="/de/docs/plugins/composio/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/composio/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/composio/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/composio/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/composio/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/composio/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/composio/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/composio/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/composio/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/de/docs/plugins/composio/#doc","name":"composio — Aktionen in Online-SaaS-Apps","url":"https://holai.org/de/docs/plugins/composio/","description":"Ein fertig gebautes Plugin, das dem Assistenten Hände in 1000+ Online- Apps gibt (gmail, google_calendar, slack, github, notion, todoist, spotify, linkedin, …) über die Composio-Pl","inLanguage":"de","dateModified":"2026-11-05","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/de/docs/plugins/composio/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/de/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/de/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/de/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"composio — Aktionen in Online-SaaS-Apps","item":"https://holai.org/de/docs/plugins/composio/"}]},{"@type":"AudioObject","@id":"https://holai.org/de/docs/plugins/composio/#audio","name":"Diese Seite anhören — composio — Aktionen in Online-SaaS-Apps","description":"Ein fertig gebautes Plugin, das dem Assistenten Hände in 1000+ Online- Apps gibt (gmail, google_calendar, slack, github, notion, todoist, spotify, linkedin, …) über die Composio-Pl","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/de/docs/plugins/composio.webm","duration":"PT519S","inLanguage":"de","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/de/docs/plugins/composio/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="composio — Aktionen in Online-SaaS-Apps" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/de/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/de/docs/" class data-astro-cid-hcr6y5nv>holai-Dokumentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/getting-started/" class data-astro-cid-hcr6y5nv>Erste Schritte</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent und Antwortsprache</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/api/" class data-astro-cid-hcr6y5nv>API-Referenz</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-Dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/hub/" class data-astro-cid-hcr6y5nv>Fernzugriff über einen Hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/client/" class data-astro-cid-hcr6y5nv>Der Client (Flutter-App)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vertrag)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-Marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — Zip-Backups für die Katastrophenrettung und deren Rückgängigmachen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/composio/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung aus dem Browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — der Agent schreibt in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — Raumbeleuchtung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Mediathek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — die Wissensbasis des Haushalts („zweites Gehirn&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — das lokale interne LLM des Assistenten</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — Ort, Uhrzeit und dein Tag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — Heimautomatisierungen aus Gerätebedingungen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — Smart-Geräte aus dem Tuya-Ökosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/composio/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/composio/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/composio/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><strong data-astro-cid-hcr6y5nv>DE</strong><a href="/pl/docs/plugins/composio/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/composio/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/composio/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopieren" data-copied-label="Kopiert!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/de/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/plugins/composio/" data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a>  </nav> <div class="audioplayer glass" data-ap data-lang="de" data-audio-src="/audio/de/docs/plugins/composio.webm" data-manifest="/audio/de/docs/plugins/composio.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;composio — Aktionen in Online-SaaS-Apps&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Identitäten — ein Projekt pro Person&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Wie es funktioniert&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Einrichtung&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Admin-Seite (/pui/composio)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Das composio-Tool&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Testen&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Fehlersuche&quot;}]" data-labels="{&quot;title&quot;:&quot;Diese Seite anhören&quot;,&quot;play&quot;:&quot;Audioversion abspielen&quot;,&quot;pause&quot;:&quot;Audioversion pausieren&quot;,&quot;back15&quot;:&quot;15 Sekunden zurück&quot;,&quot;fwd15&quot;:&quot;15 Sekunden vor&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Kapitel&quot;,&quot;linkMoment&quot;:&quot;Link zu dieser Stelle kopieren&quot;,&quot;copied&quot;:&quot;Link kopiert&quot;,&quot;loading&quot;:&quot;Audio wird geladen…&quot;,&quot;fail&quot;:&quot;Die Audioversion ist gerade nicht verfügbar.&quot;,&quot;progressAria&quot;:&quot;Audio-Fortschrittsleiste&quot;,&quot;qWord&quot;:&quot;Frage:&quot;,&quot;aWord&quot;:&quot;Antwort:&quot;,&quot;chIntro&quot;:&quot;Über holai&quot;,&quot;chHero&quot;:&quot;Kurz gesagt&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Diese Seite anhören</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-Fortschrittsleiste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 Sekunden zurück" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Audioversion abspielen" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 Sekunden vor" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Link zu dieser Stelle kopieren" title="Link zu dieser Stelle kopieren" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Kapitel</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>composio — Aktionen in Online-SaaS-Apps</h1>
+<p>Ein fertig gebautes Plugin, das dem Assistenten Hände in <strong>1000+ Online-
+Apps</strong> gibt (gmail, google_calendar, slack, github, notion, todoist,
+spotify, linkedin, …) über die
+<a href="https://composio.dev/">Composio</a>-Plattform. Der Agent wählt ein
+Toolkit, findet das exakte Tool für die Aufgabe und führt es aus — die
+OAuth-Handshakes und die Token-Speicherung leben auf Composios Seite,
+das Home behält nur API-Keys.</p>
+<h2 id="identitäten-ein-projekt-pro-person">Identitäten — ein Projekt pro Person</h2>
+<p>Ein Composio-API-Key gehört zu einem Projekt, und jeder, der ihn hat,
+kann jeden verbundenen Account in diesem Projekt erreichen. Das Plugin
+routet daher jeden Anrufer zu seiner eigenen Identität:</p>
+<ul>
+<li><strong>Mitglieder</strong> (user/admin/kid) dürfen ihren <strong>persönlichen API-Key</strong>
+(ihr eigenes Composio-Projekt) auf der Plugin-Seite hinterlegen —
+Tool-Aufrufe laufen dann mit ihrem Key und ihren eigenen verbundenen
+Accounts unter dem Composio-User <code>holai-&lt;userId&gt;</code>, so dass der
+Gmail/Drive eines anderen über niemanden sonst erreichbar ist.</li>
+<li><strong>Der Haus-Key</strong> (env <code>COMPOSIO_API_KEY</code>) ist der Fallback für
+Mitglieder ohne persönlichen Key. Er ist optional, und der Admin kann
+den Fallback abschalten (Policy <code>deny</code>), so dass ein Mitglied ohne
+eigenen Key gar keinen Composio-Tool-Zugriff bekommt.</li>
+<li><strong>Gäste</strong> fassen Mitglieder- oder Haus-Identitäten nie an. Sie
+starten nur, was die separate <strong>Gast-Identität</strong> erlaubt: einen
+eigenen API-Key (eigenes Projekt), vom Admin kuratierte Accounts
+unter dem Composio-User <code>composio-guest</code>, und eine <strong>Allowlist von
+Tool-Slugs</strong>, die Gäste starten dürfen. Typisches Setup: ein
+dediziertes, minimal privilegiertes Google-Konto, das genau EINE
+Freigabe hat (das Feedback-Dokument) — Googles Freigabe beschränkt
+es auf dieses Dokument; Composio verbindet ganze Accounts, nicht
+einzelne Dokumente — und eine Allowlist mit nur dem
+Dokument-Anhängen-Tool.</li>
+</ul>
+<p>Identität pro Anrufer ist möglich, weil der Core den aufrufenden User
+in den Tool-ctx steckt (<code>ctx.user</code>, siehe
+<a href="/de/docs/plugins-api/">plugins-api</a>).</p>
+<h2 id="wie-es-funktioniert">Wie es funktioniert</h2>
+<ul>
+<li>Das Plugin ist eine dünne Hülle um das offizielle
+<a href="https://www.npmjs.com/package/@composio/core"><code>@composio/core</code></a> SDK
+(Abhängigkeit des npm-Pakets; im <code>package.json</code> des Plugins erklärt,
+installiert bei der Plugin-Installation).</li>
+<li>Das SDK ist ESM-only und braucht node ≥ 22 — das Core-Image liefert
+entsprechend node 22. Es wird lazy geladen (<code>import()</code>), beim Start
+einmal aufgewärmt (<code>warmup()</code>), damit die erste Voice-Anfrage den
+Import nicht bezahlt.</li>
+<li><code>COMPOSIO_BASE_URL</code> (Env-Store / process env) zeigt das SDK auf ein
+anderes Backend — genutzt vom Offline-Test und von selbstgehosteten
+Setups.</li>
+<li>Keys leben in der zentralen DB (<code>ctx.sqlStore</code>) — ein Key-Suffix in
+maskierter Ansicht, nie das eines anderen; jede Operation an
+verbundenen Accounts gehört dem Anrufer (ein Mitglied kann nur
+Accounts entfernen, die in seiner eigenen Identität sichtbar sind).</li>
+</ul>
+<h2 id="einrichtung">Einrichtung</h2>
+<ol>
+<li><strong>Installiere das Plugin</strong> (Marketplace oder Plugins-Screen; der
+lokale Ordner <code>server/plugins/composio/</code> ist die Quelle der Wahrheit).</li>
+<li><strong>Haus-Key (optional)</strong>: Composio-Account anlegen → API-Key kopieren
+(composio.dev → Settings → API Keys) → Dashboard → Settings → Env
+variables → <code>COMPOSIO_API_KEY = &lt;key&gt;</code>. Er ist nur der Fallback für
+Mitglieder; Gäste benutzen ihn nie.</li>
+<li><strong>Mitglieder</strong>: jede Person legt ein eigenes (kostenloses)
+Composio-Projekt an, kopiert den API-Key und speichert ihn im Panel
+<strong>Dein Composio-Key</strong> der Plugin-Seite, verbindet dann ihre Toolkits
+für <code>holai-&lt;userId&gt;</code>.</li>
+<li><strong>Gäste-Feedback</strong>: ein zweites Projekt für die Gast-Identität
+anlegen → Key + Allowlist im Admin-Panel <strong>Identitäten</strong> speichern;
+in Google das eine Feedback-Dokument mit einem dedizierten
+Google-Konto teilen und dieses Konto für die Gast-Identität
+verbinden.</li>
+<li>Ohne Key für den Anrufer degradiert alles zu handlungsreichen
+Hinweisen statt zu scheitern.</li>
+</ol>
+<h2 id="admin-seite-pui-composio">Admin-Seite (<code>#/pui/composio</code>)</h2>
+<ul>
+<li><strong>Dein Composio-Key</strong> — der eigene Key des angemeldeten Mitglieds
+(speichern/entfernen) plus eine „acting as“-Zeile, die zeigt, auf
+welche Identität Tool-Aufrufe aufgelöst werden (eigener Key /
+Haus-Key / Gast-Identität) mit dem maskierten Key.</li>
+<li><strong>Identitäten (Admin)</strong> — der Zustand des Haus-Keys + Fallback-Policy
+(<code>allow</code>/<code>deny</code>), Mitglied-Zeilen als User-ID + Key-Paare, und die
+Gast-Identität (Key bleibt erhalten, wenn das Feld leer bleibt,
+Allowlist als kommaseparierte Slugs).</li>
+<li><strong>Verbundene Toolkits</strong> — Accounts der Identität des BETRACHTERS mit
+ihrem Composio-Status (<code>ACTIVE</code>-Verbindungen sind die, die Tools
+ausführen).</li>
+<li><strong>Verfügbare Toolkits</strong> — die meistgenutzten Composio-Toolkits (nach
+Nutzung sortiert) als Klick-Chips mit einem Filterfeld; dieselbe
+Liste speist auch die Autovervollständigung des Verbindungsfelds.
+Andere Slugs funktionieren weiterhin.</li>
+<li><strong>Toolkit verbinden</strong> — erzeugt einen Composio-Auth-Link für die
+Identität des Betrachters (Admin für die Haus-/Gast-Ansicht; ein
+Mitglied verbindet seinen eigenen) und pollt, bis der Account
+auftaucht. Gäste können nicht selbst verbinden — der Admin kuratiert
+die Gast-Accounts.</li>
+</ul>
+<h2 id="das-composio-tool">Das <code>composio</code>-Tool</h2>
+<p><code>POST /api/v1/tools/composio</code> — jede Aktion löst zuerst die Identität
+des ANRUFERS auf (<code>ctx.user</code>); die Aufrufe laufen gegen den Key und den
+Composio-User dieser Identität:</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>args</th>
+<th>Was</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>kits</code></td>
+<td>—</td>
+<td>verbundene Toolkits der Identität des Anrufers mit ihrem Status — zuerst aufrufen, wenn unklar ist, was verfügbar ist</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td><code>search</code>, optional <code>toolkit</code>, <code>limit</code> (1–20, Standard 6)</td>
+<td>die Tools der verbundenen Toolkits durchsuchen und Slug, Name, Beschreibung und das Parameter-Schema zurückgeben (Pflicht-/Optionalschlüssel); Gäste sehen nur Slugs aus der Allowlist</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>tool</code> (Slug aus <code>find</code>), <code>args</code> (dem Schema entsprechend)</td>
+<td>das Tool über den direkten Ausführungspfad des SDK ausführen (Session-Stil <code>latest</code>-Versionierung); für Gäste muss der Slug in der Gast-Allowlist stehen</td>
+</tr>
+</tbody></table>
+<p>Typischer Agent-Flow: <code>find {search:&quot;send email&quot;}</code> → <code>GMAIL_SEND_EMAIL</code>
+wählen → <code>run {tool:&quot;GMAIL_SEND_EMAIL&quot;, args:{...}}</code>. Das <code>run</code>-Ergebnis
+wird aus Composios eigenem <code>data</code>-Payload zitiert; Fehler geben
+Composios Fehlertext wieder (auf 400 Zeichen gekürzt).</p>
+<h2 id="routen-backend-der-plugin-seite">Routen (Backend der Plugin-Seite)</h2>
+<table>
+<thead>
+<tr>
+<th>Methode/Pfad</th>
+<th>Rolle</th>
+<th>Was</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/composio/status</code></td>
+<td>user</td>
+<td>die aufgelöste Identität des Anrufers (Quelle, maskierter Key, Policy, Allowlist)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/composio/my-key</code></td>
+<td>user</td>
+<td>Zustand der eigenen Mitglieder-Identität</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/composio/my-key</code></td>
+<td>user</td>
+<td>eigenen API-Key speichern/löschen (<code>{apiKey}</code>)</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/composio/my-key</code></td>
+<td>user</td>
+<td>den eigenen Key entfernen</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/composio/identities</code></td>
+<td>admin</td>
+<td>Haus-Zustand, Policy, Mitglieder-Zeilen, Gast-Zeile (alle Keys maskiert)</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/composio/identities</code></td>
+<td>admin</td>
+<td>Mitglieder-Zeile <code>{userId, apiKey}</code>, Gast-Zeile <code>{guest:true, apiKey, allow}</code> oder <code>{policy}</code>-Umschalter</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/composio/identities</code></td>
+<td>admin</td>
+<td>eine Mitglieder-Zeile entfernen (<code>userId=</code>) oder die Gast-Identität (<code>guest=1</code>)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/composio/accounts</code></td>
+<td>guest</td>
+<td>verbundene Accounts der Identität des BETRACHTERS (Toolkit, Status, erstellt)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/composio/kits</code></td>
+<td>guest</td>
+<td>verfügbare Toolkits — nach Composio-Nutzung sortiert, mit dem Flag &quot;bereits verbunden&quot;</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/composio/connect</code></td>
+<td>user</td>
+<td><code>{toolkit}</code> → Composio-Auth-Link für die Identität des Betrachters (Gäste abgewiesen)</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/composio/accounts?id=…</code></td>
+<td>user</td>
+<td>einen verbundenen Account entfernen — nur wenn er zur Identität des Anrufers gehört</td>
+</tr>
+</tbody></table>
+<h2 id="testen">Testen</h2>
+<p><code>server/tests/composio.js</code> läuft komplett offline gegen ein <strong>falsches
+Composio-Backend</strong> (<code>node tests/composio.js</code>) — es prüft, welchen
+API-Key und welchen Composio-User die Aktionen jedes Anrufers nutzen,
+die Fallback-Policy, die Gast-Allowlist (Ablehnung macht keinen
+Cloud-Aufruf) und das <code>req.user</code>-Verhalten auf Routenebene.</p>
+<h2 id="fehlersuche">Fehlersuche</h2>
+<ul>
+<li><strong>&quot;This Composio API key is not valid&quot;</strong> — der genutzte Key bekam
+von Composio eine 401; prüfen, wessen Key es ist (die Plugin-Seite
+zeigt den maskierten aktiven Key).</li>
+<li><strong>&quot;No Composio identity of yours is set … (the house fallback is
+disabled)&quot;</strong> — der Admin hat Policy <code>deny</code> gesetzt; einen
+persönlichen Key hinzufügen oder den Admin bitten, den Fallback
+wieder zu aktivieren.</li>
+<li><strong>Gäste: &quot;Composio guest access is not configured&quot;</strong> — die
+Gast-Identität existiert noch nicht; ein Admin legt sie im
+Identitäten-Panel an.</li>
+<li><strong>&quot;Guests may only run allowlisted tools&quot;</strong> — der Slug ist nicht in
+der Allowlist; der Admin trägt ihn nach (Slugs in Großbuchstaben,
+kommasepariert).</li>
+<li><strong>Auth-Links, die nie fertig werden</strong>: prüfen, ob der Account im
+Composio-Dashboard ankam; den abgelaufenen Account hier entfernen
+und neu verbinden.</li>
+<li><strong><code>find</code> liefert nichts</strong>: das Toolkit ist nicht verbunden — <code>kits</code>
+zeigt, was existiert; eigene Auth-Schemata (nicht-OAuth-Toolkits)
+brauchen erst eine im Composio-Dashboard angelegte Auth-Config.</li>
+<li><strong>10-s-Tool-Timeouts beim ersten Start</strong>: das SDK ist riesig — das
+Plugin wärmt den Import beim Start auf; ein Timeout direkt nach
+einem Image-Build/Restart bedeutete, dass die Aufwärmphase noch
+nicht fertig war, der nächste Aufruf ist schnell.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Aktualisiert: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/de/docs/plugins/cameras/" data-astro-cid-hcr6y5nv>← cameras — RTSP-Objekterkennung</a> <a class="btn btn-mint" href="/de/docs/plugins/esphome/" data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung a →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

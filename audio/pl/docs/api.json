@@ -1,0 +1,36 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 257.477,
+  "title": "Dokumentacja API",
+  "slug": "api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 19.552
+    },
+    {
+      "id": "c3",
+      "start": 63.352
+    },
+    {
+      "id": "c4",
+      "start": 166.039
+    },
+    {
+      "id": "c5",
+      "start": 176.471
+    },
+    {
+      "id": "c6",
+      "start": 229.796
+    }
+  ]
+}

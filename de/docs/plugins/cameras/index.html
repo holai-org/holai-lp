@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="de" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>cameras — RTSP-Objekterkennung — holai docs</title><meta name="description" content="Mehrere IP-Kameras verbinden sich über RTSP; ein eigener Erkennungs-Container beobachtet die Streams, erkennt Objekte (YOLO), legt Clips/Snapshots in den konfigurierten Storage-Zie"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="cameras — RTSP-Objekterkennung — holai docs"><meta property="og:description" content="Mehrere IP-Kameras verbinden sich über RTSP; ein eigener Erkennungs-Container beobachtet die Streams, erkennt Objekte (YOLO), legt Clips/Snapshots in den konfigurierten Storage-Zie"><meta property="og:type" content="article"><meta property="og:url" content="/de/docs/plugins/cameras/"><meta property="og:locale" content="de_DE"><link rel="canonical" href="/de/docs/plugins/cameras/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/cameras/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/cameras/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/cameras/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/cameras/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/cameras/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/cameras/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/cameras/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/cameras/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/de/docs/plugins/cameras/#doc","name":"cameras — RTSP-Objekterkennung","url":"https://holai.org/de/docs/plugins/cameras/","description":"Mehrere IP-Kameras verbinden sich über RTSP; ein eigener Erkennungs-Container beobachtet die Streams, erkennt Objekte (YOLO), legt Clips/Snapshots in den konfigurierten Storage-Zie","inLanguage":"de","dateModified":"2026-12-01","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/de/docs/plugins/cameras/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/de/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/de/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/de/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"cameras — RTSP-Objekterkennung","item":"https://holai.org/de/docs/plugins/cameras/"}]},{"@type":"AudioObject","@id":"https://holai.org/de/docs/plugins/cameras/#audio","name":"Diese Seite anhören — cameras — RTSP-Objekterkennung","description":"Mehrere IP-Kameras verbinden sich über RTSP; ein eigener Erkennungs-Container beobachtet die Streams, erkennt Objekte (YOLO), legt Clips/Snapshots in den konfigurierten Storage-Zie","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/de/docs/plugins/cameras.webm","duration":"PT587S","inLanguage":"de","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/de/docs/plugins/cameras/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="cameras — RTSP-Objekterkennung" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/de/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/de/docs/" class data-astro-cid-hcr6y5nv>holai-Dokumentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/getting-started/" class data-astro-cid-hcr6y5nv>Erste Schritte</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent und Antwortsprache</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/api/" class data-astro-cid-hcr6y5nv>API-Referenz</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-Dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/hub/" class data-astro-cid-hcr6y5nv>Fernzugriff über einen Hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/client/" class data-astro-cid-hcr6y5nv>Der Client (Flutter-App)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vertrag)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-Marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — Zip-Backups für die Katastrophenrettung und deren Rückgängigmachen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/cameras/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung aus dem Browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — der Agent schreibt in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — Raumbeleuchtung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Mediathek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — die Wissensbasis des Haushalts („zweites Gehirn&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — das lokale interne LLM des Assistenten</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — Ort, Uhrzeit und dein Tag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — Heimautomatisierungen aus Gerätebedingungen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — Smart-Geräte aus dem Tuya-Ökosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/cameras/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/cameras/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/cameras/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><strong data-astro-cid-hcr6y5nv>DE</strong><a href="/pl/docs/plugins/cameras/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/cameras/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/cameras/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopieren" data-copied-label="Kopiert!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/de/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/plugins/cameras/" data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a>  </nav> <div class="audioplayer glass" data-ap data-lang="de" data-audio-src="/audio/de/docs/plugins/cameras.webm" data-manifest="/audio/de/docs/plugins/cameras.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;cameras — RTSP-Objekterkennung&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Installation&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Kamera-Einrichtung (Admin-Seite /pui/cameras)&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Erkennungs-Galerie &amp; Live-View&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Media-Storage&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Agent-Tool&quot;}]" data-labels="{&quot;title&quot;:&quot;Diese Seite anhören&quot;,&quot;play&quot;:&quot;Audioversion abspielen&quot;,&quot;pause&quot;:&quot;Audioversion pausieren&quot;,&quot;back15&quot;:&quot;15 Sekunden zurück&quot;,&quot;fwd15&quot;:&quot;15 Sekunden vor&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Kapitel&quot;,&quot;linkMoment&quot;:&quot;Link zu dieser Stelle kopieren&quot;,&quot;copied&quot;:&quot;Link kopiert&quot;,&quot;loading&quot;:&quot;Audio wird geladen…&quot;,&quot;fail&quot;:&quot;Die Audioversion ist gerade nicht verfügbar.&quot;,&quot;progressAria&quot;:&quot;Audio-Fortschrittsleiste&quot;,&quot;qWord&quot;:&quot;Frage:&quot;,&quot;aWord&quot;:&quot;Antwort:&quot;,&quot;chIntro&quot;:&quot;Über holai&quot;,&quot;chHero&quot;:&quot;Kurz gesagt&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Diese Seite anhören</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-Fortschrittsleiste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 Sekunden zurück" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Audioversion abspielen" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 Sekunden vor" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Link zu dieser Stelle kopieren" title="Link zu dieser Stelle kopieren" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Kapitel</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>cameras — RTSP-Objekterkennung</h1>
+<p>Mehrere IP-Kameras verbinden sich über RTSP; ein eigener
+Erkennungs-Container beobachtet die Streams, erkennt Objekte (YOLO), legt
+Clips/Snapshots in den konfigurierten Storage-Zielen ab und schickt
+Benachrichtigungen aufs Telefon.</p>
+<p>Ein Plugin, ein Tool: <code>cameras</code> (Manifest-<code>action</code>-Enum).</p>
+<h2 id="installation">Installation</h2>
+<ul>
+<li><p>Das Plugin selbst wird mit dem Core ausgeliefert; der <strong>Erkennungs-Container</strong>
+ist der opt-in-Service <code>server/cameras-worker/</code> (ffmpeg/OpenCV + YOLO):</p>
+<pre><code class="language-sh">docker compose --profile cameras up -d --build
+</code></pre>
+</li>
+<li><p>Der Installer bietet das Profil automatisch an, wenn cameras gewählt wird.</p>
+</li>
+<li><p>CPU als Standard; <strong>GPU</strong> (Compose-GPU-Reservierungszeilen, über die
+GPU-Override-Datei) und <strong>Google Coral USB</strong> (<code>/dev/bus/usb</code>-Device-Block +
+<code>CAMERAS_MODEL=…_edgetpu.tflite</code>-Modell) sind optional. Die EdgeTPU-Runtime
+ist NICHT vorinstalliert (Google hat das Paket-Repo entfernt) — stelle das
+libedgetpu-deb selbst bereit; siehe die Notiz in
+<code>server/cameras-worker/Dockerfile</code>.</p>
+</li>
+<li><p>Das Modell (<code>CAMERAS_MODEL</code>, Standard <code>yolov8n.pt</code>) lädt beim ersten Start
+des Workers.</p>
+</li>
+</ul>
+<p>Das Plugin <em>prüft</em> den Worker (Health in der Status-UI) und <em>verwaltet</em> ihn
+zur Laufzeit: Jede Konfigurationsänderung wird GEPUSHT zum laufenden Worker
+(Kameras erscheinen/verschwinden ohne Restart). Was er nicht aus seinem
+eigenen Container heraus kann, ist der Docker-Build selbst — der
+Status-Endpunkt berichtet genau diese Anweisung.</p>
+<h2 id="kamera-einrichtung-admin-seite-pui-cameras">Kamera-Einrichtung (Admin-Seite <code>#/pui/cameras</code>)</h2>
+<p>Alle Credentials werden von der Admin-Seite eingegeben, nie im Code:</p>
+<ol>
+<li><strong>Kameras</strong> — CRUD mit Name, RTSP-URL
+(<code>rtsp://user:pass@host:554/...</code>), Enabled-Schalter.
+Jede Kamera trägt einen Live-Statuspunkt: eine Kamera, die nicht mehr antwortet, zeigt rot <strong>offline</strong>, der Streaming-Zähler in der Kopfzeile zählt die Kameras, zu denen der Detektor WIRKLICH verbunden ist (nicht nur die, die er versucht), und die Live-Ansicht zeigt eine Offline-Karte statt des eingefrorenen letzten Bildes. Bleibt eine Kamera 5 Minuten unerreichbar, geht EINE Benachrichtigung an die Telefone (und eine weitere, wenn sie zurück ist) — kurze Aussetzer wie ein Kamera-Neustart bleiben stumm. Die Benachrichtigung landet in der Benachrichtigungsleiste des Telefons, nicht nur im App-Feed.
+der Kameraname wird direkt umbenannt: auf den Namen klicken, ändern, ✓ speichert / ✕ (oder Esc) bricht ab.</li>
+<li><strong>Erkennungseinstellungen</strong> — <code>precision</code> (minimale
+Erkennungsquote in %, Standard 25), <code>detectionTime</code> (minimale Sekunden
+auf dem Bildschirm, Standard 0), das <strong>Erkennungsmodell</strong> (<code>yolov8n.pt</code> —
+schnell, Standard; <code>yolov8s.pt</code> — genauer, rund doppelter
+Inferenzaufwand; der Worker lädt die Gewichtungen beim ersten Gebrauch
+herunter und startet seine Streams beim Wechsel neu), <code>minArea</code>
+(minimale Objektgröße, % der Bildfläche — kleinere Boxen werden völlig
+ignoriert: fallender Schnee, Insekten, eine Katze in der Ferne; Standard
+0.3, 0 schaltet das Tor aus) und <code>ignoreStatic</code> (Standard an — ein
+Objekt muss sich zwischen zwei Messungen BEWEGEN, um auszulösen: mindestens
+1 % der Bild-diagonale UND 12 % der eigenen Box-diagonale — so passiert
+das IR-Nachtflimmern auf einem großen geparkten Fahrzeug nie, während ein
+ gehender Mensch passiert; ein erstmals gesehenes Objekt wartet eine
+ Messung, um seine Bewegung zu zeigen; eine nicht bewertbare Box (keine
+ Track-id durch Tracker-Churn oder keine Koordinaten) gilt ebenfalls als
+ statisch — nur im trackerlosen Modus bleiben solche Boxen), plus eine
+<code>excludeLabels</code>-Liste pro Kamera (Labels, deren Erkennungen aus dem Storage verworfen werden — der
+Stream wird trotzdem live beobachtet).</li>
+<li><strong>ROI — Interessensbereich</strong> (pro Kamera, bearbeitet in der Live-Ansicht):
+der kleine Ein-/Ausblende-Knopf auf dem Video öffnet ein transparentes
+Overlay mit dem Polygon des überwachten Bereichs — es startet als
+VOLLBILD (4 Punkte). Gesten, keine Werkzeuge: <strong>Punkt ziehen =
+verschieben</strong>; <strong>Doppelklick in die Fläche fügt einen Punkt hinzu</strong> (die
+Grenze biegt sich dorthin — der Bereich hinter dem neuen Punkt fällt aus
+dem Polygon heraus); <strong>Doppelklick auf einen Punkt löscht ihn</strong>. Unter
+dem Video: <strong>✕</strong> setzt auf Vollbild zurück, <strong>✓</strong> speichert das Polygon
+mit der Kamera. Überwacht werden überhaupt nur Erkennungen, deren
+BOX-MITTELPUNKT im Polygon liegt — alles hinter dem Zaun existiert für
+diese Kamera schlicht nicht (die Live-Ansicht selbst bleibt Vollbild).</li>
+<li><strong>Storage-Ziele + Aufbewahrung</strong> — <code>retentionDays</code> (Standard 90) regelt
+jedes Ziel; der Worker putzt täglich:<ul>
+<li><strong>Google Drive</strong> (Standard) — verbunden mit demselben Ein-Knopf-OAuth-
+Flow wie google_docs (Pop-up-Zustimmung, EINE gemeinsame Redirect-URI,
+<code>GOOGLE_CLIENT_ID</code>/<code>GOOGLE_CLIENT_SECRET</code> vom Env-Screen; siehe
+<a href="/de/docs/plugins/google_docs/">plugins/google_docs</a>). Ein optionaler Ordnername /
+eine Ordner-ID pinnt das Ziel. Ein eingefügtes Service-Account-JSON
+wird weiterhin als Legacy-Fallback akzeptiert.</li>
+<li><strong>FTP</strong> — Host/Nutzer/Passwort/Verzeichnis.</li>
+<li><strong>S3</strong> — Endpoint/Region/Bucket/Key/Secret; funktioniert mit AWS S3 und
+S3-kompatiblen Diensten (MinIO, Backblaze, …). Optionaler Key <code>prefix</code>.</li>
+<li><strong>Lokales Buffering</strong> (Standard AN, <code>settings.bufferLocal</code>) — schlägt
+ein Upload fehl, bleibt der Clip im lokalen Media-Volume und ein
+2-Minuten-Sweep wiederholt, bis das Ziel antwortet; jeder Fehler, jede
+Wiederherstellung und jede Retention-Wegwerfung einer gepufferten
+Datei wird als Incident ins Audit-Log gemeldet. Das Admin-UI zeigt
+einen Hinweis „N Dateien gepuffert&quot;.</li>
+</ul>
+</li>
+<li><strong>Dateibenennung &amp; Transcode</strong> — Dateien heißen
+<code>&lt;camera&gt;-&lt;date&gt;-&lt;firstDetection&gt;.webm|.mp4|.webp</code> (first = Objekt mit der
+höchsten Quote), allein aus dem Namen lesbar. Events werden mit einem
+ffmpeg-Kindprozess im Stream-copy-Modus (Matroska) aufgezeichnet — das
+erhält die eigene Audiospur der Kamera (falls der Stream eine hat) und
+macht die Clip-Länge exakt zum Echtzeitfenster des Besuchs. Vor dem
+Storage wird die Aufnahme neu enkodiert: erster Versuch ist
+<strong>VP9 + Opus WebM</strong> (wann immer das tatsächlich kleiner ausfällt);
+schlägt das Re-Encoding fehl, wird der Clip als <strong>H.264 + AAC MP4</strong>
+gespeichert, der in jedem Browser läuft; klappt selbst das nicht, behält
+der Clip den Original-Container der Kamera bei — die Aufnahme wird immer
+gespeichert, nur das Format weicht. Detektions-Schnappschüsse sind
+<strong>WebP</strong>, oder <strong>JPEG</strong>, wenn das nicht verfügbar ist.</li>
+</ol>
+<h3 id="event-aufzeichnungsmodell">Event-Aufzeichnungsmodell</h3>
+<p>Die Aufnahme deckt immer den GANZEN Besuch ab — vom Erscheinen des Objekts
+bis zu seinem Verschwinden — nicht Sekunden-Fragmente: kurze Verdeckungen
+oder Bewegungsunschärfe schneiden die Aufnahme nicht mitten im Besuch ab.
+Eine zu kurze Bewegung wird nicht gespeichert. Ein langer, zusammenhängender
+Besuch wird nie zu einer endlosen Datei: erreicht ein Clip die Längengrenze
+(~5 Minuten), setzt ein Objekt, das SICH in diesem Moment NOCH bewegt, im
+nächsten Clip fort. Direkt nach der (Wieder-)Verbindung des Streams bleiben
+Detektionen ein paar Sekunden stumm, während sich der Tracker beruhigt —
+Verbindungsrauschen sähe wie Bewegung aus. Der Clip wird mit dem eigenen
+Ton der Kamera aufgezeichnet (wenn der Stream einen hat) und beginnt mit der
+Detektion, nicht davor.</p>
+<h2 id="erkennungs-galerie-amp-live-view">Erkennungs-Galerie &amp; Live-View</h2>
+<ul>
+<li><strong>Galerie</strong> — Clips/Snapshots durch den Core als authentifizierter Proxy
+ausgeliefert; Datumsfilter + Pagination (6 pro Seite); <strong>manuelles
+Löschen</strong>: eine Checkbox oben rechts in jeder Karte wählt eine oder
+mehrere Erkennungen aus, neben dem Paginator erscheint ein Löschen-Button
+und fragt in einem Modal nach Bestätigung; bestätigte Elemente löschen
+Clip + Snapshot aus dem Media-Volume des Workers und werfen ihre
+Event-Zeilen weg — bereits nach Drive/FTP/S3 hochgeladene Kopien bleiben.</li>
+<li><strong>Storage-Nutzung</strong> — die Seite meldet die Dateianzahl, die Mediengröße
+und Belegt/Frei auf der Platte in GB (Prozente in Klammern).</li>
+<li><strong>Live view</strong> — pro Kamera ein vom Core proxyter MJPEG-Stream
+(<code>/cameras/:id/stream.mjpg</code>, Snapshots unter <code>…/snap.jpg</code>).</li>
+</ul>
+<h2 id="media-storage">Media-Storage</h2>
+<p>Media lebt im Media-Volume des Workers (im Standard-Deployment
+bindmounted nach <code>server/data/media/</code>); Credentials/Konfiguration liegen in
+der zentralen SQLite-DB (Zeilen <code>plugin-cameras-*</code> via <code>ctx.sqlStore</code>) und
+werden nur über den internen Kanal zum Worker durchgereicht.</p>
+<h2 id="agent-tool">Agent-Tool</h2>
+<p><code>POST /api/v1/tools/cameras</code> (Rolle user):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>params</th>
+<th>Was</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list</code></td>
+<td>—</td>
+<td>Kameras + Worker-Health</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td><code>camera?</code>, <code>from?</code>, <code>to?</code>, <code>page?</code>, <code>limit?</code></td>
+<td>Letzte Erkennungen, neueste zuerst; <code>from</code>/<code>to</code> als <code>YYYY-MM-DD</code></td>
+</tr>
+</tbody></table>
+<p>Jede Erkennung wird auch <strong>gepusht</strong> auf den Home-Event-Bus
+(<code>notify: &quot;Front door: person detected&quot;</code> — Phone-Push via
+<a href="/de/docs/hub/">hub</a>).</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Aktualisiert: Dezember 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/de/docs/plugins/backup/" data-astro-cid-hcr6y5nv>← backup — Zip-Backups für die Katas</a> <a class="btn btn-mint" href="/de/docs/plugins/composio/" data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

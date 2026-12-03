@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Developing holai plugins (API contract) — holai docs</title><meta name="description" content="A holai plugin is one folder with manifest.json + index.js where index.js exports an object with execute(...) (the Tool the AI agent calls), optionally routes(...) (admin HTTP API)"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Developing holai plugins (API contract) — holai docs"><meta property="og:description" content="A holai plugin is one folder with manifest.json + index.js where index.js exports an object with execute(...) (the Tool the AI agent calls), optionally routes(...) (admin HTTP API)"><meta property="og:type" content="article"><meta property="og:url" content="/docs/plugins-api/"><meta property="og:locale" content="en_US"><link rel="canonical" href="/docs/plugins-api/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins-api/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins-api/"><link rel="alternate" hreflang="es" href="/es/docs/plugins-api/"><link rel="alternate" hreflang="de" href="/de/docs/plugins-api/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins-api/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins-api/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins-api/"><link rel="alternate" hreflang="x-default" href="/docs/plugins-api/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/docs/plugins-api/#doc","name":"Developing holai plugins (API contract)","url":"https://holai.org/docs/plugins-api/","description":"A holai plugin is one folder with manifest.json + index.js where index.js exports an object with execute(...) (the Tool the AI agent calls), optionally routes(...) (admin HTTP API)","inLanguage":"en","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/docs/plugins-api/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/docs/"},{"@type":"ListItem","position":3,"name":"Developing holai plugins (API contract)","item":"https://holai.org/docs/plugins-api/"}]},{"@type":"AudioObject","@id":"https://holai.org/docs/plugins-api/#audio","name":"Listen to this page — Developing holai plugins (API contract)","description":"A holai plugin is one folder with manifest.json + index.js where index.js exports an object with execute(...) (the Tool the AI agent calls), optionally routes(...) (admin HTTP API)","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/en/docs/plugins-api.webm","duration":"PT1032S","inLanguage":"en","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/docs/plugins-api/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Developing holai plugins (API contract)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/docs/" class data-astro-cid-hcr6y5nv>holai documentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/getting-started/" class data-astro-cid-hcr6y5nv>Getting started</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" class data-astro-cid-hcr6y5nv>Architecture</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent and answer language</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/api/" class data-astro-cid-hcr6y5nv>API reference</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/hub/" class data-astro-cid-hcr6y5nv>Remote access through a hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/client/" class data-astro-cid-hcr6y5nv>The client (Flutter app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins-api/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Developing holai plugins (API contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — disaster-recovery zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP object detection</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — actions inside online SaaS apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — device provisioning from the browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent writes into Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — room lighting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Media library (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — the household&#39;s knowledge base (&quot;second brain&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — the assistant&#39;s internal local LLM</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — place, time &amp; the day around you</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — home automations from device conditions</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — smart devices from the Tuya ecosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <strong data-astro-cid-hcr6y5nv>EN</strong><a href="/ru/docs/plugins-api/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins-api/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins-api/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins-api/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins-api/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins-api/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copy" data-copied-label="Copied!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/plugins-api/" data-astro-cid-hcr6y5nv>Developing holai plugins (API contract)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="en" data-audio-src="/audio/en/docs/plugins-api.webm" data-manifest="/audio/en/docs/plugins-api.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Developing holai plugins (API contract)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;2. manifest.json&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;3. index.js — the shape&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;4. The host plugin API — ctx&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;5. ui/index.html (optional admin screen)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;6. Admin page i18n&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;7. Data dir state&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;8. Local development workflow&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;9. Publishing to npm&quot;},{&quot;id&quot;:&quot;c10&quot;,&quot;label&quot;:&quot;Gotchas (project conventions)&quot;}]" data-labels="{&quot;title&quot;:&quot;Listen to this page&quot;,&quot;play&quot;:&quot;Play the audio version&quot;,&quot;pause&quot;:&quot;Pause the audio version&quot;,&quot;back15&quot;:&quot;Back 15 seconds&quot;,&quot;fwd15&quot;:&quot;Forward 15 seconds&quot;,&quot;speed&quot;:&quot;Speed&quot;,&quot;chapters&quot;:&quot;Chapters&quot;,&quot;linkMoment&quot;:&quot;Copy a link to this moment&quot;,&quot;copied&quot;:&quot;Link copied&quot;,&quot;loading&quot;:&quot;Loading audio…&quot;,&quot;fail&quot;:&quot;The audio version is unavailable right now.&quot;,&quot;progressAria&quot;:&quot;Audio progress bar&quot;,&quot;qWord&quot;:&quot;Question:&quot;,&quot;aWord&quot;:&quot;Answer:&quot;,&quot;chIntro&quot;:&quot;About holai&quot;,&quot;chHero&quot;:&quot;The short version&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Listen to this page</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio progress bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Back 15 seconds" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Play the audio version" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Forward 15 seconds" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Speed</span> <select data-ap-speed aria-label="Speed" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copy a link to this moment" title="Copy a link to this moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Chapters</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Developing holai plugins (API contract)</h1>
+<p>A holai plugin is <strong>one folder with <code>manifest.json</code> + <code>index.js</code></strong> where
+<code>index.js</code> exports an object with <code>execute(...)</code> (the Tool the AI agent
+calls), optionally <code>routes(...)</code> (admin HTTP API) plus <code>ui/index.html</code> (its
+own admin screen). One plugin = ONE tool: the plugin name IS the tool name
+and the argument surface is switched with an <code>action</code> enum inside <code>execute</code>.</p>
+<p>You develop in your instance&#39;s <code>server/plugins/&lt;name&gt;/</code> folder, test it
+live, and — when ready — publish the exact folder as an npm package; from
+then on users install it from the dashboard marketplace by keyword search
+(<a href="/docs/marketplace/">marketplace</a>).</p>
+<h2 id="1-folder-layout">1. Folder layout</h2>
+<pre><code class="language-text">my-plugin/
+├── manifest.json      # the tool schema the AI sees + permissions + UI entry
+├── index.js           # module.exports = { execute(args, ctx), routes?(ctx), health?() }
+├── ui/index.html      # optional: own admin screen (iframe page)
+├── ui/i18n/*.json     # optional: translations for the admin page (see §6)
+├── migrations/        # optional: data-dir migrations for updates
+└── package.json       # for npm publishing (version must equal manifest version)
+</code></pre>
+<h2 id="2-manifest-json">2. manifest.json</h2>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;my_plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;What the tool does — the agent chooses it by this text, so
+                  write it for the AI, not for humans.&quot;,
+  &quot;parameters&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;action&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;enum&quot;: [&quot;list&quot;, &quot;run&quot;],
+        &quot;description&quot;: &quot;&#39;list&#39; shows ..., &#39;run&#39; starts ...&quot;
+      }
+    },
+    &quot;required&quot;: [&quot;action&quot;]
+  },
+  &quot;ui&quot;: { &quot;title&quot;: &quot;My plugin&quot;, &quot;entry&quot;: &quot;ui/index.html&quot; },
+  &quot;permissions&quot;: {
+    &quot;scopes&quot;: [&quot;devices:lights:write&quot;],
+    &quot;minRole&quot;: &quot;user&quot;
+  }
+}
+</code></pre>
+<p>Rules enforced by the core: folder name == <code>name</code>; npm package version ==
+manifest <code>version</code>; first install + every <strong>new scope</strong> asks the admin for
+approval (<a href="/docs/marketplace/">marketplace</a>). <code>minRole</code> applies to tool calls
+for every user.</p>
+<p>The AI permission gate (<a href="/docs/architecture/">architecture</a> &quot;AI permissions &amp; consent&quot;)
+reads one more optional field: <code>&quot;control&quot;: { &quot;actions&quot;: [&quot;run&quot;], &quot;plugin&quot;: true, &quot;description&quot;: &quot;…&quot; }</code> — the <code>action</code> values that CHANGE the real
+world. Each such call passes the user&#39;s consent (allow / ask each time /
+deny). With <code>&quot;plugin&quot;: true</code> the core skips its generic gate and your
+plugin confirms per RESOLVED subject via <code>ctx.confirm</code> (a device id, a
+scenario) — the bundled tuya, manage_light and scenarios plugins do this;
+without it the core gates on the tool level. Read-only actions belong in no
+<code>control</code> list — queries never ask.</p>
+<p>One more manifest field the backup plugin understands:
+<code>&quot;backup&quot;: { &quot;include&quot;: [&quot;vault&quot;] }</code> — directory names (relative to your
+data dir) that travel in the disaster-recovery zip as <code>files/&lt;name&gt;/…</code>
+(<a href="/docs/plugins/backup/">plugins/backup</a>); use it only for files that MUST
+live on disk for external tools (e.g. the obsidian vault) — everything else
+stays in <code>ctx.sqlStore</code>.</p>
+<h2 id="3-index-js-the-shape">3. index.js — the shape</h2>
+<pre><code class="language-js">class MyPlugin {
+  // ---- the TOOL (called by the AI agent / voice pipeline) ----
+  async execute(args, ctx) {
+    try {
+      switch (args?.action) {
+        case &#39;list&#39;: return { success: true, message: &#39;…&#39;, data: {…} };
+        case &#39;run&#39;:  return { success: true, message: &#39;done&#39;, data: {…} };
+        default: return { success: false, error: `unknown action &quot;${args?.action}&quot;` };
+      }
+    } catch (err) {
+      return { success: false, error: err.message }; // human error, never a crash
+    }
+  }
+
+  // ---- own HTTP routes under /api/v1/plugins/&lt;name&gt;/… (optional) ----
+  routes(ctx) {
+    return [
+      { method: &#39;GET&#39;, path: &#39;/status&#39;, role: &#39;user&#39;, handler: (req, res) =&gt; res.json({ ok: true }) },
+      { method: &#39;PUT&#39;, path: &#39;/settings&#39;, role: &#39;admin&#39;, handler: (req, res) =&gt; { /* … */ } },
+    ];
+  }
+}
+
+module.exports = new MyPlugin();
+</code></pre>
+<ul>
+<li>Returned values are <code>{ success, message?, data?, error? }</code> — the agent
+quotes <code>message</code> to the user by voice; a tool&#39;s own SUCCESS message is
+authored by the plugin (server-side service phrases/failures are already
+localized by the core, see <a href="/docs/agent-and-language/">agent-and-language</a>).
+Set <code>data.noData = true</code> when the tool found NOTHING for a
+knowledge-style lookup (e.g. the household birthday list has no such
+person) — the pipeline then asks the configured AI provider for a
+direct general-knowledge answer (&quot;birthday Pushkin&quot;) and uses it as
+the spoken reply; without a provider answer your &quot;not found&quot; phrase
+stays. Never set it for live-data misses (devices, weather) — the
+provider must not invent readings.</li>
+<li>Route <code>role</code> is enforced by the core (<code>kid &lt; guest &lt; user &lt; admin</code>);
+authentication and scope checks happen BEFORE your handler runs. A route
+can never shadow core plugin-management endpoints (matched after core
+routes had their chance). Throw errors with a status code — raw errors
+become HTTP 500.</li>
+<li>An optional <code>health()</code> method runs after plugin updates; throw to roll
+back.</li>
+<li><strong>THE LOCALIZATION RULE</strong> — tools speak in the user&#39;s language: the core
+injects the pipeline <code>language</code> into EVERY tool call (chat, voice, direct
+<code>/tools</code> calls pass it themselves). A tool SHOULD accept the optional
+<code>language</code> argument and compose its <code>message</code> in it; <code>en</code> is the fallback
+for codes it has no phrases for. <code>language</code> is a core-reserved transport
+key — an undeclared one still passes argument validation.</li>
+</ul>
+<h3 id="http-routes-detail">HTTP routes detail</h3>
+<p>Static UI files — everything below <code>&lt;plugin&gt;/ui/</code> is served by the core at
+<code>GET /plugins-ui/&lt;plugin&gt;/&lt;path&gt;</code> (same origin as <code>/admin</code>). Pages are plain
+HTML/JS (no build step). They authenticate like the SPA does: read
+<code>holai_token</code> from (same-origin) localStorage and send it as
+<code>Authorization: Bearer</code>. In the dashboard the page opens at
+<code>#/pui/&lt;plugin-name&gt;</code>; the nav item appears automatically for users whose
+role satisfies the plugin&#39;s <code>minRole</code>.</p>
+<h3 id="chat-fallback">Chat fallback</h3>
+<p>Besides <code>execute</code>, a plugin may export <code>chat(text, ctx)</code> — the FIRST enabled
+plugin doing so becomes the conversational fallback: it answers every
+request that fits no tool (and every case where the configured LLM provider
+failed). Return <code>{ reply, model? }</code> or <code>null</code> to decline. Reference
+implementation: <a href="/docs/plugins/ollama/">plugins/ollama</a>.</p>
+<h2 id="4-the-host-plugin-api-ctx">4. The host plugin API — <code>ctx</code></h2>
+<p>Everything you need comes through the ctx argument. <strong>Do not <code>require()</code> any
+core internals</strong> — those paths only exist inside the bundled repo and would
+break once the plugin is installed from npm.</p>
+<table>
+<thead>
+<tr>
+<th>member</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ctx.plugin</code></td>
+<td>your mount name (== manifest name == tool name)</td>
+</tr>
+<tr>
+<td><code>ctx.dataDir</code></td>
+<td>persistent data dir that survives plugin updates/restarts (<code>&lt;data&gt;/plugin-data/&lt;plugin&gt;/</code>) — for runtime artifacts only (zips, caches, staging files); <strong>config state belongs in <code>ctx.sqlStore</code></strong></td>
+</tr>
+<tr>
+<td><code>ctx.plugins</code></td>
+<td>read-only overview of every LOADED plugin: <code>ctx.plugins()</code> → <code>{ name: { dir, dataDir, manifest } }</code> (flat admin-level info; e.g. the backup plugin ships per-plugin declared dirs this way — never write into another plugin&#39;s data dir through it)</td>
+</tr>
+<tr>
+<td><code>ctx.env</code></td>
+<td>read-only copy of the env store (dashboard → Settings → Env variables); combine with <code>process.env</code></td>
+</tr>
+<tr>
+<td><code>ctx.logger</code></td>
+<td>namespaced logger</td>
+</tr>
+<tr>
+<td><code>ctx.publish(type, payload)</code></td>
+<td>publish to the home event bus — pushes to phones over the hub (see <a href="/docs/hub/">hub</a>). Types: <code>notify</code>, or your own <code>&lt;plugin&gt;.&lt;event&gt;</code>; the host stamps <code>plugin:</code> for you</td>
+</tr>
+<tr>
+<td><code>ctx.token(ttl=&#39;10m&#39;)</code></td>
+<td>short-lived machine JWT (admin, <code>sub: plugin-&lt;name&gt;</code>) for calling the core&#39;s own HTTP API or authenticating to YOUR sidecar container (same secret pattern as the cameras plugin worker)</td>
+</tr>
+<tr>
+<td><code>ctx.sqlStore(sub)</code></td>
+<td>a row-level JSON store inside the central holai.db (<code>store</code> table, key <code>plugin-&lt;name&gt;-&lt;sub&gt;</code>), same <code>data</code>/get/set/persist shape as a JsonStore. <strong>All persistent plugin state belongs here</strong> — the backup zip ships only the db (format 2), so state outside it (Media, artifacts) does not survive a restore. Pre-registry builds kept JSON files in the data dir: imports them on first read and deletes the file, so restored legacy zips re-import automatically</td>
+</tr>
+<tr>
+<td><code>ctx.user</code></td>
+<td>who invoked the tool call: <code>{ id, username, role, scopes }</code> (the core stamps the authenticated caller, plugins build per-user credential routing on it; a plugin-internal pseudouser call carries <code>id: null</code> and the plugin&#39;s own name)</td>
+</tr>
+<tr>
+<td><code>ctx.confirm(spec)</code></td>
+<td>AI permission gate (<a href="/docs/architecture/">architecture</a> &quot;AI permissions &amp; consent&quot;): call it with the RESOLVED subject before actuating — <code>await ctx.confirm({ kind: &#39;device&#39;|&#39;scenario&#39;|&#39;tool&#39;, key, name })</code>. Applies the user&#39;s mode (allow → proceeds; ask → a dialog / spoken yes-no until answered; deny → throws 403). Absent on cores without the gate — guard with <code>if (ctx.confirm)</code> so the plugin works on older cores too. Use it when the actuation target is known only inside the plugin (a device id, a scenario); for whole-action gating declare <code>control</code> in the manifest instead</td>
+</tr>
+<tr>
+<td><code>ctx.dbPath</code> + <code>ctx.snapshot(to)</code></td>
+<td>path of the central holai.db and an awaitable consistent copy of it (<code>await ctx.snapshot(&#39;&lt;path&gt;&#39;)</code>) — disaster-recovery style (the backup plugin ships the whole state with it)</td>
+</tr>
+</tbody></table>
+<p>Need more? Propose an addition to this table instead of bypassing the
+context — the table is the distribution-stable contract (bundled folder and
+npm packages get exactly the same API).</p>
+<h3 id="sidecar-services-without-the-docker-socket">Sidecar services without the docker socket</h3>
+<p>A plugin may ship <code>docker-compose.yml</code> next to <code>index.js</code> — the installer
+merges it into the main stack (<code>COMPOSE_FILE</code> in <code>.env</code>; in a GPU setup the
+sibling <code>docker-compose.gpu.yml</code> too), so your service joins the holai
+network and is reachable by name (<code>http://&lt;service&gt;:&lt;port&gt;</code>; pick a name
+that cannot clash with the core&#39;s own services). Doctor warns when it is not
+merged. Never <code>require()</code> the docker SDK or mount the socket for this.
+Details: <a href="/docs/deployment/">deployment</a>.</p>
+<h2 id="5-ui-index-html-optional-admin-screen">5. <code>ui/index.html</code> (optional admin screen)</h2>
+<p>Own HTML page served at <code>/plugins-ui/&lt;name&gt;/</code>, embedded by the dashboard
+iframe:</p>
+<pre><code class="language-html">&lt;script&gt;
+  const headers = () =&gt; ({
+    authorization: `Bearer ${localStorage.getItem(&#39;holai_token&#39;)}`,
+    &#39;content-type&#39;: &#39;application/json&#39;,
+  });
+  fetch(&#39;/api/v1/plugins/my_plugin/status&#39;, { headers: headers() }).then(r =&gt; r.json())
+&lt;/script&gt;
+</code></pre>
+<h3 id="dashboard-widgets-optional">Dashboard widgets (optional)</h3>
+<p>A plugin can offer compact live tiles for the dashboard home screen.
+Declare them in the manifest:</p>
+<pre><code class="language-json">&quot;widgets&quot;: [
+  {
+    &quot;id&quot;: &quot;last-motion&quot;,
+    &quot;title&quot;: &quot;Last motion&quot;,
+    &quot;entry&quot;: &quot;widgets/last-motion.html&quot;,
+    &quot;size&quot;: [2, 2],
+    &quot;min&quot;: [2, 1],
+    &quot;max&quot;: [2, 2]
+  }
+]
+</code></pre>
+<p><code>size</code> is the default span on the dashboard grid (width × height in grid
+cells), <code>min</code>/<code>max</code> bound what the user can cycle it to. The HTML lives at
+<code>ui/widgets/&lt;id&gt;.html</code> — served at <code>/plugins-ui/&lt;name&gt;/widgets/&lt;id&gt;.html</code>
+and embedded by the dashboard as a small same-origin iframe, so it follows
+the exact same contract as the admin page: the i18n loader (<code>/plugins-i18n.js</code>,
+<code>data-i18n</code>, <code>holaiT.ready.then(boot)</code>), the theme contract (<code>holai_theme</code>
+localStorage + <code>holai-theme</code> postMessage) and the shared token
+(<code>localStorage.getItem(&#39;holai_token&#39;)</code>) for calling the plugin&#39;s own routes.
+Keep a widget self-contained, transparent-backgrounded and non-scrolling —
+it renders inside an 88 px-per-row grid cell, and it refreshes its own data
+on a timer (the core does not push to widgets). The dashboard home also
+ships two built-in <code>core</code> widgets (system health, live events) that no
+plugin provides; the per-user arrangement (order + spans) is persisted by
+the core&#39;s <code>/dashboard/layout</code> route.</p>
+<p>Runtime widget cards: besides the static manifest list, a plugin may
+implement a <code>widgets(ctx)</code> method in <code>index.js</code> returning extra widget
+declarations — the core merges the two lists by id (a runtime entry wins
+on conflict). Tuya uses this to offer one chart card per <strong>device that
+actually reports sensor readings</strong> (plugs and hubs without readings get
+none — their toggles live in the overview widget)
+(<code>entry: &quot;widgets/device.html?dev=&lt;id&gt;&quot;</code> — the widget takes the device id
+from its own URL query). Keep the hook cheap: it runs on every
+<code>/dashboard/widgets</code> call, so serve only cached data and return <code>[]</code> when
+nothing is available; a slow or throwing hook degrades to the static list
+only.</p>
+<p>Widget settings: a widget that wants a settings UI declares <code>&quot;settings&quot;: true</code> in its manifest entry (or in its runtime <code>widgets(ctx)</code> card) — the
+dashboard then shows the ⚙ button <strong>only on that widget</strong>. Widget iframes
+are same-origin, so the handshake is a plain function call, race-free: the
+dashboard calls <code>iframe.contentWindow.holaiWidgetSettings()</code> (retrying
+while the widget is still mounting or its data is still loading) and the
+widget returns its schema and current values — <code>fields</code> are
+<code>{id, type:&#39;select&#39;|&#39;multi&#39;, label, options:[{v,l}]}</code> (labels pre-translated
+with the widget&#39;s own i18n; <code>options</code> may be dynamic, e.g. the device
+list), <code>values</code> the current settings; <code>null</code> means &quot;not ready yet&quot;. The
+call may receive the current draft values — a widget can rebuild its
+options live from them (Tuya: the device checkbox list follows the
+online/all toggle before Apply). The
+dashboard renders a generic
+modal (select = choice buttons, multi = checkboxes), and on apply stores
+the chosen values as the layout item&#39;s <code>s</code> object (per user, in
+<code>/dashboard/layout</code>) and reloads the iframe with <code>?s=&lt;urlencoded json&gt;</code> —
+the widget reads its settings from its own URL:</p>
+<pre><code class="language-js">let S = {};
+try { S = JSON.parse(new URLSearchParams(location.search).get(&#39;s&#39;) || &#39;{}&#39;); } catch { }
+</code></pre>
+<p>Native clients (the mobile dashboard tab) embed the same widget pages in
+WebViews and pass <code>?token=</code> (accepted by the core&#39;s authenticate on every
+route) and <code>?lang=</code> — the URL language outranks localStorage, which a
+foreign WebView has none of.</p>
+<p>Tuya&#39;s widgets use this: the overview card filters online-only vs all
+devices plus a per-device checkbox list; the device card chooses the chart
+period (24 h / 7 d / 30 d) and which parameters to chart. One widget kind
+may be placed several times with different settings (the layout item has
+an <code>iid</code> instance id) — e.g. two cards of the same device, one charting
+temperature, the other humidity.</p>
+<h2 id="6-admin-page-i18n">6. Admin page i18n</h2>
+<p>Pages include the shared loader once
+(<code>&lt;script src=&quot;/plugins-i18n.js&quot;&gt;&lt;/script&gt;</code>) and:</p>
+<ul>
+<li>mark texts with <code>data-i18n=&quot;KEY&quot;</code> (textContent), <code>data-i18n-ph=&quot;KEY&quot;</code>
+(placeholder), <code>data-i18n-title=&quot;KEY&quot;</code> (title);</li>
+<li>put translations as flat <code>{ KEY: &quot;text with {vars}&quot; }</code> objects into
+<code>ui/i18n/{en,ru,es,de,pl,fr,nl}.json</code> (en is the fallback table);</li>
+<li>use <code>const t = window.holaiT.t;</code> for dynamic strings (<code>t(&#39;KEY&#39;, {count})</code>).</li>
+</ul>
+<p>The chosen language follows the dashboard&#39;s <code>holai_lang</code> (live, storage
+event). A working <code>t()</code> is exposed synchronously, but it returns the raw key
+until the language table has arrived — a page that draws translated content
+right away (lists, buttons) waits for <code>holaiT.ready</code> before the first render
+and may re-render its dynamic parts on the <code>holaiT:lang</code> event when the user
+switches language.</p>
+<p>Theme contract: plugin pages ship black by default and follow the
+dashboard&#39;s common theme — they read the localStorage key <code>holai_theme</code>
+(<code>&quot;light&quot;</code> / <code>&quot;dark&quot;</code>, default <code>&quot;dark&quot;</code>) on load, listen for <code>storage</code> events
+on that key and for <code>{type:&#39;holai-theme&#39;, theme}</code> postMessages from the
+parent frame, and the page mirrors the palette with an <code>html.light</code> class.</p>
+<p>Modal veil contract: a fixed modal&#39;s backdrop only covers the plugin iframe
+— clicks on the app chrome around it would fall dead. A page with fixed
+modals reports <code>{type:&#39;holai-modal&#39;, open}</code> to the parent whenever one
+opens/closes; the dashboard host then dims+blurs the whole app AROUND the
+iframe (the frame stays stacked above the veil) and answers a veil tap with
+<code>{type:&#39;holai-modal-close&#39;}</code>, which the page handles by closing its open
+modals. Skip the whole exchange when <code>window.parent === window</code>.</p>
+<h2 id="7-data-dir-state">7. Data dir state</h2>
+<p>Store state in <code>ctx.sqlStore</code> — the central SQLite db is the only
+persistent state layer, and the backup zip ships exactly that db. The ONE
+exception: folders a user may open/touch with an external app (a text
+editor, Obsidian …) must live as plain files — declare them
+(<code>manifest.backup.include</code>) and the backup zip carries them too. The data
+dir (<code>ctx.dataDir</code>) is for runtime artifacts (caches, staging files);
+files placed there deliberately fall back as legacy imports: when the
+store is empty, a <code>&lt;file&gt;.json</code> with the same state shape is imported on
+first read and removed. When the STATE FORMAT changes across versions,
+write a numbered <code>migrations/0020-add-field.js</code> descriptor with
+<code>up(state)/down(state)</code> (lifecycle: <a href="/docs/marketplace/">marketplace</a>).</p>
+<h2 id="8-local-development-workflow">8. Local development workflow</h2>
+<ol>
+<li>Create <code>server/plugins/my_plugin/</code> in your running instance with the
+files above; the loader picks it up at restart — edit + restart
+(<code>npm run dev</code> reloads on save; in the Docker deployment restart the core
+container after plugin edits).</li>
+<li>Test the tool by voice or via the API:
+<code>POST /api/v1/tools/my_plugin {&quot;action&quot;:&quot;list&quot;}</code> (Bearer token from
+<code>POST /api/v1/auth/login</code>).</li>
+<li>Test routes/UI in the dashboard plugins screen.</li>
+<li>Debug the &quot;agent chose it badly&quot; case by sharpening the manifest
+<code>description</code> and per-action descriptions.</li>
+</ol>
+<h2 id="9-publishing-to-npm">9. Publishing to npm</h2>
+<ol>
+<li>Add <code>package.json</code> to the plugin folder:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;@holai/plugin-my_plugin&quot;,     // community: &quot;holai-plugin-my_plugin&quot;
+  &quot;version&quot;: &quot;1.0.0&quot;,                    // == manifest.json version
+  &quot;description&quot;: &quot;…&quot;,
+  &quot;keywords&quot;: [&quot;holai-plugin&quot;],          // REQUIRED for marketplace discovery
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;dependencies&quot;: {}                     // real deps if any; installed on install
+}
+</code></pre>
+<ol start="2">
+<li><code>npm publish</code> (scoped packages need <code>--access public</code>).</li>
+<li>Installs/updates then come from the dashboard: keyword search → Install →
+approve scope diff → the core stages, validates, migrates, swaps,
+health-checks and records <code>plugins.lock.json</code>. Rollback restores the
+previous version directory.</li>
+<li>The priority rule protects you: a local folder with the same name in
+<code>plugins/</code> IS the source of truth; marketplace operations refuse to
+overwrite local edits (HTTP 409 + <code>{force: true}</code> to discard on purpose).
+Details: <a href="/docs/marketplace/">marketplace</a>.</li>
+</ol>
+<h2 id="10-reference-implementations">10. Reference implementations</h2>
+<table>
+<thead>
+<tr>
+<th>plugin</th>
+<th>demonstrates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>manage_light</code></td>
+<td>minimal tool, no routes/UI (<a href="/docs/plugins/manage_light/">plugins/manage_light</a>)</td>
+</tr>
+<tr>
+<td><code>esphome</code></td>
+<td>presets, data-dir customs, child_process CLI + optional sidecar service (<code>ctx.env</code>-driven), rich UI page (<a href="/docs/plugins/esphome/">plugins/esphome</a>)</td>
+</tr>
+<tr>
+<td><code>google_docs</code></td>
+<td>OAuth2 flow in routes, multi-account store in <code>ctx.dataDir</code>, token refresh, Google REST calls (<a href="/docs/plugins/google_docs/">plugins/google_docs</a>)</td>
+</tr>
+<tr>
+<td><code>cameras</code></td>
+<td><code>ctx.publish</code> (phone push on events) + <code>ctx.token</code> (machine JWT to a worker container), media proxying, own dockerized detector (<a href="/docs/plugins/cameras/">plugins/cameras</a>)</td>
+</tr>
+<tr>
+<td><code>orbit</code></td>
+<td>free external APIs without keys (Open-Meteo, Nager.Date), timezone-aware scheduler in the core process, <code>ctx.publish</code> reminders, big admin UI (<a href="/docs/plugins/orbit/">plugins/orbit</a>)</td>
+</tr>
+<tr>
+<td><code>backup</code></td>
+<td><code>ctx.snapshot</code> (consistent db copy), pure-node zip R/W (<code>lib/zip.js</code>), OAuth Drive + minimal FTP (net) + S3 SigV4 without deps, staged pending-restore consumed by the core on restart, format-3 declared-extras packing (<a href="/docs/plugins/backup/">plugins/backup</a>)</td>
+</tr>
+<tr>
+<td><code>obsidian</code></td>
+<td>everything-fallback tooling: MCP bridge (streamable-HTTP + stdio child) to the real obsidian-mcp-server, direct-file degraded mode, isomorphic-git auto-commit watcher, <code>backup.include</code> vault (<a href="/docs/plugins/obsidian/">plugins/obsidian</a>)</td>
+</tr>
+<tr>
+<td><code>composio</code></td>
+<td>cloud SaaS bridge: lazy ESM SDK load (<code>import(&#39;@composio/core&#39;)</code> from a CJS plugin), key-only OAuth handshakes on the Composio side, three-step agent gateway (kits/find/run) (<a href="/docs/plugins/composio/">plugins/composio</a>)</td>
+</tr>
+<tr>
+<td><code>tuya</code></td>
+<td>zero-dependency cloud client: HMAC-signed REST (crypto primitives only), token cache + refresh, device cache + DP-code mapper in <code>warmup</code> tick, env/store merged credentials (<a href="/docs/plugins/tuya/">plugins/tuya</a>)</td>
+</tr>
+</tbody></table>
+<h2 id="gotchas-project-conventions">Gotchas (project conventions)</h2>
+<ul>
+<li>Route files export factories taking injected deps, e.g.
+<code>module.exports = function routes({ pluginManager, agent, settingsStore })</code>
+— wire new deps in <code>src/index.js</code> (only relevant for core-side routes).</li>
+<li>Svelte JSX-style <code>\&quot;</code> escapes are invalid inside markup — pass strings as
+JS expressions or requote (dashboard HTML embedding).</li>
+<li>Escape HTML from user data (<code>&amp;&lt;&gt;&quot;</code>) before injecting.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Last updated: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/docs/speaker/" data-astro-cid-hcr6y5nv>← Smart speaker — Raspberry Pi + ReS</a> <a class="btn btn-mint" href="/docs/marketplace/" data-astro-cid-hcr6y5nv>Plugin marketplace (npm) →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

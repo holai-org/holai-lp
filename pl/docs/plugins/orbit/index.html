@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="pl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>orbit — miejsce, czas i cały Twój dzień — holai docs</title><meta name="description" content="Złączony plugin geo/data-czas/kalendarz: mówi asystentowi, gdzie jest dom, która jest tam godzina, jaka panuje pogoda, jakie zapowiadają się święta i kto ma urodziny. Agent wybiera"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="orbit — miejsce, czas i cały Twój dzień — holai docs"><meta property="og:description" content="Złączony plugin geo/data-czas/kalendarz: mówi asystentowi, gdzie jest dom, która jest tam godzina, jaka panuje pogoda, jakie zapowiadają się święta i kto ma urodziny. Agent wybiera"><meta property="og:type" content="article"><meta property="og:url" content="/pl/docs/plugins/orbit/"><meta property="og:locale" content="pl_PL"><link rel="canonical" href="/pl/docs/plugins/orbit/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/orbit/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/orbit/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/orbit/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/orbit/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/orbit/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/orbit/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/orbit/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/orbit/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/pl/docs/plugins/orbit/#doc","name":"orbit — miejsce, czas i cały Twój dzień","url":"https://holai.org/pl/docs/plugins/orbit/","description":"Złączony plugin geo/data-czas/kalendarz: mówi asystentowi, gdzie jest dom, która jest tam godzina, jaka panuje pogoda, jakie zapowiadają się święta i kto ma urodziny. Agent wybiera","inLanguage":"pl","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/pl/docs/plugins/orbit/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/pl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/pl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/pl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"orbit — miejsce, czas i cały Twój dzień","item":"https://holai.org/pl/docs/plugins/orbit/"}]},{"@type":"AudioObject","@id":"https://holai.org/pl/docs/plugins/orbit/#audio","name":"Posłuchaj tej strony — orbit — miejsce, czas i cały Twój dzień","description":"Złączony plugin geo/data-czas/kalendarz: mówi asystentowi, gdzie jest dom, która jest tam godzina, jaka panuje pogoda, jakie zapowiadają się święta i kto ma urodziny. Agent wybiera","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/pl/docs/plugins/orbit.webm","duration":"PT347S","inLanguage":"pl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/pl/docs/plugins/orbit/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="orbit — miejsce, czas i cały Twój dzień" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/pl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/pl/docs/" class data-astro-cid-hcr6y5nv>Dokumentacja holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Pierwsze kroki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent i język odpowiedzi</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/api/" class data-astro-cid-hcr6y5nv>Dokumentacja API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel administratora</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/deployment/" class data-astro-cid-hcr6y5nv>Wdrożenie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/hub/" class data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/client/" class data-astro-cid-hcr6y5nv>Klient (aplikacja Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/speaker/" class data-astro-cid-hcr6y5nv>Głośnik inteligentny — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Tworzenie pluginów holai (kontrakt API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace pluginów (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — kopie zapasowe ZIP na wypadek awarii i ich wycofanie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detekcja obiektów RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — akcje w internetowych aplikacjach SaaS</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning urządzeń z przeglądarki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent zapisuje w Google Docs i Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — oświetlenie pomieszczeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteka muzyki (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — baza wiedzy domu („drugi mózg&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — wewnętrzny lokalny LLM asystenta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/orbit/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>orbit — miejsce, czas i cały Twój dzień</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatyzacje domu z warunków urządzeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — urządzenia smart z ekosystemu Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/orbit/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/orbit/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/orbit/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/orbit/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><strong data-astro-cid-hcr6y5nv>PL</strong><a href="/fr/docs/plugins/orbit/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/orbit/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiuj" data-copied-label="Skopiowano!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/pl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/plugins/orbit/" data-astro-cid-hcr6y5nv>orbit — miejsce, czas i cały Twój dzień</a>  </nav> <div class="audioplayer glass" data-ap data-lang="pl" data-audio-src="/audio/pl/docs/plugins/orbit.webm" data-manifest="/audio/pl/docs/plugins/orbit.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;orbit — miejsce, czas i cały Twój dzień&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Instalacja&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Ustawienie&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Akcje narzędzia (POST /api/v1/tools/orbit)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Przypomnienia o urodzinach i budziki (szyna zdarzeń gospodarza)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;UI admina&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Diagnoza&quot;}]" data-labels="{&quot;title&quot;:&quot;Posłuchaj tej strony&quot;,&quot;play&quot;:&quot;Odtwórz wersję audio&quot;,&quot;pause&quot;:&quot;Zatrzymaj wersję audio&quot;,&quot;back15&quot;:&quot;Cofnij o 15 sekund&quot;,&quot;fwd15&quot;:&quot;Do przodu o 15 sekund&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Rozdziały&quot;,&quot;linkMoment&quot;:&quot;Skopiuj link do tego momentu&quot;,&quot;copied&quot;:&quot;Link skopiowany&quot;,&quot;loading&quot;:&quot;Wczytujemy audio…&quot;,&quot;fail&quot;:&quot;Wersja audio jest teraz niedostępna.&quot;,&quot;progressAria&quot;:&quot;Pasek postępu audio&quot;,&quot;qWord&quot;:&quot;Pytanie:&quot;,&quot;aWord&quot;:&quot;Odpowiedź:&quot;,&quot;chIntro&quot;:&quot;O holai&quot;,&quot;chHero&quot;:&quot;W skrócie&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Posłuchaj tej strony</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Pasek postępu audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Cofnij o 15 sekund" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Odtwórz wersję audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Do przodu o 15 sekund" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Skopiuj link do tego momentu" title="Skopiuj link do tego momentu" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Rozdziały</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>orbit — miejsce, czas i cały Twój dzień</h1>
+<p>Złączony plugin geo/data-czas/kalendarz: mówi asystentowi, <strong>gdzie jest
+dom, która jest tam godzina, jaka panuje pogoda, jakie zapowiadają się
+święta i kto ma urodziny</strong>. Agent wybiera go dla „jaka będzie pogoda”,
+„przypomnij o 7:30”, „kiedy jest Wielkanoc”, „kto niedługo ma urodziny” — a
+fallback czatu Ollama w każdym kroku dostaje skondensowaną linię <code>facts</code>
+ze wszystkimi tymi danymi, więc ogólne pytania („te dni w Polsce są
+świąteczne?”) dostają realne dane, nie halucynacje.</p>
+<p>Wszystko działa bez kluczy API na darmowych publicznych usługach; bez
+internetu plugin mówi, czego nie udało się pobrać, i nigdy nie psuje kroku
+głosowego.</p>
+<h2 id="instalacja">Instalacja</h2>
+<p>Wbudowany plugin (ekran Plugins → włącz). Używa:</p>
+<ul>
+<li><strong>Open-Meteo</strong> geokodowanie + prognoza (<code>api.open-meteo.com</code>,
+<code>geocoding-api.open-meteo.com</code>) — bez klucza, bez limitów;</li>
+<li><strong>Nager.Date</strong> (<code>date.nager.at</code>) — święta państwowe po kodzie kraju ISO
+(kraj miejsca domowego wynika automatycznie z ustawionego miejsca).</li>
+</ul>
+<h2 id="ustawienie">Ustawienie</h2>
+<ol>
+<li>Głosowo: „ustaw lokalizację domu na [<em>Berlin</em>]” — albo przez UI admina.</li>
+<li>UI admina: pole Place geokoduje nazwę (podpowiedzi Open-Meteo, wybierz
+kliknięciem). Zapis trzyma szerokość/długość, kraj i lokalną strefę
+czasową — całkowita data/godzina i budziki liczone są w tej strefie, nie
+serwerowej.
+Język harmonogramowanych powiadomień (budziki, przypomnienia o
+urodzinach i świętach) przełącza się na stronie pluginu — domyślnie
+angielski.</li>
+</ol>
+<p>Strona pluginu jest podzielona logicznie: <strong>wiersz statusu</strong> (lokalne
+data/godzina i aktualna temperatura) oraz sekcja <strong>domowa lokalizacja</strong> —
+aktualny adres (nazwa, region, kraj, współrzędne, strefa czasowa) pokazuje
+się od razu w jednej karcie, a <strong>wybór miejsca na mapie bez kluczy</strong> —
+wbudowana mapa Leaflet (kafle OpenStreetMap, pliki przy pluginie, żadne
+klucze API) — zamienia go <strong>w tej samej karcie</strong> tylko gdy miejsca jeszcze
+nie ma albo po naciśnięciu „Zmień” („Zamknij” wraca do widoku adresu):
+kliknij, by postawić pinezkę, i potwierdź „Set as home”, albo naciśnij
+„My location” (geolokalizacja przeglądarki). Mapa inicjuje się leniwie —
+strona nie ładuje kafli, póki selektor nie jest naprawdę otwarty.
+Współrzędne pinezki dostają czytelną dla człowieka nazwę przez
+geokodowanie wsteczne Nominatim (też bez kluczy), więc akcja
+<code>set_location</code> przyjmuje i nazwę <code>place</code>, i <code>latitude</code> + <code>longitude</code>.
+<strong>Język powiadomień push</strong> dla zaplanowanych notyfikacji mieszka we
+własnej sekcji na dole strony — ustawia język wyłącznie proaktywnych
+powiadomień pluginu (budziki, urodziny, święta); odpowiedzi głosowe
+zawsze idą w języku zapytania użytkownika.</p>
+<h2 id="akcje-narzędzia-post-api-v1-tools-orbit">Akcje narzędzia (POST /api/v1/tools/orbit)</h2>
+<table>
+<thead>
+<tr>
+<th>akcja</th>
+<th>dodatkowe parametry</th>
+<th>co robi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td>–</td>
+<td>zdjęcie całości: miejsce, czas lokalny, pogoda teraz, budziki, najbliższe urodziny/święta</td>
+</tr>
+<tr>
+<td><code>facts</code></td>
+<td>–</td>
+<td>to samo jedną zwięzłą linią — tak wywołuje Ollama</td>
+</tr>
+<tr>
+<td><code>now</code></td>
+<td>–</td>
+<td>data, godzina, dzień tygodnia, strefa czasowa domu</td>
+</tr>
+<tr>
+<td><code>set_location</code></td>
+<td><code>place</code></td>
+<td>geokodować nazwę miejsca i uczynić je lokalizacją domu</td>
+</tr>
+<tr>
+<td><code>weather</code></td>
+<td><code>days?</code> (1–7, domyślnie 3), <code>place?</code></td>
+<td>prognoza dla domu (albo innego miejsca)</td>
+</tr>
+<tr>
+<td><code>alarms</code></td>
+<td>–</td>
+<td>lista ustawionych budzików</td>
+</tr>
+<tr>
+<td><code>alarm_add</code></td>
+<td><code>time</code> (HH:MM) ALBO <code>in</code> (<code>15</code>, <code>&quot;15m&quot;</code>, <code>&quot;2h30&quot;</code>, <code>&quot;1:30&quot;</code> — minuty/interwał; forma „ustaw budzik za 15 minut”), <code>date?</code> (<code>RRRR-MM-DD</code>, <code>DD.MM.</code>, <code>today</code>/<code>tomorrow</code> — domyślnie dzisiaj), <code>label?</code>, <code>repeat?</code> (<code>once</code>/<code>daily</code>/<code>weekdays</code>), <code>weekdays?</code> (<code>Mon,Wed</code> lub <code>1,3</code>)</td>
+<td>ustawić budzik (interwały względne przeliczane są na bezwzględną godzinę strefy domowej; datowane nie mogą być w przeszłości); dzwoni pushe­m na telefon (szyna zdarzeń <code>notify</code>) i odtwarzany na docelowym głośniku (<code>speaker?</code>, np. «kuchnia») — albo na wszystkich, gdy nie ma celu</td>
+</tr>
+<tr>
+<td><code>alarm_remove</code></td>
+<td><code>id</code> lub <code>all: true</code></td>
+<td>usunąć budzik / wszystkie</td>
+</tr>
+<tr>
+<td><code>birthdays</code></td>
+<td>–</td>
+<td>urodziny wg „za ile dni”</td>
+</tr>
+<tr>
+<td><code>birthday_add</code></td>
+<td><code>name</code>, <code>date</code> (RRRR-MM-DD lub DD.MM.)</td>
+<td>dodać osobę (można głosem)</td>
+</tr>
+<tr>
+<td><code>birthday_remove</code></td>
+<td><code>name</code></td>
+<td>usunąć osobę</td>
+</tr>
+<tr>
+<td><code>birthdays_import</code></td>
+<td><code>text</code></td>
+<td>wkleić listę kontaktów (osoba na linię: <code>Imię, RRRR-MM-DD</code>; znosi CSV/średnik/dwukropek)</td>
+</tr>
+<tr>
+<td><code>holidays</code></td>
+<td><code>country?</code> (ISO-2), <code>year?</code></td>
+<td>święta państwowe z Nager.Date wraz ze stwierdzeniami „za N dni”</td>
+</tr>
+</tbody></table>
+<p>Kształt wyniku jest standardowy <code>{success, message, data}</code> — agent mówi
+<code>message</code>: „budzik 7:30 w dni robocze na światło kuchenne ustawiony”, „w
+tym tygodniu 3 urodziny: Anna za 3 dni (22.)…”.</p>
+<h2 id="przypomnienia-o-urodzinach-i-budziki-szyna-zdarzeń-gospodarza">Przypomnienia o urodzinach i budziki (szyna zdarzeń gospodarza)</h2>
+<p>Plugin trzyma harmonogram działający w procesie jądra:</p>
+<ul>
+<li>każdy budzik zgodny z bieżącą minutą w strefie czasowej domu wybija dokładnie
+raz (<code>ctx.publish(&#39;notify&#39;, …)</code> → hub popycha na telefony); jednorazowe
+<code>once</code> zaznaczane są potem jako zrobione; głośnik odtwarza budzik w momencie wyzwolenia: z celem <code>speaker</code>
+(«kuchnia») tylko ten głośnik, bez celu — wszystkie; zdarzenia zagrożeń
+o priorytecie <code>alarm</code> brzmią jako «Alarm! …» na wszystkich głośnikach
+(patrz <a href="/pl/docs/plugins/speaker/">speaker</a> «Alarmy»).</li>
+<li>urodziny: raz dziennie (9:00 czasu domowego) — kto ma <strong>dzisiaj</strong> i kto w
+najbliższych 7 dniach;</li>
+<li>święta: gdy najbliższe święto państwowe jest w zasięgu 3 dni — jednokrotny
+komunikat dzienny.</li>
+</ul>
+<p>Stan „już wybity” jest trwały (SQLite <code>plugin-orbit-…</code>), więc restart jądra
+nie wybije tej samej minuty dwa razy. Usunięcie danych pluginu czyści
+budziki i urodziny do zera.</p>
+<h2 id="ui-admina">UI admina</h2>
+<p>Ekran Plugins → strona orbit: linia statusu, szukanie miejsca, tabela
+budzików (dodaj/usuń), tabela urodzin z importem (wklej listę albo wczytaj
+plik CSV/JSON z dysku) i święta roku. W pełni przetłumaczone (siedem języków)
+jak cała reszta pulpitu.</p>
+<h2 id="diagnoza">Diagnoza</h2>
+<ul>
+<li>„brak ustawionej lokalizacji…” → miejsce nie było nigdy ustawiane
+(<code>set_location</code> albo UI).</li>
+<li>Błędy pogody/świąt wracają dosłownie, gdy odpowiednia usługa nie działa —
+spróbuj później; budziki i przypomnienia nie zależą od nich (wystarczy im
+czas lokalny).</li>
+<li>Push nie przychodzi → sprawdź połączenie telefonu z hubem
+(<a href="/pl/docs/hub/">../hub</a>); typ zdarzenia na szynie to <code>notify</code>.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Zaktualizowano: listopad 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/pl/docs/plugins/ollama/" data-astro-cid-hcr6y5nv>← ollama — wewnętrzny lokalny LLM as</a> <a class="btn btn-mint" href="/pl/docs/plugins/scenarios/" data-astro-cid-hcr6y5nv>scenarios — automatyzacje domu z w →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

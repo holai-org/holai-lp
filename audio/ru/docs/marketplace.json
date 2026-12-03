@@ -1,0 +1,52 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 646.873,
+  "title": "Маркетплейс плагинов (npm)",
+  "slug": "marketplace",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 32.651
+    },
+    {
+      "id": "c3",
+      "start": 117.905
+    },
+    {
+      "id": "c4",
+      "start": 147.824
+    },
+    {
+      "id": "c5",
+      "start": 287.979
+    },
+    {
+      "id": "c6",
+      "start": 332.525
+    },
+    {
+      "id": "c7",
+      "start": 470.189
+    },
+    {
+      "id": "c8",
+      "start": 567.138
+    },
+    {
+      "id": "c9",
+      "start": 601.859
+    },
+    {
+      "id": "c10",
+      "start": 607.693
+    }
+  ]
+}

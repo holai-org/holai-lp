@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Plugin marketplace (npm) — holai docs</title><meta name="description" content="Plugins are distributed as regular npm packages; discovery, installation and updates run through the public npm registry — no custom package infrastructure is needed. The developer"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Plugin marketplace (npm) — holai docs"><meta property="og:description" content="Plugins are distributed as regular npm packages; discovery, installation and updates run through the public npm registry — no custom package infrastructure is needed. The developer"><meta property="og:type" content="article"><meta property="og:url" content="/docs/marketplace/"><meta property="og:locale" content="en_US"><link rel="canonical" href="/docs/marketplace/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/marketplace/"><link rel="alternate" hreflang="ru" href="/ru/docs/marketplace/"><link rel="alternate" hreflang="es" href="/es/docs/marketplace/"><link rel="alternate" hreflang="de" href="/de/docs/marketplace/"><link rel="alternate" hreflang="pl" href="/pl/docs/marketplace/"><link rel="alternate" hreflang="fr" href="/fr/docs/marketplace/"><link rel="alternate" hreflang="nl" href="/nl/docs/marketplace/"><link rel="alternate" hreflang="x-default" href="/docs/marketplace/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/docs/marketplace/#doc","name":"Plugin marketplace (npm)","url":"https://holai.org/docs/marketplace/","description":"Plugins are distributed as regular npm packages; discovery, installation and updates run through the public npm registry — no custom package infrastructure is needed. The developer","inLanguage":"en","dateModified":"2026-11-20","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/docs/marketplace/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/docs/"},{"@type":"ListItem","position":3,"name":"Plugin marketplace (npm)","item":"https://holai.org/docs/marketplace/"}]},{"@type":"AudioObject","@id":"https://holai.org/docs/marketplace/#audio","name":"Listen to this page — Plugin marketplace (npm)","description":"Plugins are distributed as regular npm packages; discovery, installation and updates run through the public npm registry — no custom package infrastructure is needed. The developer","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/en/docs/marketplace.webm","duration":"PT560S","inLanguage":"en","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/docs/marketplace/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Plugin marketplace (npm)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/docs/" class data-astro-cid-hcr6y5nv>holai documentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/getting-started/" class data-astro-cid-hcr6y5nv>Getting started</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" class data-astro-cid-hcr6y5nv>Architecture</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent and answer language</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/api/" class data-astro-cid-hcr6y5nv>API reference</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/hub/" class data-astro-cid-hcr6y5nv>Remote access through a hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/client/" class data-astro-cid-hcr6y5nv>The client (Flutter app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Developing holai plugins (API contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/marketplace/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Plugin marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — disaster-recovery zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP object detection</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — actions inside online SaaS apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — device provisioning from the browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent writes into Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — room lighting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Media library (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — the household&#39;s knowledge base (&quot;second brain&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — the assistant&#39;s internal local LLM</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — place, time &amp; the day around you</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — home automations from device conditions</a> </li><li data-astro-cid-hcr6y5nv> <a href="/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — smart devices from the Tuya ecosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <strong data-astro-cid-hcr6y5nv>EN</strong><a href="/ru/docs/marketplace/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/marketplace/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/marketplace/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/marketplace/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/marketplace/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/marketplace/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copy" data-copied-label="Copied!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/docs/marketplace/" data-astro-cid-hcr6y5nv>Plugin marketplace (npm)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="en" data-audio-src="/audio/en/docs/marketplace.webm" data-manifest="/audio/en/docs/marketplace.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Plugin marketplace (npm)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Package conventions&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Discovery&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Install &amp; update flow&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Plugin verification &amp; trust&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Versioning &amp; migrations&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Local patches beat npm packages (developer flow)&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;The plugin selection survives restarts&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Optional CLI (headless servers)&quot;},{&quot;id&quot;:&quot;c10&quot;,&quot;label&quot;:&quot;Dashboard screen&quot;}]" data-labels="{&quot;title&quot;:&quot;Listen to this page&quot;,&quot;play&quot;:&quot;Play the audio version&quot;,&quot;pause&quot;:&quot;Pause the audio version&quot;,&quot;back15&quot;:&quot;Back 15 seconds&quot;,&quot;fwd15&quot;:&quot;Forward 15 seconds&quot;,&quot;speed&quot;:&quot;Speed&quot;,&quot;chapters&quot;:&quot;Chapters&quot;,&quot;linkMoment&quot;:&quot;Copy a link to this moment&quot;,&quot;copied&quot;:&quot;Link copied&quot;,&quot;loading&quot;:&quot;Loading audio…&quot;,&quot;fail&quot;:&quot;The audio version is unavailable right now.&quot;,&quot;progressAria&quot;:&quot;Audio progress bar&quot;,&quot;qWord&quot;:&quot;Question:&quot;,&quot;aWord&quot;:&quot;Answer:&quot;,&quot;chIntro&quot;:&quot;About holai&quot;,&quot;chHero&quot;:&quot;The short version&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Listen to this page</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio progress bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Back 15 seconds" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Play the audio version" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Forward 15 seconds" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Speed</span> <select data-ap-speed aria-label="Speed" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copy a link to this moment" title="Copy a link to this moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Chapters</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Plugin marketplace (npm)</h1>
+<p>Plugins are distributed as regular npm packages; discovery, installation and
+updates run through the public npm registry — no custom package
+infrastructure is needed. The developer-facing contract (manifest, ctx,
+routes, UI) is <a href="/docs/plugins-api/">plugins-api</a>; this page covers
+distribution and lifecycle.</p>
+<h2 id="package-conventions">Package conventions</h2>
+<ul>
+<li><strong>Naming</strong>: official plugins use the org-controlled npm scope
+<code>@holai-org/plugin-&lt;name&gt;</code>; community plugins use <code>holai-plugin-&lt;name&gt;</code>.
+Both must include <code>&quot;keywords&quot;: [&quot;holai-plugin&quot;]</code> in <code>package.json</code> to be
+discoverable by search.</li>
+<li><strong>Contents</strong>: the package is exactly the plugin folder — <code>manifest.json</code>,
+<code>index.js</code>, optional <code>migrations/</code>, <code>ui/</code>. The npm package <code>version</code> must
+match <code>manifest.json</code> <code>version</code> (enforced during validation). The module
+code never <code>require()</code>s core internals — everything the runtime offers
+comes through the host plugin API <code>ctx</code>
+(<a href="/docs/plugins-api/">plugins-api</a>); own npm dependencies are listed in the
+package <code>package.json</code> and installed with the package.</li>
+<li><strong>Lock</strong>: the <code>plugins-lock</code> row in holai.db records every installed
+package: npm name, resolved version, integrity, file checksums, install
+date, trust level, risk acknowledgment — the plugin equivalent of
+<code>package-lock.json</code>. Rollback reads previous entries from it.</li>
+</ul>
+<h2 id="discovery">Discovery</h2>
+<p>The dashboard queries the npm registry through the core (the browser never
+talks to the internet directly):</p>
+<pre><code class="language-text">Marketplace search box → GET /api/v1/registry/search?q=light
+    → core calls https://registry.npmjs.org/-/v1/search?text=keywords:holai-plugin+light
+    → normalized results
+</code></pre>
+<p>Each result card shows: package name, description, latest version,
+author/publisher, weekly downloads, last publish date, repo link — and a
+<strong>permissions preview</strong> (the scopes the plugin declares), fetched from the
+package metadata before anything is installed.</p>
+<h2 id="install-amp-update-flow">Install &amp; update flow</h2>
+<p>Both install and update reuse the staged lifecycle — npm is just another
+source feeding <code>.staging</code>:</p>
+<ol>
+<li><strong>Fetch</strong> — the core runs <code>npm pack &lt;pkg&gt;@&lt;version&gt;</code> (tarball into
+<code>.staging/</code>, never a global install).</li>
+<li><strong>Verify &amp; validate</strong> — checksum against the lock file / registry
+integrity field, manifest schema check, version sync check.</li>
+<li><strong>Permission prompt</strong> — first install shows the requested scopes for
+admin approval; for updates a <strong>permission diff</strong> is shown if the new
+version requests more scopes.</li>
+<li><strong>Migrate → swap → health check</strong> — identical to a local update; the old
+version lands in <code>.versions/</code>.</li>
+<li><strong>Register</strong> — the tool becomes available to the Agent (filtered by
+role); the lock file is updated.</li>
+</ol>
+<p><strong>Update checks &amp; notifications</strong>: a periodic job (every 6 h; the same data
+on demand via <code>GET /api/v1/plugins/updates</code>) compares locked versions
+against the latest registry versions and publishes an <code>update.available</code>
+event per new version — ONCE per version, so phones and dashboards are
+notified without spam. Nothing auto-installs: the user opens the
+marketplace and clicks <strong>Update</strong> themselves; the staged lifecycle (and
+its scope-approval dialog) runs as usual. Semver policy: <code>PATCH</code>/<code>MINOR</code>
+updates are offered as one-click; <code>MAJOR</code> updates are badged and require
+explicit confirmation.</p>
+<h2 id="plugin-verification-amp-trust">Plugin verification &amp; trust</h2>
+<p>npm is open — anyone can publish a <code>holai-plugin-*</code> package. The home must
+be able to tell controlled distribution from everything else:</p>
+<table>
+<thead>
+<tr>
+<th>level</th>
+<th>meaning</th>
+<th>gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>official</strong></td>
+<td>the package lives in the <strong>org-controlled npm scope</strong> <code>@holai-org/…</code> — only holai-org members with publish rights can put anything there, so the organization controls what is distributed under its name</td>
+<td>normal install (scope-approval dialog as always)</td>
+</tr>
+<tr>
+<td><strong>approved</strong></td>
+<td>a community package the org has reviewed and added to the curated allowlist <code>approved-plugins.json</code> in the <code>holai-org/holai</code> repository (fetched with a 24 h cache; unreachable feed = NOT approved — honest default)</td>
+<td>normal install</td>
+</tr>
+<tr>
+<td><strong>unverified</strong></td>
+<td>everything else</td>
+<td>installing (and the first update) requires an explicit <strong>&quot;install at own risk&quot;</strong> acknowledgment (<code>acknowledgeRisk=true</code>); the acknowledgment is stored in the lock so later updates of the same package do not re-ask, while every update still runs the full staged pipeline with its permission diff</td>
+</tr>
+</tbody></table>
+<p>The dashboard badges every search result and update row accordingly
+(official / approved / unverified), and the unverified flow shows a dialog
+stating exactly why the package is not trusted and what access it would
+gain. Every install/update audit entry records the package&#39;s trust level
+and whether the risk was acknowledged. Verify-level knobs for forks:
+<code>HOLO_OFFICIAL_SCOPE</code>, <code>HOLO_APPROVED_URL</code>.</p>
+<h2 id="versioning-amp-migrations">Versioning &amp; migrations</h2>
+<p>Every <code>manifest.json</code> carries a <code>version</code> field (semver). Plugins own their
+persistent state (config, caches, device maps) in <code>ctx.dataDir</code>; format
+changes across versions ship as numbered <code>migrations/</code> scripts with
+<code>up(state)</code> / <code>down(state)</code>:</p>
+<pre><code class="language-javascript">// migrations/002_add_schedules.js
+module.exports = {
+  up(state)   { state.schedules = []; return state; },
+  down(state) { delete state.schedules; return state; }
+};
+</code></pre>
+<ul>
+<li>The Plugin Manager tracks applied migration numbers in
+<code>.plugin-state.json</code> and runs only the pending ones, in order, before
+activation.</li>
+<li>If a migration fails, the update aborts, <code>down</code> is applied to
+already-migrated steps, and the previous plugin version stays active —
+the smart home never ends up with a half-migrated plugin.</li>
+<li><code>down</code> migrations make rollback safe even after data changes.</li>
+</ul>
+<h3 id="signed-swap-lifecycle-staged-never-in-place">Signed swap lifecycle (staged, never in-place)</h3>
+<ol>
+<li><strong>Stage</strong> — the new version is downloaded/unpacked into
+<code>plugins/.staging/&lt;name&gt;/</code> while the old version keeps running.</li>
+<li><strong>Validate</strong> — manifest schema check; static permission diff: if the new
+version requests <em>more</em> scopes than before, the update requires explicit
+admin approval (permission escalation is never silent).</li>
+<li><strong>Migrate</strong> — pending migrations run against a backup of the plugin state.</li>
+<li><strong>Swap</strong> — atomic rename: current folder →
+<code>plugins/.versions/&lt;name&gt;/&lt;old-version&gt;/</code>, staging → active. The Plugin
+Manager hot-reloads the instance and re-registers the tool schema without
+a server restart.</li>
+<li><strong>Health check</strong> — an optional <code>health()</code> hook in <code>index.js</code> is called;
+if it fails within N seconds, automatic rollback to the previous version.</li>
+</ol>
+<pre><code class="language-text">staging → validate → migrate → atomic swap → health check
+              ↓ (any failure)              ↓ (unhealthy)
+              ←←←←←←← rollback ←←←←←←←←←←←←
+</code></pre>
+<h2 id="local-patches-beat-npm-packages-developer-flow">Local patches beat npm packages (developer flow)</h2>
+<p>Two things must work AT THE SAME TIME in one instance: <strong>developing</strong> (a
+plugin author writes/tests directly in the <code>plugins/</code> folder and publishes
+that exact folder to npm when ready) and <strong>patching</strong> (an admin manually
+edits a packaged plugin to fix a bug before the maintainer ships it).</p>
+<p>Therefore: <strong>the plugin folder on disk has higher priority than any npm
+package.</strong> Marketplace mechanics record the checksums of every file the
+PACKAGE owns (<code>manifest.json</code>, <code>index.js</code>, <code>package.json</code>, <code>migrations/*</code>)
+in <code>plugins.lock.json</code> at install/update time:</p>
+<ul>
+<li>a &quot;check updates / apply-update&quot; runs a patch check first; when the active
+files no longer match the lock checksums the update is refused (HTTP 409,
+naming the changed files) — the user&#39;s patch is never silently lost;</li>
+<li>overwriting on purpose is an explicit admin decision: repeat the call with
+<code>force: true</code> (published as a <code>patch.discard</code> event);</li>
+<li>a folder that never came from npm has no lock checksums and is never
+affected at all.</li>
+</ul>
+<p>That is why local development and npm-published distribution coexist:
+develop in <code>plugins/</code>, publish to npm, keep patching locally — updates
+never lose your work silently.</p>
+<h2 id="the-plugin-selection-survives-restarts">The plugin selection survives restarts</h2>
+<p>Enabled/disabled is part of the installation, not of a process lifetime:
+the PluginManager keeps it in the db store (&quot;missing entry = enabled&quot;),
+written by the enable/disable routes. Restarts, container rebuilds and the
+installer&#39;s repair mode therefore preserve which plugins the home actually
+uses; the fresh-install default follows the installer — it enables only the
+chosen plugins, everything else stays disabled (explicit <code>false</code> entries).</p>
+<h2 id="optional-cli-headless-servers">Optional CLI (headless servers)</h2>
+<p>Talks to the same API with an admin token (format sketch):</p>
+<pre><code class="language-text">holai plugin list --outdated
+holai plugin install @holai/plugin-light
+holai plugin update --all
+holai plugin rollback manage_light
+</code></pre>
+<h2 id="dashboard-screen">Dashboard screen</h2>
+<p>The <strong>Marketplace</strong> screen has two tabs:</p>
+<ul>
+<li><strong>Browse</strong> — search box + result cards; &quot;Installed&quot; badge on present
+packages; install opens a dialog with the permissions preview and target
+version.</li>
+<li><strong>Updates</strong> — pending updates with old → new version, changelog link, and
+permission diff; one-click for <code>PATCH</code>/<code>MINOR</code>, confirmation dialog for
+<code>MAJOR</code>. Shows each update&#39;s stage (migrate → swap → health check) as a
+progress bar, same as the Plugins screen.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Last updated: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/docs/plugins-api/" data-astro-cid-hcr6y5nv>← Developing holai plugins (API cont</a> <a class="btn btn-mint" href="/docs/plugins/backup/" data-astro-cid-hcr6y5nv>backup — disaster-recovery zip &amp; r →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

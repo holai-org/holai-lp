@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Aan de slag — holai docs</title><meta name="description" content="Eén script installeert een volledig draaiende instance op elk OS. Het doet daarna dienst als manager en doctor (./setup.sh / ./setup.ps1, modi hieronder)."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Aan de slag — holai docs"><meta property="og:description" content="Eén script installeert een volledig draaiende instance op elk OS. Het doet daarna dienst als manager en doctor (./setup.sh / ./setup.ps1, modi hieronder)."><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/getting-started/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/getting-started/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/getting-started/"><link rel="alternate" hreflang="ru" href="/ru/docs/getting-started/"><link rel="alternate" hreflang="es" href="/es/docs/getting-started/"><link rel="alternate" hreflang="de" href="/de/docs/getting-started/"><link rel="alternate" hreflang="pl" href="/pl/docs/getting-started/"><link rel="alternate" hreflang="fr" href="/fr/docs/getting-started/"><link rel="alternate" hreflang="nl" href="/nl/docs/getting-started/"><link rel="alternate" hreflang="x-default" href="/docs/getting-started/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/getting-started/#doc","name":"Aan de slag","url":"https://holai.org/nl/docs/getting-started/","description":"Eén script installeert een volledig draaiende instance op elk OS. Het doet daarna dienst als manager en doctor (./setup.sh / ./setup.ps1, modi hieronder).","inLanguage":"nl","dateModified":"2026-11-07","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/getting-started/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Aan de slag","item":"https://holai.org/nl/docs/getting-started/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/getting-started/#audio","name":"Luister naar deze pagina — Aan de slag","description":"Eén script installeert een volledig draaiende instance op elk OS. Het doet daarna dienst als manager en doctor (./setup.sh / ./setup.ps1, modi hieronder).","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/getting-started.webm","duration":"PT503S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/getting-started/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Aan de slag" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/getting-started/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/getting-started/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/getting-started/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/getting-started/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/getting-started/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/getting-started/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/getting-started/" data-astro-cid-hcr6y5nv>Aan de slag</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/getting-started.webm" data-manifest="/audio/nl/docs/getting-started.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Aan de slag&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Snelle installatie&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Voice-modellen&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Installatie-modi&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Hardware-auto-tuning (GPU / edge NPU / modelgrootte)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Notities bij de eerste start&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Configuratie (.env naast docker-compose.yml)&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Waar staat mijn data?&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Aan de slag</h1>
+<p>Eén script installeert een volledig draaiende instance op elk OS. Het doet
+daarna dienst als manager en doctor (<code>./setup.sh</code> / <code>./setup.ps1</code>, modi
+hieronder).</p>
+<h2 id="snelle-installatie">Snelle installatie</h2>
+<pre><code class="language-sh"># Linux / macOS — one entry point
+bash &lt;(curl -fsSL https://raw.githubusercontent.com/holai-org/holai/main/setup.sh)
+# — or after cloning: ./setup.sh
+</code></pre>
+<pre><code class="language-powershell"># Windows
+iwr https://raw.githubusercontent.com/holai-org/holai/main/setup.ps1 -OutFile setup.ps1; ./setup.ps1
+</code></pre>
+<p>Het script vraagt:</p>
+<ol>
+<li><strong>Source</strong> — kloont de holai-repository in de gekozen directory wanneer
+los draaiend (git; valt terug op een GitHub-zipball zonder git).</li>
+<li><strong>Docker</strong> — controleert de engine; wanneer ontbrekend biedt het aan om
+die direct vanuit het script te installeren (Linux: package manager van
+de distro of get.docker.com; macOS/Windows: Docker Desktop via
+brew/winget of de downloadpagina, daarna wachten).</li>
+<li><strong>Voice-modellen</strong> — welke Piper-voices de instance moet hebben
+(multi-select uit een genummerde presetlijst; standaard Engels) →
+<code>PIPER_VOICES</code> in <code>.env</code>.</li>
+<li><strong>Spraakherkenning</strong> — de modelgrootte van faster-whisper (tiny tot
+medium) → <code>WHISPER_MODEL</code>.</li>
+<li><strong>Kant-en-klare plugins</strong> — standaard allemaal uitgeschakeld; het script
+zet uiteen wat geïnstalleerd kan worden in een vaste volgorde
+(1 esphome, 2 google_docs, 3 cameras) en schakelt de gekozen in
+(sequentie-selectie zoals <code>1 2</code>).</li>
+<li><strong>ESPHome-compileren</strong> — wordt alleen gevraagd wanneer esphome is
+gekozen; standaard is de web-UI (flashen via web.esphome.io, er wordt
+niets extra gedownload), de lokale compileservice (~+2 GB, compose
+<code>flash</code>-profiel) moet expliciet worden aangezet. Wanneer cameras is
+gekozen wordt het <code>cameras</code>-profiel op dezelfde manier aangeboden.</li>
+<li><strong>Admin-wachtwoord</strong> — genereer een sterk (standaard), behoud
+<code>admin/admin</code>, of typ er zelf een.</li>
+</ol>
+<p>Vervolgens schrijft het <code>.env</code> (<code>JWT_SECRET</code> willekeurig, <code>PORT</code>,
+<code>PIPER_VOICES</code>, <code>WHISPER_MODEL</code>), voert het <code>docker compose up -d --build</code>
+uit (+ gekozen profiles), wacht tot de core antwoordt, past de
+plugin-selectie en het wachtwoord toe en print tot slot — en opent — de
+admin-URI <code>http://localhost:&lt;port&gt;/admin</code>.</p>
+<h2 id="voice-modellen">Voice-modellen</h2>
+<p>Gekozen voices worden automatisch gedownload bij de eerste start van het
+TTS-container (persistenteren in <code>ai-models/piper/</code>). Extra voices worden
+handmatig gedownload van <a href="https://huggingface.co/rhasspy/piper-voices">https://huggingface.co/rhasspy/piper-voices</a> —
+plaats voor een voice BEIDE bestanden, <code>&lt;voice&gt;.onnx</code> en
+<code>&lt;voice&gt;.onnx.json</code>, in <code>ai-models/piper/</code>. De bestandsnaam zonder de
+<code>.onnx</code>-extensie is een <code>PIPER_VOICES</code>-item in <code>.env</code>
+(kommagescheiden bij meerdere; de eerste is de default-voice van de
+instance).</p>
+<h2 id="installatie-modi">Installatie-modi</h2>
+<p>Het script beslist zelf wat te doen (of accepteert de modus als argument:
+<code>setup | manage | doctor</code>).</p>
+<ul>
+<li><strong>Niet geïnstalleerd</strong> → <code>setup</code> (de vraagronde hierboven). Daarna
+verwijst het overzicht naar hetzelfde script voor beheer en
+gezondheidscontrole.</li>
+<li><strong>Instance gedetecteerd</strong> (een repo-<code>.env</code> of een draaiende
+core-container) → menu: <code>manage</code> of <code>doctor</code>.<ul>
+<li><code>manage</code> — op dit moment één functie: een nieuw voice-model downloaden.
+De gekozen voices worden toegevoegd aan <code>PIPER_VOICES</code> in <code>.env</code>, de
+TTS-container wordt gerecreëerd (downloadt ontbrekende voices bij de
+start) en het script wacht tot elk bestand in <code>ai-models/piper/</code>
+verschijnt. Handmatige model-toevoeging (huggingface-bestanden →
+zelfde dir) blijft altijd mogelijk.</li>
+<li><code>doctor</code> — PASS/WARN/FAIL-tabel: docker-engine, aanwezige bronnen,
+sanity van <code>.env</code> (<code>JWT_SECRET</code> ver verwijderd van de compose-default,
+<code>PIPER_VOICES</code> / <code>WHISPER_MODEL</code> gezet), aanwezigheid per voice-bestand
+in <code>ai-models/piper/</code>, draaiende core/stt/tts-containers, optionele
+esphome/cameras-worker-profielen, en het HTTP-antwoord van de core.
+Eindigt met een exitcode ongelijk nul bij FAILs, zodat CI/supervisors
+erop kunnen intekenen.</li>
+</ul>
+</li>
+</ul>
+<h2 id="hardware-auto-tuning-gpu-edge-npu-modelgrootte">Hardware-auto-tuning (GPU / edge NPU / modelgrootte)</h2>
+<p>Het installatieprogramma herkent de machine tijdens <code>setup</code> en stemt de
+spraakstack af:</p>
+<ul>
+<li><strong>GPU-detectie</strong> — <code>nvidia-smi</code> aanwezig (Windows/Linux) → de CUDA
+Speaches-image wordt gebruikt (<code>STT_IMAGE=…:latest-cuda</code> in <code>.env</code>) en de
+optionele <code>docker-compose.gpu.yml</code>-override (GPU-reserveringen voor stt,
+ollama, cameras-worker) wordt via <code>COMPOSE_FILE=…</code> in <code>.env</code> toegevoegd.
+Docker Desktop stelt de <code>nvidia</code>-runtime standaard beschikbaar; Linux
+heeft de NVIDIA Container Toolkit nodig. Piper TTS blijft op CPU — het
+is audio-DSP-grootte, GPU voegt niets toe.</li>
+<li><strong>Whisper-model naar hardware</strong> (het installatieprogramma toont een
+suggestie + default): GPU VRAM ≥ 10 GB → <code>large-v3</code>; GPU VRAM ≥ 4 GB →
+<code>medium</code>; CPU met ≥ 8 GB RAM → <code>small</code>; ≥ 4 GB RAM → <code>base</code>; anders
+<code>tiny</code>. De antwoordtaal wordt niet beïnvloed (zie
+<a href="/nl/docs/agent-and-language/">agent-and-language</a> — medium en groter houden
+de multilinguale nauwkeurigheid vast).</li>
+<li><strong>Edge-apparaten</strong> — een optionele Google Coral USB-TPU (cameras YOLO)
+wordt op Linux via USB-id herkend en als hint aangeboden
+(<code>CAMERAS_MODEL=…_edgetpu.tflite</code> + het <code>devices:</code>-blok in de
+compose-camera-service); de gebruiker installeert het expliciet. Het
+GPU-bestand zet zelf nooit edge-apparaten aan.</li>
+<li><strong>doctor</strong> controleert de combinatie: een <code>cuda</code>-STT-image zonder de
+<code>nvidia</code>-docker-runtime is een WARN met een eenregelige fix (zet
+<code>STT_IMAGE</code> terug op <code>latest-cpu</code>).</li>
+<li>Het installatieprogramma op dezelfde instance opnieuw draaien verandert
+deze instellingen alleen wanneer de modus het expliciet zegt (repair mag
+een mismatch voorstellen om te herstellen, setup-vragen herschrijven
+gekozen waarden nooit in stilte).</li>
+</ul>
+<p>Verificatie van een draaiende installatie: open
+<code>http://localhost:8080/admin</code> (standaard <code>admin</code>/<code>admin</code> — verander het!)
+en controleer de Overview-healthkaarten. Zie ook <a href="/nl/docs/dashboard/">dashboard</a>.</p>
+<h2 id="notities-bij-de-eerste-start">Notities bij de eerste start</h2>
+<ul>
+<li>Docker downloadt de basis-images en bouwt de core (een paar minuten).</li>
+<li>Het eerste <strong>voice-verzoek</strong> triggert een eenmalige STT-model-download
+(~500 MB in een Docker-volume) — de eerste transcriptie is traag, latere
+zijn snel.</li>
+<li>Voices worden gedownload naar <code>./ai-models/piper/</code> (gepersisteerd op de
+host).</li>
+<li>Verander het admin-wachtwoord direct (Users-scherm) en zet een echte
+<code>JWT_SECRET</code> — de defaults bestaan alleen voor een snelle eerste blik.</li>
+</ul>
+<h2 id="configuratie-env-naast-docker-compose-yml">Configuratie (<code>.env</code> naast <code>docker-compose.yml</code>)</h2>
+<pre><code class="language-dotenv">JWT_SECRET=long-random-string-of-your-choosing   # default: dev value — CHANGE FOR REAL USE
+PIPER_VOICES=en_US-lessac-medium de_DE-thorsten-medium   # space-separated; first = default
+</code></pre>
+<p>Er bestaat ook een voorgedefinieerde dev-variant:
+<code>docker compose --env-file .env.dev up -d --build</code>.</p>
+<p>Nuttige env-variabelen, verder af te tunen via <code>docker-compose.yml</code>-mappings:</p>
+<table>
+<thead>
+<tr>
+<th>Variabele</th>
+<th>Betekenis / default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STT_URL</code> / <code>TTS_URL</code> / <code>TTS_TTS_PATH</code></td>
+<td>waar de core de spraakcontainers vindt</td>
+</tr>
+<tr>
+<td><code>STT_MODEL</code></td>
+<td>faster-whisper-model-id (<code>Systran/faster-whisper-small</code>)</td>
+</tr>
+<tr>
+<td><code>STT_DETECT_LANGUAGE</code></td>
+<td><code>false</code> schakelt het per-opname auto-detecteren van de taal uit</td>
+</tr>
+<tr>
+<td><code>NPM_REGISTRY</code></td>
+<td>npm-registry-mirror voor de marketplace</td>
+</tr>
+<tr>
+<td><code>TOOL_TIMEOUT_MS</code></td>
+<td>timeout van de tool-uitvoering</td>
+</tr>
+<tr>
+<td><code>ESPHOME_CMD</code></td>
+<td>commando van een lokaal geïnstalleerde esphome CLI (of start het <code>flash</code>-profiel — <a href="/nl/docs/plugins/esphome/">plugins/esphome</a>)</td>
+</tr>
+</tbody></table>
+<h2 id="waar-staat-mijn-data">Waar staat mijn data?</h2>
+<table>
+<thead>
+<tr>
+<th>Path / volume</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Docker volume <code>core-data</code> (<code>/app/data</code>)</td>
+<td>antwoordaudio, data-dirs per plugin</td>
+</tr>
+<tr>
+<td>SQLite <code>holai.db</code> (data dir / <code>DB_PATH</code>)</td>
+<td>gebruikers, instellingen, env-variabelen, plugin enable/disable + lock, audit log, huisidentiteit</td>
+</tr>
+<tr>
+<td><code>./server/plugins/</code> (host bind)</td>
+<td>geïnstalleerde + marketplace-plugins, <code>.versions/</code></td>
+</tr>
+<tr>
+<td><code>./ai-models/piper/</code> (host)</td>
+<td>Piper-voicemodellen (zie <code>PIPER_VOICES</code>)</td>
+</tr>
+<tr>
+<td>Docker volume <code>stt-cache</code></td>
+<td>gedownload whisper-model</td>
+</tr>
+</tbody></table>
+<p>Maak een backup van <code>core-data</code> + <code>./server/plugins/</code> en je kunt de
+installatie overal verplaatsen. Het toestandsmodel zelf is beschreven in
+<a href="/nl/docs/architecture/">architecture</a>.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/" data-astro-cid-hcr6y5nv>← holai-documentatie</a> <a class="btn btn-mint" href="/nl/docs/architecture/" data-astro-cid-hcr6y5nv>Architectuur →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

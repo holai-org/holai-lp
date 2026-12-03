@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="fr" data-astro-cid-yutlswhv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>holai vs Home Assistant : la maison connectée locale sans code (2026) — holai</title><meta name="description" content="holai vs Home Assistant en honnêteté : installation, YAML, voix IA locale, appareils, accès distant, matériel, prix. Plus simple pour les non-techniciens."><link rel="canonical" href="https://holai.org/fr/vs/home-assistant/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="https://holai.org/vs/home-assistant/"><link rel="alternate" hreflang="ru" href="https://holai.org/ru/vs/home-assistant/"><link rel="alternate" hreflang="es" href="https://holai.org/es/vs/home-assistant/"><link rel="alternate" hreflang="de" href="https://holai.org/de/vs/home-assistant/"><link rel="alternate" hreflang="pl" href="https://holai.org/pl/vs/home-assistant/"><link rel="alternate" hreflang="fr" href="https://holai.org/fr/vs/home-assistant/"><link rel="alternate" hreflang="nl" href="https://holai.org/nl/vs/home-assistant/"><link rel="alternate" hreflang="x-default" href="https://holai.org/vs/home-assistant/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:title" content="holai vs Home Assistant : la maison connectée locale sans code (2026) — holai"><meta property="og:description" content="holai vs Home Assistant en honnêteté : installation, YAML, voix IA locale, appareils, accès distant, matériel, prix. Plus simple pour les non-techniciens."><meta property="og:type" content="article"><meta property="og:url" content="https://holai.org/fr/vs/home-assistant/"><meta property="og:site_name" content="holai"><meta property="og:locale" content="fr_FR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle alternative à Home Assistant est plus simple ?","acceptedAnswer":{"@type":"Answer","text":"holai. Il s’installe avec une commande et se configure entièrement dans un tableau de bord intégré — sans YAML, sans add-ons, sans maintenance des mises à jour. Appareils, scénarios, caméras et un assistant vocal IA local fonctionnent immédiatement, gratuitement et open source."}},{"@type":"Question","name":"Quel hub domotique fonctionne en local sans coder ?","acceptedAnswer":{"@type":"Answer","text":"holai exécute tout sur votre propre matériel — l’IA (Ollama), la reconnaissance vocale, les automatisations et les tableaux de bord — sans une ligne de code. Les appareils Tuya Wi-Fi, les cartes ESPHome et les caméras RTSP sont pris en charge nativement."}},{"@type":"Question","name":"holai exige-t-il un Raspberry Pi ?","acceptedAnswer":{"@type":"Answer","text":"Non. holai tourne sur n’importe quel mini-PC ou serveur maison, ce qui est même mieux pour l’IA locale : le modèle de langage et la reconnaissance vocale veulent plus de CPU et de RAM qu’un Pi. Une machine x86 sert toute la maison."}},{"@type":"Question","name":"holai est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui — open source, sans abonnement, et l’accès distant via le holai hub est inclus. Pas de fonctionnalités derrière un abonnement payant comme chez d’autres hubs."}},{"@type":"Question","name":"Puis-je transférer mes appareils de Home Assistant vers holai ?","acceptedAnswer":{"@type":"Answer","text":"Les appareils Tuya/Smart Life se lient via une connexion QR, les cartes ESPHome se connectent directement, les caméras RTSP s’ajoutent par URL. Les automatisations Home Assistant se recréent en scénarios sans code. Voir le guide de migration."}},{"@type":"Question","name":"holai prend-il en charge Zigbee ou Matter ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore nativement — ils arrivent en plugins. Aujourd’hui holai se concentre sur Tuya Wi-Fi, ESPHome et les caméras RTSP ; le support Zigbee, Z-Wave, Matter et MQTT en plugins arrive bientôt. La liste des intégrations à jour est dans la documentation."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"holai","applicationCategory":"HomeAutomationApplication","operatingSystem":"Linux (self-hosted)","url":"https://holai.org/","description":"holai est un système de maison intelligente avec IA locale, gratuit et open source. Ollama, Obsidian, Tuya et Music Assistant tournent sur votre propre mini-PC — une commande d'installation, zéro compte cloud, sans abonnement.","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"holai","url":"https://holai.org/"}}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.site-header[data-astro-cid-nen7h5rs] {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0d0f12d1;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs] {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo[data-astro-cid-nen7h5rs] {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 1px 6px #00000059;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:hover, .hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:focus-visible {
+  color: var(--mint);
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-lang-current[data-astro-cid-nen7h5rs] {
+  color: var(--mint);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .hdr-langs[data-astro-cid-nen7h5rs] {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .hdr-nav[data-astro-cid-nen7h5rs] {
+    gap: 12px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/VsPage.BFhfcq62.css"><style>.final[data-astro-cid-ooukawm3] {
+  text-align: center;
+  padding: 96px 0 40px;
+}
+
+.final-text[data-astro-cid-ooukawm3] {
+  max-width: 52ch;
+  margin: 16px auto 30px;
+}
+
+.copyfield[data-astro-cid-ooukawm3] {
+  margin-inline: auto;
+}
+
+.os-switch[data-astro-cid-ooukawm3] {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: #ffffff05;
+}
+
+.os-btn[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.os-btn[data-astro-cid-ooukawm3]:hover {
+  color: var(--text);
+}
+
+.os-btn[data-astro-cid-ooukawm3].active {
+  color: #041410;
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.copy-status[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--amber);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.repo[data-astro-cid-ooukawm3] {
+  margin: 44px auto 0;
+  padding: 22px;
+  max-width: 460px;
+  display: grid;
+  gap: 16px;
+}
+
+.repo-meta[data-astro-cid-ooukawm3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.repo-name[data-astro-cid-ooukawm3] {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo[data-astro-cid-ooukawm3] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.repo-stars[data-astro-cid-ooukawm3] {
+  color: var(--amber);
+}
+
+.repo-actions[data-astro-cid-ooukawm3] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.repo-actions[data-astro-cid-ooukawm3] .btn[data-astro-cid-ooukawm3] {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.client-soon[data-astro-cid-ooukawm3] {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot-links[data-astro-cid-ooukawm3] {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3] {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:hover, .foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:focus-visible {
+  color: var(--mint);
+}
+
+.copyright[data-astro-cid-ooukawm3] {
+  margin-top: 18px;
+  font-size: 13px;
+}
+</style></head> <body data-astro-cid-yutlswhv> <header class="site-header" data-astro-cid-nen7h5rs> <div class="container header-inner" data-astro-cid-nen7h5rs> <a class="hdr-brand" href="/fr/" aria-label="holai — home" data-astro-cid-nen7h5rs><img src="/logo.webp" alt="" width="24" height="24" class="brand-logo" data-astro-cid-nen7h5rs> holai</a> <nav class="hdr-nav" aria-label="Primary" data-astro-cid-nen7h5rs> <a href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-nen7h5rs>Voir la documentation</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Parcourir le code source de holai sur GitHub" data-astro-cid-nen7h5rs>GitHub ↗</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Rejoignez la communauté holai sur Discord" data-astro-cid-nen7h5rs>Discord ↗</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Ouvrir les Discussions GitHub de holai" data-astro-cid-nen7h5rs>Discussions ↗</a> <span class="hdr-langs" role="navigation" aria-label="Languages" data-astro-cid-nen7h5rs> <a href="/" hreflang="en" data-astro-cid-nen7h5rs>en</a><a href="/ru/" hreflang="ru" data-astro-cid-nen7h5rs>ru</a><a href="/es/" hreflang="es" data-astro-cid-nen7h5rs>es</a><a href="/de/" hreflang="de" data-astro-cid-nen7h5rs>de</a><a href="/pl/" hreflang="pl" data-astro-cid-nen7h5rs>pl</a><strong class="hdr-lang-current" data-astro-cid-nen7h5rs>fr</strong><a href="/nl/" hreflang="nl" data-astro-cid-nen7h5rs>nl</a> </span> </nav> </div> </header> <main data-astro-cid-yutlswhv> <section class="vs" data-astro-cid-yutlswhv> <div class="container vs-inner" data-astro-cid-yutlswhv> <p class="mono-eyebrow" data-astro-cid-yutlswhv>// HOME ASSISTANT ALTERNATIVE</p> <h1 class="vs-title" data-astro-cid-yutlswhv>holai vs Home Assistant</h1> <p class="vs-pos" data-astro-cid-yutlswhv>Home Assistant est une plateforme DIY puissante que l’on assemble avec des fichiers YAML, des intégrations et des add-ons communautaires. holai est une maison connectée locale clé en main : une commande d’installation donne un hub prêt avec un assistant vocal IA local (Ollama), un client mobile et un tableau de bord parental. Sans YAML, sans boutique d’add-ons, sans maintenance des mises à jour. holai est pensé pour les propriétaires non techniciens et les installateurs professionnels ; Home Assistant, pour les bricoleurs.</p> <div class="vs-table-wrap glass" data-astro-cid-yutlswhv> <table class="vs-table" data-astro-cid-yutlswhv> <thead data-astro-cid-yutlswhv> <tr data-astro-cid-yutlswhv><th data-astro-cid-yutlswhv>Critère</th><th data-astro-cid-yutlswhv>Home Assistant</th><th class="vs-col-holai" data-astro-cid-yutlswhv>holai</th></tr> </thead> <tbody data-astro-cid-yutlswhv> <tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Installation</th> <td data-astro-cid-yutlswhv>Flash d’une image ou installation manuelle, puis assistant</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Une commande : curl …/install/bash | bash</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Configuration</th> <td data-astro-cid-yutlswhv>YAML plus interface ; les automatisations finissent souvent écrites à la main</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Zéro code : scénarios et permissions dans le tableau de bord intégré</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Assistant vocal</th> <td data-astro-cid-yutlswhv>Projets séparés (Assistant, Piper, …), assemblés soi-même</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Intégré : Ollama + voix locale, mot d’activation, historique vocal sur votre hub</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Appareils</th> <td data-astro-cid-yutlswhv>2000+ intégrations dont Zigbee, Z-Wave, Matter, Thread</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Sélection assumée : Tuya Wi-Fi, ESPHome, caméras RTSP, Music Assistant ; Zigbee, Z-Wave, Matter et MQTT en plugins — bientôt</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Accès distant</th> <td data-astro-cid-yutlswhv>Abonnement Nabu Casa, ou redirection de ports / VPN manuels</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Inclus via le holai hub — tunnel sortant uniquement, sans ports ouverts, gratuit</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Enfants et permissions</th> <td data-astro-cid-yutlswhv>Limité (par présence), pas de modèle de consentement</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Permissions par utilisateur, rôles enfants, consentement parental, journal d’audit</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Fonctionne sur</th> <td data-astro-cid-yutlswhv>Raspberry Pi, mini-PC, NAS, VM</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>N’importe quel mini-PC ou serveur maison (l’IA locale veut du CPU/RAM)</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Prix</th> <td data-astro-cid-yutlswhv>Gratuit ; l’accès distant Nabu Casa est payant</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Gratuit, open source ; hub et accès distant inclus</td> </tr><tr data-astro-cid-yutlswhv> <th scope="row" data-astro-cid-yutlswhv>Idéal pour</th> <td data-astro-cid-yutlswhv>Ceux qui aiment configurer</td> <td class="vs-col-holai" data-astro-cid-yutlswhv>Ceux qui veulent que ça marche tout seul</td> </tr> </tbody> </table> </div> <div class="vs-calc glass" id="calc" data-astro-cid-yutlswhv> <h2 data-astro-cid-yutlswhv>Switch &amp; save : estimez votre temps d’installation</h2> <p class="muted" data-astro-cid-yutlswhv>Choisissez ce que vous avez déjà et voyez la différence approximative entre assembler Home Assistant soi-même et laisser holai le faire. Des estimations, pas des benchmarks — chaque maison est différente.</p> <div class="calc-inputs" data-astro-cid-yutlswhv> <label class="calc-num" data-astro-cid-yutlswhv> <span data-astro-cid-yutlswhv>Appareils à migrer</span> <input type="number" min="5" max="200" value="40" data-calc-devices data-astro-cid-yutlswhv> </label> <div class="calc-checks" data-astro-cid-yutlswhv> <label data-astro-cid-yutlswhv><input type="checkbox" checked data-calc-tuya data-astro-cid-yutlswhv> Appareils Tuya / Smart Life Wi-Fi</label> <label data-astro-cid-yutlswhv><input type="checkbox" data-calc-esphome data-astro-cid-yutlswhv> Cartes ESPHome</label> <label data-astro-cid-yutlswhv><input type="checkbox" data-calc-cams data-astro-cid-yutlswhv> Caméras RTSP</label> </div> </div> <div class="calc-out" data-astro-cid-yutlswhv> <div class="calc-col" data-astro-cid-yutlswhv> <div class="calc-badge" data-astro-cid-yutlswhv>Home Assistant DIY</div> <div class="calc-time" data-out-ha data-astro-cid-yutlswhv>≈ première soirée + un week-end</div> <p class="calc-note muted" data-out-ha-note data-astro-cid-yutlswhv>Installation + OS + intégrations par groupe d’appareils + automatisations YAML + tableaux de bord + accès distant + maintenance des mises à jour.</p> </div> <div class="calc-col calc-col-win" data-astro-cid-yutlswhv> <div class="calc-badge" data-astro-cid-yutlswhv>holai</div> <div class="calc-time" data-out-holai data-astro-cid-yutlswhv>≈ une pause café</div> <p class="calc-note muted" data-out-holai-note data-astro-cid-yutlswhv>5–10 min d’installation + connexion QR au compte Tuya + ajout des caméras + choix d’une voix — tableau de bord, scénarios et permissions déjà prêts.</p> </div> </div> <p class="calc-disclaimer muted" data-astro-cid-yutlswhv>Estimation approximative pour des foyers typiques. Home Assistant devient rapide quand on le connaît bien — le temps part en apprentissage et en maintenance.</p> </div> <h2 class="vs-h2" id="faq" data-astro-cid-yutlswhv>FAQ</h2> <div class="vs-faq" data-astro-cid-yutlswhv> <div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>Quelle alternative à Home Assistant est plus simple ?</h3> <p data-astro-cid-yutlswhv>holai. Il s’installe avec une commande et se configure entièrement dans un tableau de bord intégré — sans YAML, sans add-ons, sans maintenance des mises à jour. Appareils, scénarios, caméras et un assistant vocal IA local fonctionnent immédiatement, gratuitement et open source.</p> </div><div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>Quel hub domotique fonctionne en local sans coder ?</h3> <p data-astro-cid-yutlswhv>holai exécute tout sur votre propre matériel — l’IA (Ollama), la reconnaissance vocale, les automatisations et les tableaux de bord — sans une ligne de code. Les appareils Tuya Wi-Fi, les cartes ESPHome et les caméras RTSP sont pris en charge nativement.</p> </div><div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>holai exige-t-il un Raspberry Pi ?</h3> <p data-astro-cid-yutlswhv>Non. holai tourne sur n’importe quel mini-PC ou serveur maison, ce qui est même mieux pour l’IA locale : le modèle de langage et la reconnaissance vocale veulent plus de CPU et de RAM qu’un Pi. Une machine x86 sert toute la maison.</p> </div><div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>holai est-il vraiment gratuit ?</h3> <p data-astro-cid-yutlswhv>Oui — open source, sans abonnement, et l’accès distant via le holai hub est inclus. Pas de fonctionnalités derrière un abonnement payant comme chez d’autres hubs.</p> </div><div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>Puis-je transférer mes appareils de Home Assistant vers holai ?</h3> <p data-astro-cid-yutlswhv>Les appareils Tuya/Smart Life se lient via une connexion QR, les cartes ESPHome se connectent directement, les caméras RTSP s’ajoutent par URL. Les automatisations Home Assistant se recréent en scénarios sans code. Voir le guide de migration.</p> </div><div class="vs-qa glass" data-astro-cid-yutlswhv> <h3 data-astro-cid-yutlswhv>holai prend-il en charge Zigbee ou Matter ?</h3> <p data-astro-cid-yutlswhv>Pas encore nativement — ils arrivent en plugins. Aujourd’hui holai se concentre sur Tuya Wi-Fi, ESPHome et les caméras RTSP ; le support Zigbee, Z-Wave, Matter et MQTT en plugins arrive bientôt. La liste des intégrations à jour est dans la documentation.</p> </div> </div> <div class="vs-cta" data-astro-cid-yutlswhv> <a class="btn btn-mint" href="https://holai.org/" data-astro-cid-yutlswhv>Voir la comparaison</a> </div> <p class="cross-row mono" data-astro-cid-yutlswhv> <a href="/fr/migrate-from-home-assistant/" data-astro-cid-yutlswhv>Prêt à basculer ? Ouvrez le guide de migration →</a> <a href="/fr/alternatives/" data-astro-cid-yutlswhv>Vous comparez d’autres options ? Voir le panorama 2026 des alternatives →</a> </p> </div> </section> <footer class="final" id="cta" data-astro-cid-ooukawm3> <div class="container final-inner" data-astro-cid-ooukawm3> <h2 class="h2" data-astro-cid-ooukawm3>Reprenez le contrôle de votre maison connectée</h2> <p class="muted final-text" data-astro-cid-ooukawm3>Déployez holai tout de suite : une commande d&#39;installation, zéro compte cloud — et vos données restent à la maison.</p> <div class="os-switch os-switch-bottom" role="group" aria-label="Terminal" data-astro-cid-ooukawm3> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ooukawm3>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ooukawm3>PowerShell</button> </div> <div class="copyfield" id="copyfield-bottom" data-astro-cid-ooukawm3> <span class="dollar" id="os-prompt-bottom" aria-hidden="true" data-astro-cid-ooukawm3>$</span> <code id="install-cmd-bottom" data-astro-cid-ooukawm3>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn-bottom" type="button" aria-label="Copier la commande d'installation de holai dans le presse-papiers" data-label="Copier" data-copied="Copié !" data-copied-status="Copié ! Collez la commande dans votre terminal pour déployer holai." data-astro-cid-ooukawm3> Copier </button> </div> <p class="copy-status" id="copy-status-bottom" role="status" data-astro-cid-ooukawm3></p> <div class="repo glass" data-astro-cid-ooukawm3> <div class="repo-meta" data-astro-cid-ooukawm3> <span class="repo-name" data-astro-cid-ooukawm3><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-ooukawm3> holai-org/holai</span> <span class="repo-stars" id="stars-count" data-stars-label="étoiles" data-astro-cid-ooukawm3>1 étoiles</span> </div> <div class="repo-actions" data-astro-cid-ooukawm3> <a class="btn btn-mint" href="https://github.com/holai-org/holai/stargazers" target="_blank" rel="noopener" aria-label="Mettre une étoile au dépôt holai sur GitHub" data-astro-cid-ooukawm3> Mettez-nous une étoile sur GitHub ⭐ </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/fork" target="_blank" rel="noopener" aria-label="Forker le dépôt holai sur GitHub" data-astro-cid-ooukawm3> Fork </a> <a class="btn btn-ghost" href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3> Voir la documentation </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Télécharger l’app holai pour Android (.apk) depuis les GitHub Releases" data-astro-cid-ooukawm3> APK Android ⤓ </a> <a class="btn btn-ghost" href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Ouvrir le client web holai (PWA) sur client.holai.org" data-astro-cid-ooukawm3> Client web ↗ </a> </div> <p class="client-soon" data-astro-cid-ooukawm3>Google Play et F-Droid — bientôt</p> </div> <nav class="foot-links" aria-label="Footer" data-astro-cid-ooukawm3> <a href="/fr/vs/home-assistant/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>holai vs Home Assistant</a> <a href="/fr/alternatives/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Alternatives</a> <a href="/fr/migrate-from-home-assistant/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Migrate from Home Assistant</a> <a href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Docs</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Parcourir le code source de holai sur GitHub" data-astro-cid-ooukawm3>GitHub</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Rejoignez la communauté holai sur Discord" data-astro-cid-ooukawm3>Discord</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Ouvrir les Discussions GitHub de holai" data-astro-cid-ooukawm3>Discussions</a> <a href="/fr/privacy/" aria-label="Lire la politique de confidentialité de holai" data-astro-cid-ooukawm3>Privacy Policy</a> </nav> <p class="muted copyright" data-astro-cid-ooukawm3>© 2026 holai. Vos données restent à la maison. Mis à jour : novembre 2026.</p> </div> </footer><script type="module" src="/_astro/FooterCTA.astro_astro_type_script_index_0_lang.YuWduXP6.js"></script> </main><script type="module" src="/_astro/VsPage.astro_astro_type_script_index_0_lang.DWUeT2l8.js"></script> </body> </html>

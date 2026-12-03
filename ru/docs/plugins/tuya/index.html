@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>tuya — умные устройства экосистемы Tuya — holai docs</title><meta name="description" content="Готовый плагин, который подключает устройства экосистемы Tuya (приложения Tuya Smart / Smart Life: свет, розетки, выключатели, шторы/жалюзи, вентиляторы, кондиционеры, замки, сирен"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="tuya — умные устройства экосистемы Tuya — holai docs"><meta property="og:description" content="Готовый плагин, который подключает устройства экосистемы Tuya (приложения Tuya Smart / Smart Life: свет, розетки, выключатели, шторы/жалюзи, вентиляторы, кондиционеры, замки, сирен"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/plugins/tuya/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/plugins/tuya/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/tuya/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/tuya/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/tuya/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/tuya/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/tuya/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/tuya/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/tuya/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/tuya/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/plugins/tuya/#doc","name":"tuya — умные устройства экосистемы Tuya","url":"https://holai.org/ru/docs/plugins/tuya/","description":"Готовый плагин, который подключает устройства экосистемы Tuya (приложения Tuya Smart / Smart Life: свет, розетки, выключатели, шторы/жалюзи, вентиляторы, кондиционеры, замки, сирен","inLanguage":"ru","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/plugins/tuya/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/ru/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"tuya — умные устройства экосистемы Tuya","item":"https://holai.org/ru/docs/plugins/tuya/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/plugins/tuya/#audio","name":"Слушайте страницу — tuya — умные устройства экосистемы Tuya","description":"Готовый плагин, который подключает устройства экосистемы Tuya (приложения Tuya Smart / Smart Life: свет, розетки, выключатели, шторы/жалюзи, вентиляторы, кондиционеры, замки, сирен","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/plugins/tuya.webm","duration":"PT1293S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/plugins/tuya/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="tuya — умные устройства экосистемы Tuya" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/tuya/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/plugins/tuya/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/tuya/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/tuya/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/tuya/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/tuya/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/plugins/tuya/" data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/plugins/tuya.webm" data-manifest="/audio/ru/docs/plugins/tuya.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;tuya — умные устройства экосистемы Tuya&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Аккаунт уровня дома&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Два способа входа&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Локальный режим (в стиле tinytuya)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Как это работает&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Установка&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Страница админа (/pui/tuya)&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;История и графики&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Тул tuya&quot;},{&quot;id&quot;:&quot;c10&quot;,&quot;label&quot;:&quot;Тестирование&quot;},{&quot;id&quot;:&quot;c11&quot;,&quot;label&quot;:&quot;Устранение неполадок&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>tuya — умные устройства экосистемы Tuya</h1>
+<p>Готовый плагин, который подключает <strong>устройства экосистемы Tuya</strong>
+(приложения Tuya Smart / Smart Life: свет, розетки, выключатели,
+шторы/жалюзи, вентиляторы, кондиционеры, замки, сирены, очистители
+воздуха …) к holai: «облако Tuya IoT» — это мозги, а плагин говорит по
+обоим каналам Tuya — подписанный OpenAPI (учётные данные проекта) и
+sharing-канал привязки приложения (QR-привязка через приложение
+Tuya). В комплекте маппер DP-кодов, кеш устройств, ссылки на
+сценарии (scene links) и опрашиватель статуса.</p>
+<h2 id="аккаунт-уровня-дома">Аккаунт уровня дома</h2>
+<p>Это <strong>интеграция уровня дома</strong>: после привязки
+один аккаунт приложения Tuya привязан, и каждое устройство этого
+аккаунта видно любому, кто проходит ролевой/scope-гейт тула.
+Персонального слоя идентичности нет — аккаунт приложения владеет
+всем домом.</p>
+<h2 id="два-способа-входа">Два способа входа</h2>
+<ul>
+<li><strong>Привязка приложения по QR</strong> — введите <strong>user code</strong> своего приложения Tuya Smart /
+Smart Life (в приложении: <strong>Я</strong> → шестерёнка → <strong>Аккаунт и
+безопасность</strong> → <strong>User Code</strong>, в самом низу), нажмите <em>Generate
+QR</em> и отсканируйте код приложением (<strong>+</strong> → <strong>Сканировать</strong>). За
+этим стоит общий канал логина Tuya (клиент <code>HA_3y9q4ak7g4ephrvke</code>,
+схема <code>haauthorize</code>, переопределяемый через env-переменные
+<code>TUYA_QR_CLIENT_ID</code> / <code>TUYA_QR_SCHEMA</code>): скан возвращает uid,
+эндпоинт и набор sharing-токенов, а дальше плагин говорит через
+«sharing transport»
+Tuya (зашифрованные AES-GCM payload&#39;ы с HMAC-подписью заголовков) —
+IoT-проект на iot.tuya.com вообще не нужен.</li>
+<li><strong>Учётные данные проекта</strong> — access id + secret из собственного
+облачного проекта плюс uid привязанного аккаунта приложения
+(классический путь ниже). Один из поводов предпочесть: полный сырой
+доступ к DP может отличаться между каналами, и только учётные
+данные проекта работают вместе с вашими собственными API-ключами.</li>
+</ul>
+<p>Активный режим показан на странице плагина
+(<code>{mode: &#39;qr&#39; | &#39;project&#39;}</code>); отвязка QR возвращает учётные данные
+проекта как путь данных. Устройства с поддержкой LAN-управления
+дополнительно можно переключить на <strong>прямое управление по локальной
+сети</strong> (см. «Локальный режим» ниже), чтобы они работали без интернета.</p>
+<h2 id="локальный-режим-в-стиле-tinytuya">Локальный режим (в стиле tinytuya)</h2>
+<p>Устройства с поддержкой <strong>LAN-управления</strong> можно вести <strong>напрямую по
+локальной сети</strong> — тот же подход, что в tinytuya/tuya-local: TCP-порт
+6668, AES-ECB (протокол 3.1–3.4) или AES-GCM (3.5) с <code>local_key</code>
+устройства, 3-шаговое согласование сессионного ключа для 3.4/3.5 и
+целостность CRC32/HMAC/GCM по версии протокола. Что нужно каждому
+устройству:</p>
+<ul>
+<li><strong><code>local_key</code></strong> — приходит из облачного списка устройств (режим
+проекта его содержит; QR-sharing-канал обычно нет, так что локальный
+режим — фича учётных данных проекта, если ключ не был сохранён ранее).</li>
+<li><strong>Устройство в той же сети, что и сервер</strong>, и <strong>включённое
+LAN-управление</strong> в приложении Tuya (настройки устройства → «Обновление
+устройства» / LAN-управление). Протокол 3.5 с его рукопожатием
+поддерживается; батарейные Zigbee-датчики за хабом — нет.</li>
+<li><strong>Какие устройства подходят</strong> — каталог
+<a href="https://github.com/make-all/tuya-local/blob/main/DEVICES.md">make-all/tuya-local <code>DEVICES.md</code></a>
+(~1500 моделей: обогреватели, кондиционеры, термостаты, вентиляторы,
+очистители, бытовая техника, счётчики/автоматы, розетки, настенные
+выключатели, освещение, шторы, пылесосы, замки, сирены, звонки,
+сигнализация, клапаны …) — ориентир; holai решает <strong>по каждому
+устройству</strong> реальной пробой (dry run), так что работает всё, что
+отвечает по LAN, со списком или без.</li>
+</ul>
+<p>Поток по устройству на странице плагина (dry run → переключение,
+полностью обратимо):</p>
+<ol>
+<li><strong>Сканировать сеть</strong> — UDP-броадкасты (6666/6667) плюс TCP-обход
+локальной /24 по порту 6668; обход — то, что работает из Docker-моста
+(броадкасты из LAN туда не долетают). Кандидаты — из облачного списка
+устройств; найденные IP и версия протокола сохраняются.</li>
+<li><strong>Проверить (dry run)</strong> — читает статус устройства по LAN сохранённым
+<code>local_key</code> и строит <strong>DP-карту</strong> (облачный DP-код → локальный
+числовой dp id) из облачных спецификаций (<code>v1.1 …/specifications</code>
+содержит <code>dp_id</code>); если их нет — точное совпадение значений между
+облачным статусом и живым локальным статусом разрешает однозначные
+коды (многорозеточные полосы с равными значениями могут остаться
+только облачными).</li>
+<li><strong>Перевести на LAN / Вернуть в облако</strong> — переключатель. Включение
+сперва перепроверяет устройство; дальше устройство получает зелёный
+чип <strong>LAN</strong>, и весь его трафик управления/статуса/значений/истории
+идёт сначала по LAN с автоматическим откатом в облако при любой
+сетевой ошибке. <strong>Забыть</strong> удаляет сохранённую конфигурацию.</li>
+</ol>
+<p>Доступность: кеш устройств сохраняется при недоступном облаке, так что
+устройства в LAN-режиме остаются управляемыми, а их статус/история
+продолжают писаться <strong>без интернета</strong>; для голосового ассистента всё
+(включая переключение и гейт согласия на управление) не меняется —
+<code>control</code> просто отвечает быстрее и работает офлайн.</p>
+<p>Маршруты (admin): <code>GET /local</code> (состояние по устройствам + найденные
+подсети), <code>POST /local/scan</code> (<code>{subnet?}</code> — по умолчанию переменная
+окружения <code>LAN_SUBNET</code>, иначе своя /24),
+<code>POST /local/test</code> (<code>{id, ip?}</code> — dry run), <code>PUT /local/:id</code>
+(<code>{enabled}</code>), <code>DELETE /local/:id</code>.</p>
+<h2 id="как-это-работает">Как это работает</h2>
+<ul>
+<li>Учётные данные: <code>accessId</code>/<code>accessSecret</code>/<code>uid</code>/<code>region</code> (режим
+проекта) живут в <code>ctx.sqlStore</code>, env-переменные <code>TUYA_ACCESS_ID</code>,
+<code>TUYA_ACCESS_SECRET</code>, <code>TUYA_USER_ID</code>, <code>TUYA_REGION</code> работают как
+дефолты (стор побеждает); <code>TUYA_BASE_URL</code> и <code>TUYA_QR_BASE</code>
+переопределяют эндпоинты (используются офлайн-тестом).</li>
+<li>Токены: <code>GET /v1.0/token?grant_type=1</code>, обновление через
+<code>grant_type=3</code> + refresh-токен до истечения, повторный запрос при
+облачной 401. Подпись запросов следует правилам OpenAPI: HMAC-SHA256
+над <code>client_id + access_token + t</code> (+ MD5 от JSON-тела для POST/PUT).</li>
+<li>Фоновый цикл: каждые 60 секунд обновляет токен и кеш устройств;
+всё, что поменял сам holai, публикует событие <code>tuya.device</code> в шину
+событий.</li>
+<li>Данные устройств: в режиме проекта <code>GET /v1.0/users/{uid}/devices</code>;
+в режиме QR — пути sharing-SDK (<code>/v1.0/m/life/users/homes</code> →
+<code>/v1.0/m/life/ha/home/devices</code>, спецификации
+<code>/v1.1/m/life/:id/specifications</code> по каждому устройству подгружаются
+лениво — для управления). Оба кешируются (статус сплющен до
+DP-кодов); управление постит замапленные DP-команды
+(<code>/v1.0/devices/:id/commands</code> / <code>/v1.1/m/thing/:id/commands</code>).</li>
+<li>Сценарии: <code>GET /v1.0/homes/{home_id}/scenes</code> дома (первый дом
+аккаунта, если <code>homeId</code> не настроен в UI) с <code>POST .../trigger</code>.</li>
+</ul>
+<h2 id="установка">Установка</h2>
+<ol>
+<li><strong>Установите плагин</strong> (локальная папка <code>server/plugins/tuya/</code>;
+перезапустите ядро, чтобы лоадер его подхватил).</li>
+<li><strong>Предпочтительно, QR</strong>: на странице плагина введите <strong>user code</strong>
+приложения (см. «Два способа входа») → <em>Generate QR</em> → скан
+приложением → страница переключается в состояние «привязано»,
+список и управление становятся живыми. Скан-токен живёт ~24 ч и
+обновляется плагином автоматически.</li>
+<li>Альтернатива, <strong>учётные данные проекта</strong>: зарегистрируйтесь на
+<a href="https://iot.tuya.com">iot.tuya.com</a> (бесплатного тарифа хватает
+для личных домов), создайте <strong>Cloud project</strong> (любое имя,
+индустрия «Smart Home»), запишите <strong>Client ID</strong> и <strong>Client
+secret</strong>; в проекте откройте <em>Devices → Linked Tuya-App Accounts</em>
+и привяжите аккаунт вашего приложения «Tuya Smart»/«Smart Life»
+(отсканируйте сгенерированный QR вашим приложением или скопируйте
+значение <strong>Member/uid</strong>); заполните панель учётных данных и
+нажмите <strong>Test</strong>.</li>
+<li>Без какой-либо привязки всё деградирует к конкретным подсказкам с
+точным отсутствующим шагом, вместо отказа.</li>
+</ol>
+<h2 id="страница-админа-pui-tuya">Страница админа (<code>#/pui/tuya</code>)</h2>
+<ul>
+<li><strong>Привязка приложения по QR</strong> (главная панель) — ввод user code,
+<em>Generate QR</em> рисует код <code>tuyaSmart--qrLogin</code>, автоматический
+поллинг переключается на «привязано как …», как только приложение
+подтвердит; <em>Unlink</em> истекает sharing-терминал и возвращает режим
+проекта.</li>
+<li><strong>Учётные данные (админ)</strong> — свёрнута по умолчанию для
+QR-first-сценария (эксперты разворачивают её): client id, client
+secret (write-only, хранится замаскированным), uid, выбор региона +
+опциональный кастомный эндпоинт + предпочитаемый дом; <strong>Test</strong>
+проверяет путь подписи/токена и считает доступные устройства.
+Инсталляция, работающая только в режим проекта, разворачивает
+панель автоматически.</li>
+<li><strong>Устройства</strong> — сетка карточек (поле фильтра по комнатам +
+переключатель «показывать офлайн»): настоящий вкл/выкл-переключатель
+для каждого включаемого устройства (<code>switch_led</code>/<code>switch_1..6</code>/
+<code>power</code>), слайдеры яркости и положения шторы, кнопки открыть/закрыть
+и заблокировать/разблокировать, кнопки скорости вентилятора,
+температурные шаги ±1°, живые показания датчиков (температура,
+влажность, мощность, напряжение, батарея, …) строками карточки,
+просмотр сырых DP по устройству и глобальное обновление;
+автообновление каждые 15 с.
+Коды DP отображаются с понятными подписями (переключатель,
+яркость, цветовая температура, счётчики энергии, калибровочные
+коэффициенты, датчики окружения …) по стандартным наборам кодов
+DP от Tuya; коды без сопоставления остаются сырыми.
+Клик по имени карточки переименовывает
+устройство инлайн (✓ сохраняет локальный псевдоним, ✕/Esc
+отменяет; пустой ввод сбрасывает на собственное имя приложения) —
+по псевдониму матчат голосовой ассистент и поиск. Иконка графика
+карточки открывает <strong>график истории</strong> (см. ниже).
+Устройства с конфигурацией локального режима показывают на карточке
+чип <strong>LAN</strong> (зелёный = LAN-режим активен), открывающий модал
+локального режима: dry run (опционально с вручную введённым IP),
+«Перевести на LAN» / «Вернуть в облако», «Забыть». Под сеткой
+устройств лежит панель <strong>Локальный режим</strong> (только админ) с кнопкой
+«Сканировать сеть» и полем подсети.</li>
+</ul>
+<h2 id="история-и-графики">История и графики</h2>
+<p>Каждые <strong>5 минут</strong> плагин сэмплирует свежие числовые значения DP
+каждого онлайн-устройства (как в режиме проекта, так и в QR) в центральную
+db — одна строка store плагина на устройство и день, подрезается после
+<strong>370 дней</strong> (год графиков). Туда же падают DPs калибровочного типа
+(<code>voltage_coe</code>, <code>electric_coe</code>, <code>power_coe</code>, <code>electricity_coe</code> —
+собственные константы счётчиков, удобны, чтобы трактовать сырые
+показания, например, умного автоматического выключателя 63 A).</p>
+<p>Иконка графика каждой карточки открывает модал для этого устройства:</p>
+<ul>
+<li><strong>Точка данных</strong> — любой числовой DP, который репортило устройство
+(<code>power</code>, <code>add_ele</code>, коэффициенты, …; <code>power</code> — дефолтный выбор).</li>
+<li><strong>Предзаданные периоды</strong> — 7 дней / прошлый месяц / 3 месяца /
+6 месяцев / прошлый год, либо <strong>кастомный</strong> диапазон дат.</li>
+<li><strong>Интервал</strong> — авто (от 15 мин до 1 дня в зависимости от охвата)
+или фиксированные 5 / 15 / 30 / 60 минут, 1 день, 1 месяц.</li>
+<li>График рисует усреднённый ряд плюс <strong>пунктирную кумулятивную
+линию</strong>: для DPs типа <code>power</code> он интегрирует бакеты в энергию
+(<code>kWh</code>, показан как итог за период), для накапливающих счётчиков
+(<code>add_ele</code>, …) он отсекает сбросы счётчика и суммирует дельты,
+для простых датчиков показывает бегущую сумму. Min/avg/max периода
+стоят в строке заголовка.</li>
+</ul>
+<p>Маршрут истории:
+<code>GET /device/:id/history?from=&amp;to=&amp;bucket=&amp;code=</code> возвращает
+<code>{code, kind (power|counter|sensor), series, cumulative, total, min, avg, max, bucketMs, sampleCount, codes}</code> — <code>empty: true</code> с известными
+<code>codes</code>, пока за окно ничего не упало (например, сразу после установки
+плагина: сэмплер наполняет начиная с этого момента).</p>
+<ul>
+<li><strong>Сценарии</strong> — ссылки на сценарии (scene links) настроенного дома с
+кнопкой запуска.</li>
+</ul>
+<h2 id="тул-tuya">Тул <code>tuya</code></h2>
+<p><code>POST /api/v1/tools/tuya</code> (роли <code>user+</code>; scopes <code>devices:tuya:read</code> /
+<code>devices:tuya:write</code>; гости тула не касаются — как и в других
+device-scope&#39;ах holai, kid-токенам нужен scope-грант админа):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>args</th>
+<th>что</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devices</code></td>
+<td>опционально <code>query</code></td>
+<td>список устройств с типом, онлайн-статусом и сплющенным статусом (фильтруется по имени, если задан <code>query</code>)</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>device</code>, опционально <code>reading</code> (<code>temperature</code>/<code>humidity</code>/<code>voltage</code>/<code>current</code>/<code>power</code>/<code>energy</code>/<code>illuminance</code>/<code>battery</code>), <code>dpCode</code></td>
+<td>прочитать сенсорные значения одного устройства и ответить простыми словами — вопросы в стиле «какая температура на кухне?»: ассистент сматчит имя устройства (комнаты), показания проговариваются в реальных единицах (°C/%RH, V/A/W; масштабированные сенсорные int-ы уже сконвертированы). <code>power</code> отвечает потреблением прямо сейчас (Вт, масштабируется по спецификации устройства); <code>energy</code> отвечает накопленным показанием счётчика (сырое — для перевода в kWh нужны собственные коэффициенты калибровки <code>_coe</code> устройства); когда одно из двух семейств отсутствует, тул отвечает по другому с честной формулировкой вместо выдумывания единицы</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td><code>device</code>, <code>command</code>, опционально <code>value</code>, <code>outlet</code> (мульти-розеточные удлинители 1–6)</td>
+<td>переключить устройство по (нечётко-сматченному) имени: <code>on</code>, <code>off</code>, <code>toggle</code>, <code>brightness</code> (0–100), <code>color_temp</code> (0–100), <code>color</code> (<code>&quot;h,s,v&quot;</code>), <code>position</code> (0–100, шторы), <code>speed</code> (вентилятор: <code>low</code>/<code>medium</code>/<code>high</code>), <code>temp</code> (°C, кондиционер), <code>mode</code> (режим кондиционера/вентилятора), <code>lock</code>/<code>unlock</code>, <code>open</code>/<code>close</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>device</code></td>
+<td>полная деталь устройства, вкл. сырой список DP-код/значение</td>
+</tr>
+<tr>
+<td><code>scenes</code></td>
+<td>—</td>
+<td>ссылки на сценарии дома (имя + включённость)</td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td><code>sceneId</code></td>
+<td>запустить ссылку сценария</td>
+</tr>
+<tr>
+<td><code>dp</code></td>
+<td><code>device</code>, <code>dpCode</code>, <code>dpValue</code></td>
+<td>сырая запись DP-кода для несмапленных устройств (только админ)</td>
+</tr>
+</tbody></table>
+<p>Типичный флоу агента: <code>devices {query:&quot;bedroom&quot;}</code> → <code>control {device:&quot;bedroom light&quot;, command:&quot;off&quot;}</code>. Неоднозначные имена
+возвращают ближайшие имена устройств в ошибке, чтобы голосовой
+follow-up-вопрос работал.
+Для сенсорных вопросов флоу — просто <code>value {device:&quot;kitchen&quot;}</code> — текст
+ответа и есть то, что проговаривает ассистент; Ollama-провайдер отвечает
+на это тем же one-tool-решением, что и остальные провайдеры, а
+keyword-матчер автоматически фолбэчится на <code>value</code>, когда имя устройства
+есть без явного экшена.</p>
+<p>Устройства без распознанного набора DP всё равно числятся (тип
+<code>other</code>) — <code>status</code> показывает их сырые коды для экшена <code>dp</code>.</p>
+<h2 id="маршруты-бэкенд-страницы-плагина">Маршруты (бэкенд страницы плагина)</h2>
+<table>
+<thead>
+<tr>
+<th>Метод/Путь</th>
+<th>Роль</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/v1/plugins/tuya/config</code></td>
+<td>admin</td>
+<td>замаскированные учётные данные + резолвнутый эндпоинт/дом</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/tuya/config</code></td>
+<td>admin</td>
+<td>сохранить <code>{accessId, accessSecret, uid, region, baseUrl?, homeId?}</code> — пустой <code>accessSecret</code> сохраняет прежний</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/tuya/config</code></td>
+<td>admin</td>
+<td>удалить сохранённые учётные данные</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/qr-link</code></td>
+<td>admin</td>
+<td><code>{userCode}</code> → создать отложенную QR-привязку (токен канала логина)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/qr-svg</code></td>
+<td>admin</td>
+<td>отложенный QR в виде SVG (<code>tuyaSmart--qrLogin?token=…</code>)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/qr-status</code></td>
+<td>admin</td>
+<td>опрашивать отложенную привязку; когда приложение отсканирует её, сохраняет info sharing-токенов и репортит <code>bound</code></td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/tuya/qr-link</code></td>
+<td>admin</td>
+<td>истекает sharing-терминал и отвязывает</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/test</code></td>
+<td>admin</td>
+<td>реальная auth + проба списка устройств (считает устройства, репортит ошибки)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/devices</code></td>
+<td>user</td>
+<td>свежий список устройств со сплющенным статусом</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/device/:id</code></td>
+<td>user</td>
+<td>деталь вкл. сырые DP-коды</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/device/:id/history</code></td>
+<td>user</td>
+<td>ряд для графика: <code>from</code>/<code>to</code>/<code>bucket</code>/<code>code</code>, агрегированный + кумулятивный + итог за период</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/control</code></td>
+<td>user</td>
+<td>смапленное управление <code>{device, command, value?, outlet?}</code> (тот же путь, что используют быстрые кнопки)</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/tuya/device/:id/name</code></td>
+<td>user</td>
+<td>сохранить/удалить локальный алиас устройства (<code>{name}</code>; пусто = вернуть собственное имя из приложения)</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/refresh</code></td>
+<td>user</td>
+<td>сбросить кеш и перезалить</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/device/:id/commands</code></td>
+<td>admin</td>
+<td>сырые DP-команды <code>[{code,value}]</code></td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/scenes</code></td>
+<td>user</td>
+<td>сценарии дома</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/scene/:id/trigger</code></td>
+<td>user</td>
+<td>запустить сценарий (публикует <code>tuya.scene</code>)</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/plugins/tuya/local</code></td>
+<td>admin</td>
+<td>состояние локального режима по устройствам + найденные подсети</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/local/scan</code></td>
+<td>admin</td>
+<td>найти устройства в LAN (<code>{subnet?}</code>) — UDP-броадкаст + TCP-обход /24</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/plugins/tuya/local/test</code></td>
+<td>admin</td>
+<td>dry run <code>{id, ip?}</code> — проба устройства по LAN и построение DP-карты</td>
+</tr>
+<tr>
+<td><code>PUT /api/v1/plugins/tuya/local/:id</code></td>
+<td>admin</td>
+<td>переключатель <code>{enabled}</code> (перепроверяет перед включением)</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/plugins/tuya/local/:id</code></td>
+<td>admin</td>
+<td>забыть сохранённую локальную конфигурацию</td>
+</tr>
+</tbody></table>
+<h2 id="тестирование">Тестирование</h2>
+<p><code>server/tests/tuya.js</code> полностью офлайн прогоняется против
+<strong>фальшивого Tuya OpenAPI</strong> и <strong>фальшивого sharing-канала</strong>
+(<code>node tests/tuya.js</code>): 67 проверок — верифицирует подпись запросов
+на обоих транспортах (фальшивки пересчитывают каждый HMAC/X-sign и
+AES-GCM-конверт), пути истечения/обновления токена, кеш устройств,
+маппинг команд для света/выключателей/штор/вентиляторов, нечёткое
+сматчивание имён с подсказками ближайших совпадений,
+список/запуск сценариев, конфиг-маршруты (замаскированный секрет,
+write-only), QR-флоу привязки end to end и role-gating.
+<code>TUYA_BASE_URL</code> + <code>TUYA_QR_BASE</code> направляют плагин на фальшивки.</p>
+<p><code>server/tests/tuya-local.js</code> (<code>node tests/tuya-local.js</code>) покрывает
+локальный LAN-режим против <strong>мок-устройств, говорящих по реальному
+проводу</strong> (3.3, 3.4 с рукопожатием сессионного ключа, 3.5 с GCM и
+device22-переопределение «data unvalid»): кодековые round-trip&#39;ы,
+расшифровка броадкастов обнаружения (все три формата), DP-маппинг
+(спека <code>dp_id</code> и value-match фолбэк), автодетект протокола
+(<code>probeVersion</code> включая отказ по неверному ключу) и плагин-флоу end to
+end — dry-run-тест, включение, LAN-first управление (без облачного
+вызова), чтение статуса, облачный фолбэк при пропаже устройства из LAN,
+выключение и забывание.</p>
+<h2 id="устранение-неполадок">Устранение неполадок</h2>
+<ul>
+<li><strong><code>token failed (status 100/...)</code></strong> — неверная пара access
+id/secret или проект так и не был активирован; статус-код —
+собственный код Tuya.</li>
+<li><strong>&quot;QR code not scanned yet&quot;</strong> — QR не отсканирован вовремя.
+Сгенерируйте новый; скан должен произойти в течение нескольких
+минут.</li>
+<li><strong><code>nickname/username empty</code> после скана</strong> — аккаунт приложения
+подтвердился, но sharing-канал ответил без профиля пользователя;
+нажмите Unlink и привяжите заново (набор токенов ещё действителен,
+но странице нужен переключатель профиля).</li>
+<li><strong>QR-скан упирается в &quot;device not found&quot;</strong> — user code принадлежал
+другому региону приложения Tuya, чем эндпоинт плагина; исправлять
+на сервере нечего — QR несёт свой собственный канал.</li>
+<li><strong><code>uid ... has no devices</code></strong> — аккаунт приложения не привязан к
+облачному проекту (шаг 3 Установки); привяжите его на IoT-платформе,
+затем обновите.</li>
+<li><strong><code>Tuya request failed (status 1106)</code></strong> — uid принадлежит другому
+региону приложения, чем настроенный эндпоинт (несовпадение «server
+near Europe / China mainland»).</li>
+<li><strong>Устройство ничего не делает</strong> — оно онлайн, но его DP-коды не
+распознаны (тип <code>other</code>); откройте <code>status</code> и используйте <code>dp</code> с
+точным кодом/значением для категорийных гаждетов, либо проверьте
+категорию устройства в платформе Tuya.</li>
+<li><strong>Hero-устройства с DP обратного отсчёта/влажности игнорируют
+<code>control</code></strong> — смаплены только основные коды; сырые коды всегда
+работают через <code>dp</code>.</li>
+<li><strong>Сценарии пустые</strong> — у привязанного аккаунта нет дома со ссылками
+на сценарии, либо настроенный <code>homeId</code> указывает не туда.</li>
+<li><strong>Локальный скан ничего не находит</strong> — контейнер сервера ходит в LAN
+через NAT: броадкасты туда не долетают, поэтому скан использует
+TCP-обход настроенной подсети (по умолчанию переменная окружения
+<code>LAN_SUBNET</code>, иначе своя /24 сервера — внутри Docker это мостовая сеть;
+задайте <code>LAN_SUBNET=192.168.1.0/24</code> в compose-окружении или впишите
+домашнюю подсеть в панель). Проверьте также, что устройства онлайн и
+в приложении включено LAN-управление.</li>
+<li><strong>Локальная проверка не проходит для одного устройства</strong> — неверный
+или отсутствующий <code>local_key</code> (перепаринг устройства инвалидирует его:
+перезалейте список устройств), LAN-управление выключено в приложении
+или протокол, которого устройство не говорит.</li>
+<li><strong>Устройство в LAN-режиме перестало отвечать</strong> — holai автоматически
+откатывается в облако для управления и статуса; зелёный чип LAN
+остаётся, но в логе виден откат. Верните устройство в зону Wi-Fi
+или выключите для него LAN-режим.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: ноябрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/plugins/scenarios/" data-astro-cid-hcr6y5nv>← scenarios — автоматизации дома по </a> <span data-astro-cid-hcr6y5nv></span> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

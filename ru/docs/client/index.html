@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Клиент (Flutter-приложение) — holai docs</title><meta name="description" content="client/ — voice-first клиент для ядра holai: телефоны (Android/iOS) и веб. Под-страница о хаб-специфике: hub; REST, который он потребляет, описан в api."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Клиент (Flutter-приложение) — holai docs"><meta property="og:description" content="client/ — voice-first клиент для ядра holai: телефоны (Android/iOS) и веб. Под-страница о хаб-специфике: hub; REST, который он потребляет, описан в api."><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/client/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/client/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/client/"><link rel="alternate" hreflang="ru" href="/ru/docs/client/"><link rel="alternate" hreflang="es" href="/es/docs/client/"><link rel="alternate" hreflang="de" href="/de/docs/client/"><link rel="alternate" hreflang="pl" href="/pl/docs/client/"><link rel="alternate" hreflang="fr" href="/fr/docs/client/"><link rel="alternate" hreflang="nl" href="/nl/docs/client/"><link rel="alternate" hreflang="x-default" href="/docs/client/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/client/#doc","name":"Клиент (Flutter-приложение)","url":"https://holai.org/ru/docs/client/","description":"client/ — voice-first клиент для ядра holai: телефоны (Android/iOS) и веб. Под-страница о хаб-специфике: hub; REST, который он потребляет, описан в api.","inLanguage":"ru","dateModified":"2026-12-03","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/client/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Клиент (Flutter-приложение)","item":"https://holai.org/ru/docs/client/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/client/#audio","name":"Слушайте страницу — Клиент (Flutter-приложение)","description":"client/ — voice-first клиент для ядра holai: телефоны (Android/iOS) и веб. Под-страница о хаб-специфике: hub; REST, который он потребляет, описан в api.","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/client.webm","duration":"PT30S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/client/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Клиент (Flutter-приложение)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/client/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/client/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/client/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/client/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/client/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/client/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/client/" data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/client.webm" data-manifest="/audio/ru/docs/client.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Клиент (Flutter-приложение)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Флоу&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Клиент (Flutter-приложение)</h1>
+<p><code>client/</code> — voice-first клиент для ядра holai: телефоны (Android/iOS) и веб.
+Под-страница о хаб-специфике: <a href="/ru/docs/hub/">hub</a>; REST, который он потребляет,
+описан в <a href="/ru/docs/api/">api</a>.</p>
+<h2 id="флоу">Флоу</h2>
+<p>Setup → логин (или гость) → home. Экран setup пробует сигнатуру ядра holai
+до того, как что-либо объявляет себе holai-бэкендом.</p>
+<h2 id="возможности">Возможности</h2>
+<table>
+<thead>
+<tr>
+<th>Фича</th>
+<th>Где / как</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Вкладка дашборда</td>
+<td>у главного экрана ДВЕ страницы: чат и виджетовый дашборд дома. <strong>Свайп влево</strong> по ленте — или тап по иконке дашборда (первая среди действий в шапке, рядом с иконками поиска/истории) — и страница выезжает с анимацией; на дашборде на ТОМ ЖЕ месте в шапке стоит иконка чата для возврата (смена иконок — кроссфейд). Вкладка загружает сохранённую раскладку пользователя (<code>GET /dashboard/layout</code>) и показывает каждый виджет плагина как его собственную браузерную страницу внутри телефона — тот же HTML виджетов, что встраивает админ-панель, с авторизацией через <code>?token=</code> (ядро принимает его на любом маршруте, как у WebSocket событий) и с сохранёнными настройками плитки в <code>?s=</code>; ядерные виджеты дашборда пропускаются, высоты плиток следуют их пролетам в сетке, потянуть вниз — обновить раскладку. Через удалённый хаб вкладка вместо виджетов показывает честную заметку — браузерные страницы не могут ехать в шифрованных кадрах туннеля. Иконка поиска по ленте появляется только на странице чата. У телефона СВОЙ редактор раскладки (только на клиенте): кнопка настройки открывает плоский список — плитку можно перетаскивать, кнопка размера перебирает пролёты (полширины ⇄ вся ширина, высота 1–3), ✕ убирает; лист добавления возвращает виджеты. Первое открытие принимает серверную раскладку админа, дальше правки живут локально per дом и не трогают раскладку админки.</td>
+</tr>
+<tr>
+<td>Быстрый тур</td>
+<td>при самом первом запуске (один раз на установку) главный экран показывает 10-шаговый обзор: размытый оверлей с вырезом вокруг объясняемого элемента — микрофон (тап / удержание), кнопка диктовки, быстрые команды, лента (долгое нажатие = озвучка), поиск по ленте, история чатов, переключатель дашборда (свайп влево / тап) и настройки; на каждом шаге Назад/Далее/Пропустить, флаг живёт в SharedPreferences (<code>tour_done</code>), поэтому переустановка или очистка данных проиграет тур заново</td>
+</tr>
+<tr>
+<td>Голосовые команды</td>
+<td>запись → <code>.wav</code> (16 кГц PCM, mono) → <code>POST /voice</code>; аудио-ответ проигрывается автоматически (настройка «всегда включать / заглушить» — заглушённые просто читают)</td>
+</tr>
+<tr>
+<td>Диктовка</td>
+<td>длинная голосовая запись (минуты — часы), которая является ДАННЫМИ, а не командой ИИ: маленькая кнопка-пилюля под микрофоном («Диктовка») открывает выбор цели — <strong>Разговор</strong> (расшифровка + полная запись карточкой в ленте), <strong>Google Docs</strong> (дописывается в документ) или <strong>Obsidian</strong> (дописывается в заметку). Пока идёт запись, работает таймер и ~2-минутные wav-сегменты уходят в <code>POST /dictation</code> в фоне (сервер расшифровывает их, пока вы продолжаете говорить); стоп завершает сеанс, и в ленте появляется карточка диктовки (расшифровка прокручивается внутри карточки, показаны минуты и цель, кнопка воспроизводит полную запись). Долгое нажатие на карточку диктовки намеренно НЕ озвучивает её — 40-минутный текст не материал для TTS. Через хаб-туннель сегменты едут в JSON (<code>audioBase64</code>)</td>
+</tr>
+<tr>
+<td>Чат</td>
+<td><code>POST /chat</code> с текстом; язык конвейера можно поменять голосовой командой «смени язык» («change language»; см. <a href="/ru/docs/agent-and-language/">agent-and-language</a>)</td>
+</tr>
+<tr>
+<td>Вложения чата</td>
+<td>выбор из галереи, фото с камеры, запись видео — отправляются как multipart <code>media</code> с текстом; ядро сохраняет файл в <code>data/media/</code>, и агент видит заметку о вложении</td>
+</tr>
+<tr>
+<td>ИИ-контекст</td>
+<td>каждый открытый чат отправляется как <code>history</code> с <code>POST /chat</code>, так что модели видят недавние реплики диалога, а не только последнее сообщение</td>
+</tr>
+<tr>
+<td>Лента переписки</td>
+<td>главный экран — лента в стиле чата, сгруппированная по датам: команды — пузыри справа, реплики дома — слева, события (например, распознавания камер) — обычные левые пузыри с маленькой подписью «событие», они дописываются в конец ленты, не заменяя ответ. Долгое нажатие на любое сообщение проигрывает его озвучкой; у реплик дома есть и маленькая кнопка воспроизведения. Поиск открывается значком рядом с историей и охватывает всю историю чата: совпадения подсвечиваются в самих сообщениях, лента показывает их по очереди, счётчик показывает n/m, крестик сбрасывает. После последней реплики — зелёная кнопка нового чата; история чатов доступна через значок «назад» рядом с шестерёнкой в шапке</td>
+</tr>
+<tr>
+<td>История чатов (сессии)</td>
+<td>каждое «новый чат» открывает сессию; сессии сохраняются на устройстве отдельно для каждого дома (последние 40 сессий, по 200 строк). Экран истории перечисляет их сворачиваемыми блоками — тап по заголовку сворачивает/разворачивает сообщения внутри; тап по сессии открывает её на главном экране; долгое нажатие (или кнопка корзины) удаляет сессию после модального подтверждения. История привязана к ИДЕНТИЧНОСТИ ДОМА (<code>homeId</code> — его несёт QR-двойник, а LAN-двойник запоминает его из <code>/health</code> ядра), так что LAN- и хаб-профили одного дома видят ОДНУ историю чатов; легаси-сессии с url-ключами единожды мигрируют на ключи homeId</td>
+</tr>
+<tr>
+<td>Журнал аудита (привилегированный)</td>
+<td>для админов (или любой роли с выданной областью <code>audit:read</code>) в шапке появляется значок квитанции → экран аудита: постраничный список (100 на страницу, догрузка при прокрутке) — кто, когда и с каким результатом что запускал; каждая запись разворачивается в пользователя, сохранённые аргументы запроса и ответ. Фильтры: инструмент, пользователь, диапазон дат «с/по» (выбор в календаре) и свободный поиск по сохранённому JSON; подписи интерфейса переведены на все семь языков</td>
+</tr>
+<tr>
+<td>Приоритеты событий</td>
+<td>события дома могут нести приоритет — правила задаются вручную в панели (события случаются только в будущем): <strong>moderate</strong> показывает локальное уведомление на телефоне (человек на камере), <strong>alarm</strong> поднимает важное уведомление И играет встроенную двухтональную сирену на телефоне по кругу — даже когда приложение в фоне — пока пользователь не нажмёт красную полосу «выключить» на главном экране; правило совпадает по типу, источнику и/или фрагменту текста, побеждает первое. Тревога — для опасностей с немедленной реакцией (пожар, газ, вода)</td>
+</tr>
+<tr>
+<td>Диалог разрешения ИИ</td>
+<td>шлюз разрешений ИИ (<a href="/ru/docs/architecture/">architecture</a> «Разрешения ИИ и согласие») приостанавливает управляющий вызов инструмента или вызов внешнего провайдера, пока пользователь не ответит: событие <code>consent.request</code> открывает окно на главном экране — <strong>Разрешить один раз</strong> / <strong>Всегда разрешать</strong> (повышает режим объекта) / <strong>Запретить</strong>; без ответа ~45 с засчитывается как отказ. Запросы принадлежат спрашивающему пользователю; приложение админа видит (и может отвечать) и чужие ожидающие запросы</td>
+</tr>
+<tr>
+<td>Переключение режимов</td>
+<td>дом может существовать и как LAN-профиль, и как хаб-профиль — оба доступны в любой момент из настроек. Когда LAN-транспорт умирает посреди использования (ушли из Wi-Fi, ядро перезагружается), приложение молча переключается на сохранённый хаб-двойник того же дома и однократно повторяет операцию (логин, чат, голос — включая таймауты); возврат на LAN происходит сам: пока дом работает через хаб, приложение тихо проверяет LAN-ядро, и когда оно снова отвечает, молча переключается на него — тот же токен, без действий пользователя. Хаб-близнец не требует QR-скана: пока клиент в LAN и у пользователя права администратора, приложение само берёт код подключения (<code>GET /relay/status</code>) и сохраняет близнеца. Сохранённый токен переживает сетевые сбои (стирается только по 401/403), поэтому переключение плюс одолженный токен возвращают сразу на главный экран. Пока пользователь НЕ авторизован, клиент каждые 5 с проверяет все сохранённые дома в таком порядке: сначала LAN-URI активного дома, затем его хаб-близнец (удалённый доступ), потом остальные сохранённые дома — LAN-профили раньше удалённых; первый ответивший транспорт становится активным (токены переиспользуются, переключение незаметно). Когда не отвечает НИЧЕГО, форма входа заменяется экраном «в дом не попасть» — вход и гостевой режим бессмысленны, пока пути нет; проверка продолжается и возвращает интерфейс на вход/главную автоматически (снова в зоне Wi-Fi, core перезагрузился, хаб поднялся)</td>
+</tr>
+<tr>
+<td>Языки интерфейса</td>
+<td>те же языки, что и в развёртывании (сейчас <code>en de es pl ru fr nl</code>). Язык выбирается в настройках (по умолчанию: локаль системы, если поддерживается)</td>
+</tr>
+<tr>
+<td>Удалённый доступ</td>
+<td>настройки клиента → вставить код <code>holai://connect?…</code> или <strong>Сканировать</strong> (камера телефона через <code>barcode_scan2</code>); код выдаёт экран Remote access админ-дашборда; дальше вызовы едут через хаб-туннель</td>
+</tr>
+<tr>
+<td>Push (удалённо)</td>
+<td>приёмный второй listen-сокет хаба доставляет события <code>chat</code>/<code>media</code>/<code>notify</code>; payload-ы — маленькие указатели, медиа едет по требованию через туннель</td>
+</tr>
+<tr>
+<td>Внешний вид</td>
+<td>цвет дома заливает весь главный экран; текст поверх него автоматически переключается между светлыми и тёмными чернилами (без нечитаемых пар «тёмное на тёмном»). Набор текста открывается <strong>долгим нажатием на микрофон</strong> (та же шторка, что и в потоке вложений)</td>
+</tr>
+<tr>
+<td>Веб-клиент (PWA)</td>
+<td>клиент работает и в браузере — на сайте Pages проекта <a href="https://client.holai.org">client.holai.org</a>: та же настройка, вход/QR-сопряжение, чат, голос (после разрешения на микрофон), панель и настройки; разговоры хранятся в хранилище самого браузера. «Добавить на главный экран» (меню Android / iOS: Safari → «Поделиться») ставит его как приложение — на весь экран, со своей иконкой. Вдали от дома он подключается через хаб удалённого доступа со сквозным шифрованием; обычный HTTP-адрес LAN браузер с HTTPS-страницы отклоняет (mixed content), поэтому дома пользуйтесь приложением или админ-панелью. Пока вкладка открыта, лента показывает все события — но у веб-клиента пока нет локальных уведомлений (и сирены тревоги), а сканирование QR-кода камеры заменено полем вставки</td>
+</tr>
+</tbody></table>
+<p>Публикация: клиент собран для F-Droid — метаданные магазина (fastlane-описания, changelog, значок и скриншоты на всех семи языках) лежат в <code>client/fastlane/metadata/android/</code>, идентификатор пакета — <code>org.holai.client</code>, выпуски помечаются тегом <code>v&lt;версия&gt;</code> в соответствии с версией из pubspec.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: декабрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/hub/" data-astro-cid-hcr6y5nv>← Удалённый доступ через хаб</a> <a class="btn btn-mint" href="/ru/docs/speaker/" data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReS →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

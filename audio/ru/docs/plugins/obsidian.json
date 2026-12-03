@@ -1,0 +1,40 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 473.348,
+  "title": "obsidian — база знаний дома («второй мозг»)",
+  "slug": "plugins/obsidian",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 29.249
+    },
+    {
+      "id": "c3",
+      "start": 84.664
+    },
+    {
+      "id": "c4",
+      "start": 212.137
+    },
+    {
+      "id": "c5",
+      "start": 304.709
+    },
+    {
+      "id": "c6",
+      "start": 346.46
+    },
+    {
+      "id": "c7",
+      "start": 378.578
+    }
+  ]
+}

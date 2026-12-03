@@ -1,0 +1,48 @@
+{
+  "lang": "fr",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 774.595,
+  "title": "Enceinte intelligente — Raspberry Pi + ReSpeaker",
+  "slug": "speaker",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 31.768
+    },
+    {
+      "id": "c3",
+      "start": 165.803
+    },
+    {
+      "id": "c4",
+      "start": 208.449
+    },
+    {
+      "id": "c5",
+      "start": 234.99
+    },
+    {
+      "id": "c6",
+      "start": 252.428
+    },
+    {
+      "id": "c7",
+      "start": 333.905
+    },
+    {
+      "id": "c8",
+      "start": 415.983
+    },
+    {
+      "id": "c9",
+      "start": 597.182
+    }
+  ]
+}

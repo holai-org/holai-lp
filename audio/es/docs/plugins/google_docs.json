@@ -1,0 +1,36 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 291.073,
+  "title": "googledocs — el agente escribe en Google Docs & Sheets",
+  "slug": "plugins/google_docs",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 27.396
+    },
+    {
+      "id": "c3",
+      "start": 107.029
+    },
+    {
+      "id": "c4",
+      "start": 185.028
+    },
+    {
+      "id": "c5",
+      "start": 231.902
+    },
+    {
+      "id": "c6",
+      "start": 270.357
+    }
+  ]
+}

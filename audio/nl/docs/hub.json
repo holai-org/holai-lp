@@ -1,0 +1,40 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 639.519,
+  "title": "Externe toegang via een hub",
+  "slug": "hub",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 19.895
+    },
+    {
+      "id": "c3",
+      "start": 96.144
+    },
+    {
+      "id": "c4",
+      "start": 197.043
+    },
+    {
+      "id": "c5",
+      "start": 286.74
+    },
+    {
+      "id": "c6",
+      "start": 539.385
+    },
+    {
+      "id": "c7",
+      "start": 627.497
+    }
+  ]
+}

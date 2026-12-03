@@ -1,0 +1,40 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 600.235,
+  "title": "Remote access through a hub",
+  "slug": "hub",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 17.665
+    },
+    {
+      "id": "c3",
+      "start": 88.79
+    },
+    {
+      "id": "c4",
+      "start": 183.267
+    },
+    {
+      "id": "c5",
+      "start": 268.035
+    },
+    {
+      "id": "c6",
+      "start": 507.579
+    },
+    {
+      "id": "c7",
+      "start": 588.395
+    }
+  ]
+}

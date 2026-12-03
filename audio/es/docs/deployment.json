@@ -1,0 +1,36 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 506.737,
+  "title": "Despliegue",
+  "slug": "deployment",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 95.714
+    },
+    {
+      "id": "c3",
+      "start": 108.236
+    },
+    {
+      "id": "c4",
+      "start": 188.407
+    },
+    {
+      "id": "c5",
+      "start": 251.525
+    },
+    {
+      "id": "c6",
+      "start": 482.991
+    }
+  ]
+}

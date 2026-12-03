@@ -1,0 +1,36 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 236.498,
+  "title": "API-referentie",
+  "slug": "api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 16.491
+    },
+    {
+      "id": "c3",
+      "start": 55.223
+    },
+    {
+      "id": "c4",
+      "start": 152.088
+    },
+    {
+      "id": "c5",
+      "start": 163.352
+    },
+    {
+      "id": "c6",
+      "start": 212.667
+    }
+  ]
+}

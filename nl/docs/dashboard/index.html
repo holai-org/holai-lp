@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Admin-dashboard — holai docs</title><meta name="description" content="Web-SPA geserveerd door de core op /admin (Vite + Svelte 5 runes + Tailwind v4; de build staat in server/dashboard, de gebouwde bundle zit ingebakken in de core-image). De zichtbaa"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Admin-dashboard — holai docs"><meta property="og:description" content="Web-SPA geserveerd door de core op /admin (Vite + Svelte 5 runes + Tailwind v4; de build staat in server/dashboard, de gebouwde bundle zit ingebakken in de core-image). De zichtbaa"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/dashboard/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/dashboard/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/dashboard/"><link rel="alternate" hreflang="ru" href="/ru/docs/dashboard/"><link rel="alternate" hreflang="es" href="/es/docs/dashboard/"><link rel="alternate" hreflang="de" href="/de/docs/dashboard/"><link rel="alternate" hreflang="pl" href="/pl/docs/dashboard/"><link rel="alternate" hreflang="fr" href="/fr/docs/dashboard/"><link rel="alternate" hreflang="nl" href="/nl/docs/dashboard/"><link rel="alternate" hreflang="x-default" href="/docs/dashboard/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/dashboard/#doc","name":"Admin-dashboard","url":"https://holai.org/nl/docs/dashboard/","description":"Web-SPA geserveerd door de core op /admin (Vite + Svelte 5 runes + Tailwind v4; de build staat in server/dashboard, de gebouwde bundle zit ingebakken in de core-image). De zichtbaa","inLanguage":"nl","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/dashboard/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Admin-dashboard","item":"https://holai.org/nl/docs/dashboard/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/dashboard/#audio","name":"Luister naar deze pagina — Admin-dashboard","description":"Web-SPA geserveerd door de core op /admin (Vite + Svelte 5 runes + Tailwind v4; de build staat in server/dashboard, de gebouwde bundle zit ingebakken in de core-image). De zichtbaa","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/dashboard.webm","duration":"PT662S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/dashboard/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Admin-dashboard" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/dashboard/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/dashboard/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/dashboard/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/dashboard/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/dashboard/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/dashboard/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/dashboard/" data-astro-cid-hcr6y5nv>Admin-dashboard</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/dashboard.webm" data-manifest="/audio/nl/docs/dashboard.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Admin-dashboard&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Dashboard-i18n&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Development-notities&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Admin-dashboard</h1>
+<p>Web-SPA geserveerd door de core op <code>/admin</code> (Vite + Svelte 5 runes +
+Tailwind v4; de build staat in <code>server/dashboard</code>, de gebouwde bundle zit
+ingebakken in de core-image). De zichtbaarheid van schermen hangt af van de
+gebruikersrol — alleen <code>admin</code> ziet de volledige set.</p>
+<pre><code class="language-text">Login
+└── Overview
+    ├── Plugins ── Plugin detail
+    ├── Marketplace (npm)
+    ├── Voice console
+    ├── Users &amp; roles
+    ├── AI provider
+    ├── Env variables
+    ├── Software updates (admin)
+    ├── Remote access
+    └── Audit log
+</code></pre>
+<ol>
+<li><strong>Login</strong> — gebruikersnaam/wachtwoord → JWT; de rol bepaalt zichtbare
+schermen en beschikbare tools.</li>
+<li><strong>Dashboard</strong> — een widgetraster op een indeling van 4 kolommen (2 op
+telefoons, brede widgets passen zich aan de smallere trama aan). Boven
+het raster staat vast een <strong>systeembalk</strong> (pulserende health-punten
+kern / STT / TTS — de puls is puur cosmetisch, de controle zelf loopt
+mee met de 30 s-verversing —, ingeschakelde plugins en de actieve
+AI-provider rechts uitgelijnd zonder punten: tellers, geen live
+statussen). Elk <strong>plugin kan
+widgets aanbieden</strong> (gedeclareerd in zijn manifest — zie
+<a href="/nl/docs/plugins-api/">plugins-api</a>, &quot;Dashboard widgets&quot;): cameras toont de
+laatste bewegingsfoto, Tuya paart snelle apparaatschakelaars met
+<strong>sensorgrafieken</strong> — een 24 u sparkline per meting (temperatuur,
+spanning, stroom, vermogen, energie, luchtvochtigheid, verlichtingssterkte,
+batterij) met de actuele waarde en een ↑/↓-teken tegen het 24 u-gemiddelde
+— en via een runtime-hook een <strong>grafiekkaart per apparaat</strong> (uit de
+kiezer toe te voegen, zelfde grafieken plus een schakelaar), scenarios
+snelstartknoppen, Orbit het huidige weer, backup de leeftijd
+van de laatste backup; de kern levert ook een live
+gebeurtenissentegel. Elke gebruiker legt zijn eigen dashboard vast:
+<strong>Edit layout</strong> activeert de sleepmodus (op pointer events, werkt op
+touch) — een tegel verslepen verplaatst hem in de flow, de
+grootteknop wisselt zijn oppervlak binnen de door de plugin verklaarde
+min/max (1×1, 2×1, 1×2, 2×2 …), ✕ haalt hem weg en toevoegen gaat via
+een kiezer van nog niet geplaatste widgets; Save slaat de indeling per
+gebruiker op, Cancel draait hem terug. Elke tegel heeft ook een
+⚙-knop: alleen op tegels van widgets die instellingen declareren (zie
+<a href="/nl/docs/plugins-api/">plugins-api</a>, &quot;Widget settings&quot;), dan opent een
+modal met zijn eigen opties — het Tuya-overzicht filtert
+alleen-online tegen alle apparaten plus een vinklijst per apparaat, de
+apparaatkaart kiest de grafiekperiode (24 u / 7 d / 30 d) en de
+geplotte parameters. Het Tuya-overzicht is alleen schakelaars en de
+apparaatkaarten alleen grafieken; zijn instellingenkiezer toont alleen
+apparaten met een schakelaar, en het omschakelen vanaf de tegel vraagt
+eerst een ✓/✕-bevestiging (vanzelf geannuleerd na enkele seconden);
+dezelfde widgetsoort kan meerdere
+keren met verschillende instellingen geplaatst worden — twee kaarten
+van één apparaat, een voor temperatuur, een voor luchtvochtigheid.</li>
+<li><strong>Plugins</strong> — tabel (naam, versie, enabled, scopes, <code>minRole</code>) met
+enable/disable, update en rollback. De update-flow toont een
+<strong>permission-diff-dialoog</strong> (&quot;de nieuwe versie vraagt <code>system:exec</code> —
+goedkeuren?&quot;) en een voortgangsbalk voor de fasen migrate → swap →
+health-check.</li>
+<li><strong>Plugin detail</strong> — manifest-viewer, versiegeschiedenis,
+migration-status, audit trails per plugin.</li>
+<li><strong>Marketplace (npm)</strong> — plugins zoeken, installeren en bijwerken uit de
+npm-registry; elke rij draagt zijn trust-badge (officieel = npm-scope van
+de organisatie, goedgekeurd = door de organisatie bekeken lijst,
+ongeverifieerd = expliciete eigen-risico-bevestiging); zie
+<a href="/nl/docs/marketplace/">marketplace</a>.</li>
+<li><strong>Voice console</strong> — opnemen via de browser-microfoon → stuurt <code>.wav</code>
+naar <code>/voice</code>, speelt het TTS-antwoord af; toont transcript + gekozen
+tool + args. Het hoofdscherm voor het debuggen van de tool-matching van
+de agent.</li>
+<li><strong>Users &amp; roles</strong> — huishoudleden, rol-dropdown (admin/user/guest/kid),
+tijdsbeperkingen voor kids, voice-profile-enrollment voor
+sprekerherkenning.</li>
+<li><strong>AI provider</strong> — providerwissel (mock / lokale Ollama / Llama.cpp /
+OpenAI / Anthropic / OpenRouter), modelkeuze, temperature, fallback-provider.
+Each provider keeps its own settings (model, base URL, key); the
+selected one is the default that answers requests.</li>
+<li><strong>Env variables</strong> — sleutellijst met gemaskeerde waarden; secrets
+kunnen worden overschreven maar zijn na het opslaan nooit meer te
+bekijken.</li>
+<li><strong>Software-updates</strong> (admin) — huidige versie, kanaal stable/unstable, „zoek naar updates”, de beschikbare release met zijn notities en de bevestigde <strong>Nu bijwerken</strong>-stroom (momentopname van de db → host-updater → gezondheidscheck, live voortgang) plus <strong>Terugrollen</strong> met één klik; details in <a href="/nl/docs/deployment/">deployment</a> → „Software-updates &amp; terugrollen”.</li>
+<li><strong>Remote access</strong> — status van de hub-tunnel, verbindings-QR-code
+(gecodeerd als <code>holai://connect?hub=…&amp;home=…&amp;key=…&amp;ek=…</code>),
+hub-credentials, register / pair key roteren; zie <a href="/nl/docs/hub/">hub</a>.</li>
+<li><strong>Audit log</strong> — filterbare tabel: wie, wanneer, welk tool, args,
+resultaat; CSV-export. De kolom Result toont de opgeslagen reactie —
+het resultaat van het tool, het antwoord van de agent of de JSON van
+een plugin-route (volledige tekst in de tooltip); de CSV-export heeft
+ook een result-kolom.
+Een vinkje boven het tool-veld schakelt tussen „alleen” en
+„verbergen” (aangevinkt — alleen dit tool tonen, uitgevinkt — zijn
+items verbergen).
+   Every chat/voice request also logs the AGENT step as tool &quot;agent&quot;:
+   which provider decided and answered (e.g. &quot;openrouter/nvidia/…&quot; —
+   external LLM usage is visible here), the question, the language and
+   the tool it called — plus the answer that came back.</li>
+<li><strong>Gebeurtenisprioriteiten</strong> — de gebeurtenistags van het huis: een regel matcht type, bron en/of een tekstfragment en wijst <code>moderate</code> (een melding op de telefoons — bijv. een persoon op de camera) of <code>alarm</code> (de telefoons spelen een sirene zelfs op de achtergrond, de luidspreker spreekt de boodschap — brand, gas, water) toe. Gebeurtenissen gebeuren pas in de toekomst, dus regels zijn handmatig; een lijst „recente gebeurtenissen” (sinds de herstart) laat je een voorbije gebeurtenis markeren om een regel voor te vullen; de lijst is filterbaar (type, bron, prioriteit, vrij zoeken in tekst en parameters) en toont de parameters van elke gebeurtenis — een <code>tool.call</code>-regel onthult welke tool draaide, door wie en met welk resultaat. De eerste match wint, zonder regel is het normal; moderate/alarm-gebeurtenissen komen ook in het auditlog als tool <code>events</code>.</li>
+<li><strong>AI-rechten</strong> (admin) — wat de AI zelfstandig mag gebruiken, per gebruiker
+(<a href="/nl/docs/architecture/">architecture</a> „AI-rechten &amp; consent”): drie modi per object —
+<code>altijd toestaan</code>, <code>elke keer vragen</code> (standaard: een dialoog in de app /
+een gesproken ja-nee op de luidspreker) en <code>weigeren</code>. De pagina toont de externe
+AI-diensten, de stuuracties van elke tool en de tuya-apparaten; een open verzoek
+kan ook hier indirect beantwoord worden — de „Altijd”-knop in de app-dialoog
+schrijft naar dezelfde opslag. Moduswijzigingen komen in het auditlog.</li>
+<li><strong>Plugin-pagina&#39;s</strong> — elke geïnstalleerde plugin met een <code>ui</code>-blok in
+het manifest krijgt automatisch een navigatie-item en rendert binnen
+het dashboard op <code>#/pui/&lt;plugin-name&gt;</code>; community-tools met een
+configuratie-UI gedragen zich daardoor als screens van de eerste klas
+(paginacontract: <a href="/nl/docs/plugins-api/">plugins-api</a>).</li>
+</ol>
+<h2 id="dashboard-i18n">Dashboard-i18n</h2>
+<p>De UI levert en/ru/es/de/pl/fr/nl mee. De strings staan in één bestand
+(<code>dashboard/src/lib/i18n.ts</code>); de taal auto-detecteert uit de browser-locale,
+een override-selector staat onderin de sidebar en persisteert in
+<code>localStorage &#39;holai_lang&#39;</code>; ontbrekende sleutels vallen terug op het Engels
+(nooit lege tekst). <code>dashboard/tests/i18n-keys.mjs</code> garandeert dat elke
+taal DEZELFDE sleutelset dekt. Een taalwissel werkt open plugin-pagina&#39;s
+live bij (storage-event, zonder reload). Een zon/maan-schakelaar naast de
+taalselectie wisselt het gemeenschappelijke zwart/wit-thema — zwart is de
+standaard, de keuze persisteert in de browser (localStorage) en
+plugin-pagina&#39;s volgen die ook.</p>
+<h2 id="development-notities">Development-notities</h2>
+<ul>
+<li>Dev mode: <code>npm run dev</code> in <code>server/dashboard</code> (Vite proxied <code>/api</code> + WS
+naar poort 8080).</li>
+<li>Een componentstijl-wijziging is pas live in <code>/admin</code> na
+<code>npm run build</code> in <code>server/dashboard</code> en een core-restart/rebuild.</li>
+<li>Conventies: Svelte 5 runes (<code>$state</code>, <code>$derived</code>) — niet de legacy
+<code>let</code>-reactivity; shadcn-stijl-primitieven in <code>src/lib/ui/*.svelte</code>; alle
+HTTP via <code>src/lib/api.ts</code> (JWT uit de auth store).</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/api/" data-astro-cid-hcr6y5nv>← API-referentie</a> <a class="btn btn-mint" href="/nl/docs/deployment/" data-astro-cid-hcr6y5nv>Deployment →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

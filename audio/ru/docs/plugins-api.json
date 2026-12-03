@@ -1,0 +1,52 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 1072.603,
+  "title": "Разработка плагинов holai (контракт API)",
+  "slug": "plugins-api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 56.949
+    },
+    {
+      "id": "c3",
+      "start": 105.613
+    },
+    {
+      "id": "c4",
+      "start": 311.569
+    },
+    {
+      "id": "c5",
+      "start": 391.782
+    },
+    {
+      "id": "c6",
+      "start": 709.67
+    },
+    {
+      "id": "c7",
+      "start": 846.688
+    },
+    {
+      "id": "c8",
+      "start": 913.806
+    },
+    {
+      "id": "c9",
+      "start": 968.595
+    },
+    {
+      "id": "c10",
+      "start": 1030.957
+    }
+  ]
+}

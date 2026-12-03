@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Справочник API — holai docs</title><meta name="description" content="Базовый URL: /api/v1 (порт 8080, тот же хост, что и дашборд). Все маршруты, кроме /auth/login и /health, требуют Authorization: Bearer <JWT>; соблюдение scopes описано в architectu"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Справочник API — holai docs"><meta property="og:description" content="Базовый URL: /api/v1 (порт 8080, тот же хост, что и дашборд). Все маршруты, кроме /auth/login и /health, требуют Authorization: Bearer <JWT>; соблюдение scopes описано в architectu"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/api/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/api/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/api/"><link rel="alternate" hreflang="ru" href="/ru/docs/api/"><link rel="alternate" hreflang="es" href="/es/docs/api/"><link rel="alternate" hreflang="de" href="/de/docs/api/"><link rel="alternate" hreflang="pl" href="/pl/docs/api/"><link rel="alternate" hreflang="fr" href="/fr/docs/api/"><link rel="alternate" hreflang="nl" href="/nl/docs/api/"><link rel="alternate" hreflang="x-default" href="/docs/api/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/api/#doc","name":"Справочник API","url":"https://holai.org/ru/docs/api/","description":"Базовый URL: /api/v1 (порт 8080, тот же хост, что и дашборд). Все маршруты, кроме /auth/login и /health, требуют Authorization: Bearer <JWT>; соблюдение scopes описано в architectu","inLanguage":"ru","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/api/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Справочник API","item":"https://holai.org/ru/docs/api/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/api/#audio","name":"Слушайте страницу — Справочник API","description":"Базовый URL: /api/v1 (порт 8080, тот же хост, что и дашборд). Все маршруты, кроме /auth/login и /health, требуют Authorization: Bearer <JWT>; соблюдение scopes описано в architectu","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/api.webm","duration":"PT249S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/api/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Справочник API" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/api/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/api/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/api/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/api/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/api/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/api/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/api/" data-astro-cid-hcr6y5nv>Справочник API</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/api.webm" data-manifest="/audio/ru/docs/api.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Справочник API&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Аутентификация и здоровье&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Голос и выполнение&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Плагины&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Настройки, пользователи, аудит, реестр&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Machine-токены (аутентификация плагин → ядро / сайдкар)&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Справочник API</h1>
+<p>Базовый URL: <code>/api/v1</code> (порт 8080, тот же хост, что и дашборд). Все маршруты,
+кроме <code>/auth/login</code> и <code>/health</code>, требуют <code>Authorization: Bearer &lt;JWT&gt;</code>;
+соблюдение scopes описано в <a href="/ru/docs/architecture/">architecture</a>.</p>
+<h2 id="аутентификация-и-здоровье">Аутентификация и здоровье</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Scope</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POST</td>
+<td><code>/auth/login</code></td>
+<td>public</td>
+<td><code>{username, password, remember?}</code> → <code>{token, user}</code> (JWT, со встроенной ролью)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/guest</code></td>
+<td>public</td>
+<td>Гостевая сессия без пароля (наименее привилегированная роль); принимает тот же флаг <code>remember</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>public</td>
+<td>Статус ядра + STT + TTS + плагинов</td>
+</tr>
+</tbody></table>
+<p>По умолчанию выданный JWT истекает через <code>JWT_TTL</code> (12 ч). Передача
+<code>&quot;remember&quot;: true</code> вместо этого выдаёт долгоживущий токен (<code>JWT_LONG_TTL</code>,
+по умолчанию 90 дней), чтобы мобильные клиенты сохраняли сессию между
+перезапусками приложения — они уже хранят его локально и повторно
+используют через <code>/auth/me</code>. Токен самодостаточен: изменение роли/пароля
+вступает в силу только при повторном входе, а все ранее выданные токены
+разом аннулируются ротацией <code>JWT_SECRET</code>.</p>
+<h2 id="голос-и-выполнение">Голос и выполнение</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Scope</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POST</td>
+<td><code>/voice</code></td>
+<td>любой аутентифицированный</td>
+<td>Multipart <code>.wav</code> (16 кГц PCM), поле <strong><code>audio</code></strong> — полный конвейер STT → Agent → Tool → TTS; необязательное multipart-поле <code>history</code> (<code>JSON-строка вида [{mine, text}]</code>, как в <code>/chat</code>), чтобы ассистент сохранял диалог в голосовом конвейере; без него контекст обеспечивает скользящая память пользователя в ядре. Возвращает JSON + <code>audioId</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/chat</code></td>
+<td>любой аутентифицированный</td>
+<td>Текстовый вариант: JSON <code>{text, language?, history?}</code> <strong>или</strong> multipart с <code>text</code> + приложенный файл <code>media</code> (фото/видео). <code>history</code> — недавний контекст диалога (<code>[{mine, text}, …]</code>, последние ~20 реплик), который клиенты присылают, чтобы агент видел идущий диалог, а не только текущее сообщение. Приложенные медиа сохраняются, попадают в аудит и показываются агенту как часть контекста сообщения</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/tts</code></td>
+<td>любой аутентифицированный</td>
+<td><code>{text, language?}</code> — синтезирует произвольный клиентский текст через конвейер piper; возвращает байты <code>audio/wav</code>. Голос выбирается так же, как для сохранённых ответов (карта по языкам через <code>/settings/speech</code>); без TTS-контейнера → 502. Markdown-выделение в <code>text</code> вырезается из произносимой версии, как и для ответов</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/tools/:name</code></td>
+<td>scopes плагина</td>
+<td>Прямой вызов инструмента без голоса; аргументы валидируются против <code>parameters</code> манифеста</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/tools</code></td>
+<td>любой аутентифицированный</td>
+<td>Инструменты, доступные <em>текущему пользователю</em> (уже отфильтрованы по роли)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/audio/:id</code></td>
+<td>любой аутентифицированный</td>
+<td>Забирает сгенерированный TTS-ответ по id</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/media</code></td>
+<td>любой аутентифицированный</td>
+<td>Отдельная загрузка вложения чата (multipart <code>file</code>, ≤ 25 МБ) — возвращает <code>{id, kind, mime, size, url}</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/media/:id</code></td>
+<td>любой аутентифицированный</td>
+<td>Ранее загруженное медиа</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/notify</code></td>
+<td>любой аутентифицированный</td>
+<td><code>{title, body, audioId?}</code> — публикует уведомление в приложении (push на телефон, когда удалённо)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/dictation</code></td>
+<td>любой аутентифицированный</td>
+<td>Один wav-чанк <strong>длинной диктовки</strong> — голос, записанный на минуты или часы и доставляемый как ДАННЫЕ, никогда как команда. Multipart <code>audio</code> (wav-чанк) или JSON <code>{id, audioBase64, target, doc, final}</code> (путь через хаб-туннель). Поля: <code>id</code> (id сеанса, генерирует клиент), <code>target</code> (<code>message</code> | <code>docs</code> | <code>obsidian</code> — учитывается на ПЕРВОМ чанке), <code>doc</code> (имя документа/заметки, необязательно), <code>final</code> (<code>1</code> на последнем чанке; финал без аудио завершает расшифровку как есть). Каждый чанк расшифровывается сразу (faster-whisper по чанку держит задержку плоской; язык, распознанный в первом чанке, закрепляет подсказку для остальных); ответ с <code>final: true</code> несёт <code>{text, minutes, chars, reply, confirmAudioId, audioId, delivered}</code> — <code>audioId</code> это запись <code>/media/:id</code> со СЛИТОЙ записью (цель message), <code>confirmAudioId</code> — короткое голосовое подтверждение. Сеансы живут в <code>data/dictation/&lt;id&gt;/</code> и переживают рестарт ядра; жёсткий предел — 2 часа (сеанс сам финализируется на пределе)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/dictation/:id</code></td>
+<td>любой аутентифицированный</td>
+<td>Статус сеанса: <code>{id, target, doc, language, seconds, chars, final, text}</code> — расшифровка на текущий момент</td>
+</tr>
+</tbody></table>
+<p>Завершённая диктовка рассылается всем клиентам как событие <strong><code>dictation</code></strong>
+(<code>{by, id, minutes, chars, target, doc, audioId, text (первые 4000 знаков), truncated}</code>) —
+другие устройства показывают её карточкой в ленте; полная расшифровка
+доступна через <code>GET /dictation/:id</code>. Цели доставки: <code>message</code> → карточка
+в ленте плюс полная запись (media-запись); <code>docs</code> → текст идёт через
+инструмент <a href="/ru/docs/plugins/google_docs/">google_docs</a> (датированный блок сверху
+документа, заголовок по умолчанию &quot;holai notes&quot;); <code>obsidian</code> → текст
+дописывается в заметку (по умолчанию <code>Dictation.md</code>) через инструмент
+<a href="/ru/docs/plugins/obsidian/">obsidian</a>. Если целевой плагин не установлен/не
+подключён, диктовка честно деградирует до карточки-сообщения.</p>
+<p>Конвейер <code>/voice</code> также несёт СТАРТ диктовки: фразы вроде «диктовка»,
+&quot;dictation&quot;, «диктовка в документ» распознаются ДО агента и отвечают
+<code>tool: &quot;dictation&quot;</code>, <code>args: {action: &quot;start&quot;, target}</code> (голосовое
+подтверждение) — на этом мост колонки входит в состояние длинной записи;
+диктовку ЗАВЕРШАЕТ слово пробуждения (колонка) или кнопка стоп (клиент).</p>
+<p>Пример ответа <code>/voice</code>:</p>
+<pre><code class="language-json">{
+  &quot;transcript&quot;: &quot;turn off the lights in the kitchen&quot;,
+  &quot;tool&quot;: &quot;manage_light&quot;,
+  &quot;args&quot;: { &quot;room&quot;: &quot;kitchen&quot;, &quot;action&quot;: &quot;off&quot; },
+  &quot;result&quot;: { &quot;success&quot;: true, &quot;message&quot;: &quot;The lighting in the kitchen is off.&quot; },
+  &quot;audioId&quot;: &quot;resp_ab12cd&quot;
+}
+</code></pre>
+<p>Если STT/TTS-контейнеры недостижимы, <code>/voice</code> возвращает 502 с URL сервиса —
+это преднамеренная деградация, а не баг; <code>/chat</code> работает сам по себе
+(отказ TTS лишь убирает <code>audioId</code>).</p>
+<h2 id="плагины">Плагины</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Scope</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/plugins</code></td>
+<td>любой аутентифицированный</td>
+<td>Установленные плагины: версия, состояние включённости, выданные scopes, <code>minRole</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/:name/manifest</code></td>
+<td>любой аутентифицированный</td>
+<td>Сырой <code>manifest.json</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/enable</code></td>
+<td><code>plugins:update</code></td>
+<td>Регистрирует инструмент у агента</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/disable</code></td>
+<td><code>plugins:update</code></td>
+<td>Разрегистрирует инструмент, экземпляр выгружен</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/install</code></td>
+<td><code>plugins:install</code></td>
+<td>npm-пакет (имя/версия) → staged-установка; непроверенные пакеты (не в скоупе @holai-org, не в списке одобренных) требуют <code>acknowledgeRisk: true</code> (docs/marketplace.md «Проверка плагинов и доверие»)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/apply-update</code></td>
+<td><code>plugins:update</code></td>
+<td>Выполняет validate → migrate → swap → health check; возвращает diff разрешений, если требуется одобрение администратора</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plugins/:name/rollback</code></td>
+<td><code>plugins:update</code></td>
+<td>Откат к предыдущей версии</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/:name/migrations</code></td>
+<td>любой аутентифицированный</td>
+<td>Список применённых / ожидающих миграций</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plugins/updates</code></td>
+<td>любой аутентифицированный</td>
+<td>Установленные vs последние версии для заблокированных пакетов</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/plugins/:name</code></td>
+<td><code>plugins:remove</code></td>
+<td>Удаление (статус сохраняется для переустановки)</td>
+</tr>
+<tr>
+<td>*</td>
+<td><code>/plugins/&lt;plugin&gt;/&lt;path&gt;</code></td>
+<td>роль/scope маршрута</td>
+<td>Собственные HTTP-маршруты плагина — контракт описан в <a href="/ru/docs/plugins-api/">plugins-api</a></td>
+</tr>
+</tbody></table>
+<p>Страницы UI плагинов подаются (статически) на <code>GET /plugins-ui/&lt;plugin&gt;/&lt;path&gt;</code>;
+они аутентифицируются, вызывая API выше с токеном дашборда.</p>
+<h2 id="настройки-пользователи-аудит-реестр">Настройки, пользователи, аудит, реестр</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Scope</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET/PUT</td>
+<td><code>/settings/ai-provider</code></td>
+<td><code>settings:ai-provider</code></td>
+<td>Провайдер, модель, температура, фолбэк</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/settings/env</code></td>
+<td><code>env:read</code> / <code>env:write</code></td>
+<td>Переменные env; секреты только на запись и замаскированы в GET</td>
+</tr>
+<tr>
+<td>GET/POST</td>
+<td><code>/users</code></td>
+<td><code>users:manage</code></td>
+<td>Профили домохозяйства, роли, ограничения для kid, регистрация голосовых профилей</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/audit</code></td>
+<td><code>audit:read</code></td>
+<td>Запрашиваемый журнал (фильтры по пользователю, инструменту, диапазону дат от/до; пагинация через <code>limit</code> + <code>offset</code>).Фильтр по инструменту по умолчанию включает; <code>toolExclude=1</code> вместо этого убирает записи инструмента. Каждая строка несёт и ответ: результат tool-вызова, ответ агента, JSON-тело маршрута плагина</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/events/priorities</code></td>
+<td><code>settings:events</code></td>
+<td>Правила приоритетов событий (панель → Приоритеты событий): правило совпадает по типу, источнику и/или фрагменту текста события и присваивает <code>moderate</code> или <code>alarm</code>; побеждает первое совпадение, без правила — <code>normal</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/events/recent</code></td>
+<td><code>settings:events</code></td>
+<td>Последние ~200 опубликованных событий (кольцо, с момента рестарта) — редактор правил «отметить прошедшее событие»</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/events/alarms?since=ISO</code></td>
+<td>любой аутентифицированный</td>
+<td>События moderate/alarm новее <code>since</code> — опрашивается тонкими клиентами (спикер проговаривает ALARM вслух)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/consent/pending</code></td>
+<td>любой аутентифицированный</td>
+<td>Открытые запросы разрешения ИИ (<a href="/ru/docs/architecture/">architecture</a> «Разрешения ИИ и согласие») — свои; админ видит все. Ответ <code>{requests: [{id, userId, username, kind, key, name, at}]}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/consent/respond</code></td>
+<td>владелец или админ</td>
+<td><code>{id, allow, always?}</code> — ответ на ожидающий запрос; <code>always:true</code> повышает режим объекта до <code>allow</code>. Ошибки: 403 (не владелец), 404 (уже отвечено/истекло)</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/permissions/:userId</code></td>
+<td><code>settings:ai-permissions</code></td>
+<td>Режимы разрешений ИИ по пользователю: карты <code>{provider, tool, device, scenario}</code> со значениями <code>allow/ask/deny</code> (по умолчанию <code>ask</code>); PUT принимает <code>{kind, key, mode}</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/permissions/catalog</code></td>
+<td><code>settings:ai-permissions</code></td>
+<td>Что вообще можно разрешать: внешние провайдеры + управляющие <code>control</code>-действия инструментов; ключи устройств отдаёт <code>GET /plugins/tuya/devices</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/stt</code></td>
+<td>любой аутентифицированный</td>
+<td>Голая расшифровка: multipart <code>audio</code> (wav 16 кГц PCM) → <code>{text, language}</code> — произносимые ответы на согласие спикера; без агента и инструментов</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/registry/search?q=</code></td>
+<td><code>plugins:install</code></td>
+<td>Поиск по npm-маркетплейсу</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/registry/:pkg</code></td>
+<td><code>plugins:install</code></td>
+<td>Детали пакета + превью манифеста + scopes + <code>trust</code> (официальный/одобрен/не проверен)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/updates</code></td>
+<td>любой аутентифицированный</td>
+<td>Состояние обновлений ядра: текущая версия, канал, новейший релиз канала, <code>updateAvailable</code>, поставленный запрос, живой статус апдейтера, история (docs/deployment.md «Обновления ПО и откат»)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/check</code></td>
+<td>любой аутентифицированный</td>
+<td>Форс-опрос релизов GitHub сейчас (кэш фида 10 мин; <code>HOLO_GH_API</code> подменяет базу API — для тестов/форков)</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/updates/channel</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{channel: stable|unstable, repo?: owner/name}</code> — канал решает, считаются ли пререлизы</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/apply</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{version?}</code> (по умолчанию — новейший релиз канала) — снимок базы → поставленный запрос хост-апдейтеру; только docker-режим (иначе 409 с ручными командами)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/updates/rollback</code></td>
+<td><code>settings:updates</code></td>
+<td><code>{version?}</code> (по умолчанию — предыдущая версия) — ставит такую же rollback-запрос (предыдущий образ + снимок базы до обновления)</td>
+</tr>
+</tbody></table>
+<p><strong>WebSocket</strong> <code>ws://…/api/v1/events</code> — пушит живые события в дашборд:
+изменение состояния плагина, прогресс обновления, шаги миграций, ошибки,
+входящие команды, замены <code>speech.language</code>. Удалённые телефоны получают те же
+события как <code>push</code>-фреймы через хаб (см. <a href="/ru/docs/hub/">hub</a>). Каждое событие несёт <code>priority</code>, когда правило совпало (<code>moderate</code>/<code>alarm</code> — см. <code>/events/priorities</code>).
+Шлюз разрешений ИИ публикует <code>consent.request</code> (диалог в приложении / произносимый вопрос на колонке) и <code>consent.done</code> (ответ или таймаут) для каждого проверяемого вызова — см. docs/architecture.md.</p>
+<h2 id="machine-токены-аутентификация-плагин-ядро-сайдкар">Machine-токены (аутентификация плагин → ядро / сайдкар)</h2>
+<p><code>ctx.token(ttl=&#39;10m&#39;)</code> выпускает короткоживущий JWT с ролью admin и
+<code>sub: plugin-&lt;name&gt;</code> — стандартная аутентификация между плагином, API ядра и
+собственными воркер-контейнерами. cameras-worker — референсный пользователь:
+вызовы worker → core ingest несут самовыпущенный machine-JWT; отзыв =
+ротация <code>JWT_SECRET</code>.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: ноябрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/agent-and-language/" data-astro-cid-hcr6y5nv>← Агент и язык ответа</a> <a class="btn btn-mint" href="/ru/docs/dashboard/" data-astro-cid-hcr6y5nv>Админ-дашборд →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

@@ -1,0 +1,36 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 799.023,
+  "title": "Архитектура",
+  "slug": "architecture",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 97.296
+    },
+    {
+      "id": "c3",
+      "start": 232.06
+    },
+    {
+      "id": "c4",
+      "start": 491.763
+    },
+    {
+      "id": "c5",
+      "start": 497.085
+    },
+    {
+      "id": "c6",
+      "start": 677.865
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Biblioteca de música (Music Assistant) — holai docs</title><meta name="description" content="El plugin media_library conecta holai a un servidor Music Assistant en marcha: la biblioteca de música del hogar (archivos locales, Spotify, YouTube Music, radio — lo que MA tenga"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Biblioteca de música (Music Assistant) — holai docs"><meta property="og:description" content="El plugin media_library conecta holai a un servidor Music Assistant en marcha: la biblioteca de música del hogar (archivos locales, Spotify, YouTube Music, radio — lo que MA tenga"><meta property="og:type" content="article"><meta property="og:url" content="/es/docs/plugins/media-library/"><meta property="og:locale" content="es_ES"><link rel="canonical" href="/es/docs/plugins/media-library/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/media-library/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/media-library/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/media-library/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/media-library/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/media-library/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/media-library/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/media-library/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/media-library/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/es/docs/plugins/media-library/#doc","name":"Biblioteca de música (Music Assistant)","url":"https://holai.org/es/docs/plugins/media-library/","description":"El plugin media_library conecta holai a un servidor Music Assistant en marcha: la biblioteca de música del hogar (archivos locales, Spotify, YouTube Music, radio — lo que MA tenga","inLanguage":"es","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/es/docs/plugins/media-library/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/es/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/es/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/es/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"Biblioteca de música (Music Assistant)","item":"https://holai.org/es/docs/plugins/media-library/"}]},{"@type":"AudioObject","@id":"https://holai.org/es/docs/plugins/media-library/#audio","name":"Escucha esta página — Biblioteca de música (Music Assistant)","description":"El plugin media_library conecta holai a un servidor Music Assistant en marcha: la biblioteca de música del hogar (archivos locales, Spotify, YouTube Music, radio — lo que MA tenga","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/es/docs/plugins/media-library.webm","duration":"PT356S","inLanguage":"es","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/es/docs/plugins/media-library/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Biblioteca de música (Music Assistant)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/es/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/es/docs/" class data-astro-cid-hcr6y5nv>Documentación de holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/getting-started/" class data-astro-cid-hcr6y5nv>Primeros pasos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/architecture/" class data-astro-cid-hcr6y5nv>Arquitectura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>El agente y el idioma de respuesta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/api/" class data-astro-cid-hcr6y5nv>Referencia de la API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel de administración</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/deployment/" class data-astro-cid-hcr6y5nv>Despliegue</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/hub/" class data-astro-cid-hcr6y5nv>Acceso remoto mediante un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/client/" class data-astro-cid-hcr6y5nv>El cliente (app Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/speaker/" class data-astro-cid-hcr6y5nv>Altavoz inteligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Desarrollo de plugins holai (contrato de la API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — copias zip para recuperación ante desastres y su deshacer</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detección de objetos RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acciones en apps SaaS online</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — aprovisionamiento de dispositivos desde el navegador</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — el agente escribe en Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — iluminación de habitaciones</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/media-library/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento del hogar («segundo cerebro»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día entero</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatizaciones del hogar por condiciones de dispositivos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — dispositivos del ecosistema Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/media-library/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/media-library/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><strong data-astro-cid-hcr6y5nv>ES</strong><a href="/de/docs/plugins/media-library/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/media-library/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/media-library/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/media-library/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copiar" data-copied-label="¡Copiado!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/es/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins/media-library/" data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="es" data-audio-src="/audio/es/docs/plugins/media-library.webm" data-manifest="/audio/es/docs/plugins/media-library.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Biblioteca de música (Music Assistant)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Configuración de una sola vez&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Página del dashboard&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Voz / agente&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Comandos de API utilizados&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Notas&quot;}]" data-labels="{&quot;title&quot;:&quot;Escucha esta página&quot;,&quot;play&quot;:&quot;Reproducir la versión de audio&quot;,&quot;pause&quot;:&quot;Pausar la versión de audio&quot;,&quot;back15&quot;:&quot;Ir atrás 15 segundos&quot;,&quot;fwd15&quot;:&quot;Avanzar 15 segundos&quot;,&quot;speed&quot;:&quot;Velocidad&quot;,&quot;chapters&quot;:&quot;Capítulos&quot;,&quot;linkMoment&quot;:&quot;Copiar enlace a este momento&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;,&quot;loading&quot;:&quot;Cargando el audio…&quot;,&quot;fail&quot;:&quot;La versión de audio no está disponible ahora.&quot;,&quot;progressAria&quot;:&quot;Barra de progreso del audio&quot;,&quot;qWord&quot;:&quot;Pregunta:&quot;,&quot;aWord&quot;:&quot;Respuesta:&quot;,&quot;chIntro&quot;:&quot;Sobre holai&quot;,&quot;chHero&quot;:&quot;En breve&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Escucha esta página</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barra de progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Ir atrás 15 segundos" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Reproducir la versión de audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avanzar 15 segundos" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Velocidad</span> <select data-ap-speed aria-label="Velocidad" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copiar enlace a este momento" title="Copiar enlace a este momento" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Capítulos</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Biblioteca de música (Music Assistant)</h1>
+<p>El plugin <code>media_library</code> conecta holai a un servidor
+<a href="https://music-assistant.io">Music Assistant</a> en marcha: la biblioteca de
+música del hogar (archivos locales, Spotify, YouTube Music, radio — lo que
+MA tenga como fuentes) se vuelve reproducible desde el dashboard de holai
+y por voz («pon algo de jazz en la cocina»). Un comando de voz desde un
+altavoz con nombre suena en el reproductor de ESE altavoz por defecto —
+nombra otra habitación para reproducir en otro sitio. La integración habla la <strong>API
+JSON nativa</strong> de MA (<code>POST http://&lt;ma-host&gt;:8095/api</code>) — la misma que usa
+la integración de Home Assistant, aquí en Node puro — así que no hay que
+configurar nada de MCP del lado de Music Assistant.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool</td>
+<td><code>media_library</code> (rol user)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Reproductores con controles de transporte, sonando ahora, búsqueda en la biblioteca, reproducido recientemente, enlace al dashboard de MA</td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td>URL de MA, token de larga vida (solo escritura), reproductor por defecto</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>filas de la db <code>plugin-media-library-config</code> / <code>-default-player</code> — ningún archivo en disco</td>
+</tr>
+<tr>
+<td>Servicio externo</td>
+<td>Servidor Music Assistant (Docker <code>ghcr.io/music-assistant/server</code>, puerto web/API <strong>8095</strong>) — se degrada con elegancia cuando falta</td>
+</tr>
+</tbody></table>
+<h2 id="configuración-de-una-sola-vez">Configuración de una sola vez</h2>
+<ol>
+<li><p><strong>Arranca el servidor Music Assistant</strong> (una vez, tras habilitar el
+plugin): el plugin trae un sidecar de compose opcional
+(<code>server/plugins/media_library/docker-compose.yml</code>). El instalador lo
+hace el merge en el stack principal (<code>COMPOSE_FILE</code> en <code>.env</code> —
+autodescubrimiento del compose de plugins), pero lleva un <strong>perfil</strong>
+de compose, así que un <code>docker compose up -d</code> a secas NO lo instalará.
+Arráncalo solo cuando el plugin media_library esté habilitado:</p>
+<pre><code>docker compose --profile media-assistant up -d music-assistant
+</code></pre>
+<p>Lo arranca en <code>http://localhost:8095</code> (dashboard web + API) con sus
+datos en <code>server/data/music-assistant/</code>. MA quiere <strong>host networking</strong>
+para el descubrimiento de reproductores (mDNS/uPnP) — en Docker
+Desktop activa «Host networking» en sus ajustes; sin él, los
+reproductores software siguen funcionando, pero el descubrimiento
+AirPlay/Chromecast/Sonos no. Igual de bien puedes ejecutar MA en
+cualquier otro sitio — al plugin solo le hace
+falta la URL.</p>
+</li>
+<li><p><strong>Crea un token de larga vida</strong> en Music Assistant: Settings → Profile →
+Long-lived access tokens → crear, copiar.</p>
+</li>
+<li><p><strong>Configura el plugin</strong> (dashboard → Media Library → Ajustes): la URL
+de MA (por defecto <code>http://host.docker.internal:8095</code> dentro del
+contenedor, <code>http://127.0.0.1:8095</code> en bare metal) y el token. El token
+es solo escritura — el campo se queda vacío, guardar un campo en blanco
+conserva el almacenado. Elige el <strong>reproductor por defecto</strong> al que
+deben ir los comandos de voz.</p>
+</li>
+</ol>
+<h2 id="página-del-dashboard">Página del dashboard</h2>
+<ul>
+<li><strong>Línea de estado</strong> — punto de alcanzabilidad, la dirección del servidor
+de MA y un botón <strong>Abrir Music Assistant</strong> que abre el propio dashboard
+web de MA (atajo de integración al máximo; la gestión de la biblioteca,
+los proveedores y los ajustes de MA viven ahí).</li>
+<li><strong>Reproductores</strong> — una fila por reproductor de MA: nombre, punto de
+estado, qué está sonando (título · artista, artwork), botones de
+transporte (play/pause, anterior, siguiente, stop) y un deslizador de
+volumen. Los reproductores agrupados muestran su nombre de grupo.</li>
+<li><strong>Búsqueda</strong> — una sola entrada busca en toda la biblioteca (canciones,
+álbumes, artistas, playlists, radio); cada resultado tiene un botón de
+reproducción que lo lanza en el reproductor elegido.</li>
+<li><strong>Reproducido recientemente</strong> — los últimos elementos que recuerda MA,
+un toque para reproducir de nuevo.</li>
+</ul>
+<h2 id="voz-agente">Voz / agente</h2>
+<p>El tool <code>media_library</code> está expuesto al agente (rol user), de modo que
+frases como estas funcionan en cada idioma que habla holai:</p>
+<table>
+<thead>
+<tr>
+<th>di</th>
+<th>el agente hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>«pon <lo que sea>» / «pon algo de jazz en la cocina»</td>
+<td><code>play</code> — busca en la biblioteca y reproduce la mejor coincidencia en el reproductor por defecto (o nombrado)</td>
+</tr>
+<tr>
+<td>«pausa la música» / «continúa» / «para»</td>
+<td><code>pause</code> / <code>resume</code> / <code>stop</code></td>
+</tr>
+<tr>
+<td>«siguiente canción» / «anterior»</td>
+<td><code>next</code> / <code>previous</code></td>
+</tr>
+<tr>
+<td>«sube el volumen a 30» / «más alto» / «más bajo»</td>
+<td><code>volume</code> (level / up / down)</td>
+</tr>
+<tr>
+<td>«¿qué está sonando?»</td>
+<td><code>now</code> — la canción y el reproductor actuales</td>
+</tr>
+<tr>
+<td>«¿qué altavoces hay?»</td>
+<td><code>players</code> — lista con estados</td>
+</tr>
+<tr>
+<td>«encuentra &lt;canción&gt;»</td>
+<td><code>search</code> — lista las coincidencias y luego «pon la segunda»</td>
+</tr>
+</tbody></table>
+<p>Acciones: <code>play</code>, <code>pause</code>, <code>resume</code>, <code>play_pause</code>, <code>stop</code>, <code>next</code>,
+<code>previous</code>, <code>volume</code>, <code>players</code>, <code>now</code>, <code>search</code>, <code>recent</code>, <code>status</code>.</p>
+<h2 id="comandos-de-api-utilizados">Comandos de API utilizados</h2>
+<p>Todas las llamadas son <code>POST &lt;ma-url&gt;/api</code> con <code>{message_id, command, args}</code> y <code>Authorization: Bearer &lt;token&gt;</code> (catálogo completo de comandos:
+<code>http://&lt;ma-host&gt;:8095/api-docs</code>):</p>
+<table>
+<thead>
+<tr>
+<th>comando</th>
+<th>usado para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>players/all</code></td>
+<td>lista de reproductores + estados (dashboard, tool)</td>
+</tr>
+<tr>
+<td><code>players/cmd/play_pause</code> · <code>pause</code> · <code>resume</code> · <code>stop</code> · <code>next</code> · <code>previous</code></td>
+<td>transporte</td>
+</tr>
+<tr>
+<td><code>players/cmd/volume_set</code> · <code>volume_up</code> · <code>volume_down</code></td>
+<td>volumen (0–100)</td>
+</tr>
+<tr>
+<td><code>player_queues/play_media</code></td>
+<td>arrancar medios (uri de la búsqueda) en una cola</td>
+</tr>
+<tr>
+<td><code>player_queues/all</code> · <code>player_queues/items</code></td>
+<td>sonando ahora / contenido de la cola</td>
+</tr>
+<tr>
+<td><code>music/search</code></td>
+<td>búsqueda en la biblioteca (<code>search_query</code>, <code>media_types</code>, <code>limit</code>)</td>
+</tr>
+<tr>
+<td><code>music/recently_played_items</code></td>
+<td>reproducido recientemente</td>
+</tr>
+</tbody></table>
+<p>El artwork se proxifica por la ruta del plugin (<code>GET …/artwork?u=…&amp;token=…</code>) porque las etiquetas <code>&lt;img&gt;</code> no pueden mandar la
+cabecera Authorization.</p>
+<h2 id="notas">Notas</h2>
+<ul>
+<li>Cuando MA no está alcanzable, la línea de estado muestra un punto fuera
+de línea con una pista, y el tool responde con un mensaje accionable —
+la voz sigue funcionando para todo lo demás.</li>
+<li>La db de holai solo guarda las filas de configuración de arriba; el
+estado propio de MA (biblioteca, reproductores, colas) vive por completo
+en la carpeta de datos del servidor de MA.</li>
+<li>MA tiene que ser alcanzable desde el contenedor del core — dentro de la
+red compose usa <code>host.docker.internal:8095</code> (Docker Desktop) o el nombre
+del contenedor de MA / la IP del host de tu instalación.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Actualizado: noviembre de 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/es/docs/plugins/manage_light/" data-astro-cid-hcr6y5nv>← manage_light — iluminación de habi</a> <a class="btn btn-mint" href="/es/docs/plugins/obsidian/" data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

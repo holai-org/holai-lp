@@ -1,0 +1,40 @@
+{
+  "lang": "nl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 296.706,
+  "title": "ollama — de interne lokale LLM van de assistent",
+  "slug": "plugins/ollama",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 19.104
+    },
+    {
+      "id": "c3",
+      "start": 113.733
+    },
+    {
+      "id": "c4",
+      "start": 164.746
+    },
+    {
+      "id": "c5",
+      "start": 182.964
+    },
+    {
+      "id": "c6",
+      "start": 218.846
+    },
+    {
+      "id": "c7",
+      "start": 277.707
+    }
+  ]
+}

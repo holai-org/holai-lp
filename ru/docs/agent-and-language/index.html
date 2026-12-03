@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Агент и язык ответа — holai docs</title><meta name="description" content="Слой агента разворачивает запрос в {tool, args, reply}. Конфигурируется в дашборде (экран AI provider), хранится в settings-хранилище:"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Агент и язык ответа — holai docs"><meta property="og:description" content="Слой агента разворачивает запрос в {tool, args, reply}. Конфигурируется в дашборде (экран AI provider), хранится в settings-хранилище:"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/agent-and-language/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/agent-and-language/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/agent-and-language/"><link rel="alternate" hreflang="ru" href="/ru/docs/agent-and-language/"><link rel="alternate" hreflang="es" href="/es/docs/agent-and-language/"><link rel="alternate" hreflang="de" href="/de/docs/agent-and-language/"><link rel="alternate" hreflang="pl" href="/pl/docs/agent-and-language/"><link rel="alternate" hreflang="fr" href="/fr/docs/agent-and-language/"><link rel="alternate" hreflang="nl" href="/nl/docs/agent-and-language/"><link rel="alternate" hreflang="x-default" href="/docs/agent-and-language/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/agent-and-language/#doc","name":"Агент и язык ответа","url":"https://holai.org/ru/docs/agent-and-language/","description":"Слой агента разворачивает запрос в {tool, args, reply}. Конфигурируется в дашборде (экран AI provider), хранится в settings-хранилище:","inLanguage":"ru","dateModified":"2026-11-29","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/agent-and-language/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Агент и язык ответа","item":"https://holai.org/ru/docs/agent-and-language/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/agent-and-language/#audio","name":"Слушайте страницу — Агент и язык ответа","description":"Слой агента разворачивает запрос в {tool, args, reply}. Конфигурируется в дашборде (экран AI provider), хранится в settings-хранилище:","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/agent-and-language.webm","duration":"PT499S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/agent-and-language/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Агент и язык ответа" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/agent-and-language/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/agent-and-language/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/agent-and-language/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/agent-and-language/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/agent-and-language/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/agent-and-language/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/agent-and-language/" data-astro-cid-hcr6y5nv>Агент и язык ответа</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/agent-and-language.webm" data-manifest="/audio/ru/docs/agent-and-language.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;ИИ-провайдеры&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Чат-фолбэк&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Язык ответа (i18n)&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Контекст диалога (вопросы «повтори»/«продолжи»)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Команда «смени язык» (язык сессии)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;i18n дашборда&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Агент и язык ответа</h1>
+<h2 id="ии-провайдеры">ИИ-провайдеры</h2>
+<p>Слой агента разворачивает запрос в <code>{tool, args, reply}</code>. Конфигурируется в
+дашборде (экран AI provider), хранится в settings-хранилище:</p>
+<ul>
+<li><strong>mock-матчер</strong> (дефолт свежего инстанса) — детерминированный поиск по
+ключевым словам без сети; основной инструмент для локальной разработки и
+CI-тестов.</li>
+<li><strong>локальный Ollama</strong> — собственный контейнер плагина ollama или внешний
+эндпоинт Ollama / Llama.cpp; см. <a href="/ru/docs/plugins/ollama/">plugins/ollama</a>.</li>
+<li><strong>облачная LLM</strong> — OpenAI / Anthropic / OpenRouter.
+Ключи вводятся прямо на экране AI provider в дашборде (после сохранения
+маскируются). Можно хранить несколько провайдеров сразу — у каждого
+свои модель, base URL и ключ; выбранный провайдер — основной, он
+отвечает на запросы, а фолбэк использует собственную сохранённую
+запись.
+OpenRouter совместим с OpenAI — base URL по умолчанию
+<a href="https://openrouter.ai/api/v1">https://openrouter.ai/api/v1</a>, id моделей вида &quot;openai/gpt-4o-mini&quot;.
+Разовое INLINE-упоминание: «вопрос … Для ответа используй openrouter»
+использует названный провайдер ТОЛЬКО для этого запроса — директива
+вырезается из вопроса и нигде не сохраняется; ненастроенные провайдеры
+игнорируются.</li>
+<li><strong>динамическое переопределение для пользователя</strong> — голосовая команда
+«отвечай через openrouter» переключает, КАКОЙ провайдер отвечает
+этому пользователю, пока команда «используй провайдер по умолчанию»
+не сбросит выбор; дефолт дашборда остаётся нетронутым. Целевой
+провайдер должен быть настроен на экране AI provider (ненастроенный
+отклоняется с локализованным сообщением); подтверждение произносится
+на текущем языке.</li>
+<li><strong>фолбэк-провайдер</strong> — используется, когда основной недостижим.</li>
+</ul>
+<p>Агент получает только те инструменты, которые разрешает роль текущего
+пользователя (см. <a href="/ru/docs/architecture/">architecture</a> → поток проверки).</p>
+<h2 id="чат-фолбэк">Чат-фолбэк</h2>
+<p>Плагин может экспортировать <code>chat(text, ctx)</code> — ПЕРВЫЙ включённый плагин,
+делающий это, становится разговорным фолбэком: он отвечает на каждый запрос,
+не подходящий ни одному инструменту (и в каждом случае, когда сконфигурированный
+провайдер LLM не сработал). Плагин ollama — референсная реализация.
+Возвращайте <code>{reply, model?}</code> или <code>null</code> для отказа. Собственные успешные
+ответы РЕАЛЬНОГО провайдера никогда не подменяются — фолбэк лишь заполняет
+пробел. Если упала и модель-фолбэк, локализованная фраза «нет подходящего
+инструмента» остаётся последним рубежом.</p>
+<h2 id="язык-ответа-i18n">Язык ответа (i18n)</h2>
+<p>Каждый текст, который ядро ВОЗВРАЩАЕТ человеку — ответ агента, служебные
+фразы («Готово», «Извините: …») и озвученное аудио — приходит на языке
+вопроса (<code>server/src/core/i18n.js</code>):</p>
+<ul>
+<li>запрос может нести явный <code>language</code> (BCP-47, «de»); иначе язык определяется
+из самого текста вопроса (эвристики письма: кириллица→ru; испанские,
+немецкие, польские диакритики и подсказки-стопслова; en по умолчанию) —
+текстовый вопрос на русском НУЖЕН БЕЗ параметра языка, чтобы получить
+русский ответ и piper-голос russian-match;</li>
+<li><code>t(lang, key, vars)</code> — каталог языка → каталог «en» → сам ключ.
+Встроенные ключи: <code>DID_NOT_UNDERSTAND</code>, <code>NO_TOOL</code>, <code>DONE</code>, <code>SORRY_ERROR</code>,
+<code>TOOL_FAILED</code> (en, ru, es, de, pl, fr, nl — новый язык добавляется одним новым
+блоком каталога; <code>server/tests/i18n.js</code> охраняет детект и фолбэки);</li>
+<li>голос ответа следует ТЕМ ЖЕ определённым языком (маппинг языков в
+настройках речи);</li>
+<li>свободные ответы LLM-провайдера остаются на том, чем модель отвечает
+(обычно на языке пользователя).</li>
+</ul>
+<h2 id="контекст-диалога-вопросы-повтори-продолжи">Контекст диалога (вопросы «повтори»/«продолжи»)</h2>
+<p>Шаг решения всегда выполняется с недавним диалогом в качестве предыдущих
+сообщений, поэтому &quot;repeat the last message&quot; / «а что ты говорил про котёл?»
+сохраняют свой контекст — и в текстовом, и в голосовом конвейерах:</p>
+<ul>
+<li>клиенты <code>/chat</code> везут свою историю с собой (<code>{mine, text}</code> — последние
+~20 ходов; история клиента имеет приоритет);</li>
+<li>клиенты <code>/voice</code> шлют только аудио — ядро ведёт небольшую <strong>скользящую
+память на пользователя</strong> (последние 12 обменов, 6 ч, в RAM) и само помнит
+каждый обмен; промпт решения явным образом сообщает модели, что предыдущие
+сообщения присутствуют, чтобы слабые локальные модели перестали
+утверждать, будто истории у них нет;</li>
+<li>выровненный диалог заставляет слабые локальные модели повторять ответы
+дословно — уточняющий вопрос («и какая влажность там?») продолжает тот же
+разговор с инструментом.</li>
+</ul>
+<h2 id="команда-смени-язык-язык-сессии">Команда «смени язык» (язык сессии)</h2>
+<p>Голосовая команда меняет ТЕКУЩИЙ язык конвейера для пользователя:
+«change language to English/Russian/…», RU «смени язык на русский»,
+ES «cambia el idioma a español», DE «ändere die Sprache auf Deutsch»,
+PL «zmień język na polski», FR «change la langue en français»,
+NL «verander de taal naar Nederlands»; формы «переключись на …» («switch to …»),
+голые названия/коды и «auto» (вернуться к детекту по каждой записи)
+принимаются. Матчинг триггеров живёт в <code>src/core/langCommand.js</code>
+(протестирован).</p>
+<ul>
+<li>Эффект: предпочтение сохраняется в базе (на user id) — пользователь может
+переключаться сколько угодно раз. Каждый следующий чат/голосовой запрос
+этого пользователя использует его как язык конвейера: STT получает
+ПОДСКАЗКУ языка (точная расшифровка), произносимые строки и TTS-голос
+следуют за ним.</li>
+<li>Приоритет: явное поле <code>language</code> запроса &gt; язык сессии пользователя &gt;
+детект по тексту &gt; автодогадка STT.</li>
+<li>Подтверждение произносится на НОВОМ языке («Теперь отвечаю
+по-русски.» / «From now on I answer in English.»); события
+<code>speech.language</code> уходят клиентам. Неизвестное название языка →
+локализованная фраза «не удалось распознать», ничего не меняется.</li>
+<li>Рекомендация для домохозяйств с одним основным языком: закрепите язык STT
+в настройках речи вместо этого («смени язык» лучше всего подходит
+домохозяйствам, которые действительно смешивают языки).</li>
+</ul>
+<h2 id="i18n-дашборда">i18n дашборда</h2>
+<p>Админ-интерфейс поставляет тот же набор языков (en, ru, es, de, pl, fr, nl). Строки
+живут в одном файле, <code>dashboard/src/lib/i18n.ts</code>; язык автодетектится из
+локали браузера, переключатель переопределения находится в самом низу
+сайдбара и сохраняется в <code>localStorage &#39;holai_lang&#39;</code>; отсутствующие ключи
+откатываются к английскому. <code>dashboard/tests/i18n-keys.mjs</code> гарантирует, что
+каждый язык покрывает НАБОР КЛЮЧЕЙ. Страницы плагинов встраивают общий
+загрузчик <code>src/plugin-ui-i18n.js</code> — детали для авторов плагинов:
+<a href="/ru/docs/plugins-api/">plugins-api</a>.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: ноябрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/architecture/" data-astro-cid-hcr6y5nv>← Архитектура</a> <a class="btn btn-mint" href="/ru/docs/api/" data-astro-cid-hcr6y5nv>Справочник API →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

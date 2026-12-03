@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>ollama — el LLM local interno del asistente — holai docs</title><meta name="description" content="Un plugin preconstruido que cierra la mayor carencia de la era de los matchers por palabras clave: CUALQUIER petición que ningún tool pueda atender (&quot;¿qué tiempo hace?&quot;, charla cas"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="ollama — el LLM local interno del asistente — holai docs"><meta property="og:description" content="Un plugin preconstruido que cierra la mayor carencia de la era de los matchers por palabras clave: CUALQUIER petición que ningún tool pueda atender (&quot;¿qué tiempo hace?&quot;, charla cas"><meta property="og:type" content="article"><meta property="og:url" content="/es/docs/plugins/ollama/"><meta property="og:locale" content="es_ES"><link rel="canonical" href="/es/docs/plugins/ollama/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/ollama/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/ollama/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/ollama/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/ollama/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/ollama/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/ollama/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/ollama/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/ollama/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/es/docs/plugins/ollama/#doc","name":"ollama — el LLM local interno del asistente","url":"https://holai.org/es/docs/plugins/ollama/","description":"Un plugin preconstruido que cierra la mayor carencia de la era de los matchers por palabras clave: CUALQUIER petición que ningún tool pueda atender (\"¿qué tiempo hace?\", charla cas","inLanguage":"es","dateModified":"2026-10-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/es/docs/plugins/ollama/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/es/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/es/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/es/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"ollama — el LLM local interno del asistente","item":"https://holai.org/es/docs/plugins/ollama/"}]},{"@type":"AudioObject","@id":"https://holai.org/es/docs/plugins/ollama/#audio","name":"Escucha esta página — ollama — el LLM local interno del asistente","description":"Un plugin preconstruido que cierra la mayor carencia de la era de los matchers por palabras clave: CUALQUIER petición que ningún tool pueda atender (\"¿qué tiempo hace?\", charla cas","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/es/docs/plugins/ollama.webm","duration":"PT318S","inLanguage":"es","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/es/docs/plugins/ollama/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="ollama — el LLM local interno del asistente" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/es/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/es/docs/" class data-astro-cid-hcr6y5nv>Documentación de holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/getting-started/" class data-astro-cid-hcr6y5nv>Primeros pasos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/architecture/" class data-astro-cid-hcr6y5nv>Arquitectura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>El agente y el idioma de respuesta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/api/" class data-astro-cid-hcr6y5nv>Referencia de la API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel de administración</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/deployment/" class data-astro-cid-hcr6y5nv>Despliegue</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/hub/" class data-astro-cid-hcr6y5nv>Acceso remoto mediante un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/client/" class data-astro-cid-hcr6y5nv>El cliente (app Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/speaker/" class data-astro-cid-hcr6y5nv>Altavoz inteligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Desarrollo de plugins holai (contrato de la API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — copias zip para recuperación ante desastres y su deshacer</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detección de objetos RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acciones en apps SaaS online</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — aprovisionamiento de dispositivos desde el navegador</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — el agente escribe en Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — iluminación de habitaciones</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteca de música (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de conocimiento del hogar («segundo cerebro»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/ollama/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día entero</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatizaciones del hogar por condiciones de dispositivos</a> </li><li data-astro-cid-hcr6y5nv> <a href="/es/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — dispositivos del ecosistema Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/ollama/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/ollama/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><strong data-astro-cid-hcr6y5nv>ES</strong><a href="/de/docs/plugins/ollama/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/ollama/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/ollama/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/ollama/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copiar" data-copied-label="¡Copiado!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/es/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/es/docs/plugins/ollama/" data-astro-cid-hcr6y5nv>ollama — el LLM local interno del asistente</a>  </nav> <div class="audioplayer glass" data-ap data-lang="es" data-audio-src="/audio/es/docs/plugins/ollama.webm" data-manifest="/audio/es/docs/plugins/ollama.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;ollama — el LLM local interno del asistente&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Cómo se ejecuta&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Configuración&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Página de administración (/pui/ollama)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Tool + fallback&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Como fallback conversacional&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Pruebas&quot;}]" data-labels="{&quot;title&quot;:&quot;Escucha esta página&quot;,&quot;play&quot;:&quot;Reproducir la versión de audio&quot;,&quot;pause&quot;:&quot;Pausar la versión de audio&quot;,&quot;back15&quot;:&quot;Ir atrás 15 segundos&quot;,&quot;fwd15&quot;:&quot;Avanzar 15 segundos&quot;,&quot;speed&quot;:&quot;Velocidad&quot;,&quot;chapters&quot;:&quot;Capítulos&quot;,&quot;linkMoment&quot;:&quot;Copiar enlace a este momento&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;,&quot;loading&quot;:&quot;Cargando el audio…&quot;,&quot;fail&quot;:&quot;La versión de audio no está disponible ahora.&quot;,&quot;progressAria&quot;:&quot;Barra de progreso del audio&quot;,&quot;qWord&quot;:&quot;Pregunta:&quot;,&quot;aWord&quot;:&quot;Respuesta:&quot;,&quot;chIntro&quot;:&quot;Sobre holai&quot;,&quot;chHero&quot;:&quot;En breve&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Escucha esta página</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barra de progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Ir atrás 15 segundos" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Reproducir la versión de audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avanzar 15 segundos" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Velocidad</span> <select data-ap-speed aria-label="Velocidad" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copiar enlace a este momento" title="Copiar enlace a este momento" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Capítulos</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>ollama — el LLM local interno del asistente</h1>
+<p>Un plugin preconstruido que cierra la mayor carencia de la era de los
+matchers por palabras clave: CUALQUIER petición que ningún tool pueda
+atender (&quot;¿qué tiempo hace?&quot;, charla casual, &quot;cuéntame algo de X&quot;) la
+responde un modelo LOCAL en lugar de la frase de &quot;lo siento, sin tool&quot;.</p>
+<h2 id="cómo-se-ejecuta">Cómo se ejecuta</h2>
+<ul>
+<li>El plugin <code>server/plugins/ollama/</code> trae su propio <code>docker-compose.yml</code>
+(servicio <code>ollama-local</code>, imagen ollama/ollama, named volume
+<code>ollama-local-data</code>) + un <code>docker-compose.gpu.yml</code> hermano (reserva de
+GPU). El instalador los fusiona en la pila
+(<a href="/es/docs/deployment/">deployment</a>) — sin socket de docker, sin SDKs en el
+host, nada extra que configurar.</li>
+<li>Un core bare-metal arranca el mismo archivo por sí mismo
+(<code>docker compose -f plugins/ollama/docker-compose.yml up -d</code> a través del
+CLI de docker; el core contenedorizado nunca lanza docker).</li>
+<li>Los modelos se descargan a través de la API de Ollama (pull con progreso) y
+SE QUEDAN en el volumen — reinicio/actualización/reinstalación del plugin
+nunca vuelve a descargar (el estado vive en la base central vía
+<code>ctx.sqlStore</code>, los modelos en el volumen de docker).</li>
+<li>Orden de descubrimiento de la URL (gana el primero que responda, se
+persiste): URL persistida → <code>OLLAMA_URL</code> (almacén de env / process env) →
+<code>http://ollama-local:11434</code> → <code>http://host.docker.internal:11434</code> →
+<code>http://localhost:11434</code>. Sin servidor → degrada con una pista exacta de
+cómo arrancarlo (endpoint de estado + mensaje del tool); los demás tools
+siguen funcionando.</li>
+</ul>
+<h2 id="configuración">Configuración</h2>
+<ol>
+<li>Instala el plugin (el instalador lo lista; o actívalo en la pantalla
+Plugins).</li>
+<li>Arranca el contenedor de modelos: la página dashboard del plugin ofrece
+el progreso de descarga; en el despliegue compose ejecuta
+<code>docker compose -f server/plugins/ollama/docker-compose.yml up -d</code> una vez.</li>
+<li>El modelo por defecto <code>qwen3:1.7b</code> se autoinstala en la primera pregunta.</li>
+<li>Opcional: cambia el proveedor de IA a Ollama en la pantalla AI provider,
+o conserva el proveedor y deja que el tool sea solo un LLM comandable.</li>
+</ol>
+<h2 id="página-de-administración-pui-ollama">Página de administración (<code>#/pui/ollama</code>)</h2>
+<p>Estado (URL en uso, modelo por defecto, disponibilidad), el menú de modelos
+(modelos instalados + sugerencias + por defecto), descargas asíncronas de
+modelos con progreso (eventos <code>ollama.pull</code>; la UI hace polling).</p>
+<h2 id="tool-fallback">Tool + fallback</h2>
+<p><code>POST /api/v1/tools/ollama</code>:</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>args</th>
+<th>qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ask</code></td>
+<td><code>prompt</code></td>
+<td>envía el prompt, devuelve la respuesta del modelo (la primera pregunta autoinstala el modelo por defecto)</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>—</td>
+<td>modelos instalados + sugerencias + por defecto</td>
+</tr>
+<tr>
+<td><code>install</code></td>
+<td><code>model</code></td>
+<td>inicia una descarga (asíncrona; eventos de progreso)</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>model</code></td>
+<td>hace del modelo el por defecto (autoinstalándolo si falta)</td>
+</tr>
+</tbody></table>
+<p>Modelos disponibles (TODOS instalables; menú en el setup + página de
+administración): <code>qwen3:1.7b</code> (por defecto), <code>gemma3:1b</code>, <code>llama3.2:1b</code>,
+<code>llama3.2:3b</code>, <code>qwen3:0.6b</code>, <code>tinyllama</code>, o CUALQUIER otro tag de
+ollama.com. Cada petición lleva un prompt de idioma (&quot;answer in the
+language the user wrote in&quot;) — el modelo elige; el TTS sigue el idioma de
+la pregunta (ver
+<a href="/es/docs/agent-and-language/">../agent-and-language</a>).</p>
+<h2 id="como-fallback-conversacional">Como fallback conversacional</h2>
+<p>El plugin exporta <code>chat(text, ctx)</code> y se registra como FALLBACK: el decide
+del agente lo llama exactamente cuando (a) el mock matcher no encontró
+tool, o (b) el proveedor LLM configurado lanzó un error. Las respuestas
+correctas de un proveedor REAL nunca se sustituyen. Si el modelo del
+fallback también está caído, la frase localizada de &quot;no hay tool que
+encaje&quot; queda como última línea de defensa.</p>
+<p>Cuando el plugin <a href="/es/docs/plugins/orbit/">orbit</a> está instalado, el fallback TAMBIÉN recibe
+en cada turno una línea compacta de datos (lugar de la casa, hora local,
+tiempo actual, próximos festivos, cumpleaños cercanos, alarmas fijadas) —
+cacheada dentro de orbit 10 minutos — de modo que las preguntas sobre el
+tiempo/hora/festivos se responden con datos reales sin salto de herramienta.</p>
+<h2 id="pruebas">Pruebas</h2>
+<p><code>server/tests/ollama.js</code> (servidor ollama falso; install→ask→set + decides
+del agente). La integración GPU/docker-compose la valida el doctor
+(<a href="/es/docs/getting-started/">../getting-started</a>) en lugar de unit tests.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Actualizado: octubre de 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/es/docs/plugins/obsidian/" data-astro-cid-hcr6y5nv>← obsidian — la base de conocimiento</a> <a class="btn btn-mint" href="/es/docs/plugins/orbit/" data-astro-cid-hcr6y5nv>orbit — lugar, hora y tu día enter →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

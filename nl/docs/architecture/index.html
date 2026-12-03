@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Architectuur — holai docs</title><meta name="description" content="De systeemkern fungeert als Agent; plugins dienen als Tools die de AI dynamisch kan aanroepen. Elke plugin registreert zichzelf met een exacte JSON-beschrijving van zijn mogelijkhe"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Architectuur — holai docs"><meta property="og:description" content="De systeemkern fungeert als Agent; plugins dienen als Tools die de AI dynamisch kan aanroepen. Elke plugin registreert zichzelf met een exacte JSON-beschrijving van zijn mogelijkhe"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/architecture/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/architecture/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/architecture/"><link rel="alternate" hreflang="ru" href="/ru/docs/architecture/"><link rel="alternate" hreflang="es" href="/es/docs/architecture/"><link rel="alternate" hreflang="de" href="/de/docs/architecture/"><link rel="alternate" hreflang="pl" href="/pl/docs/architecture/"><link rel="alternate" hreflang="fr" href="/fr/docs/architecture/"><link rel="alternate" hreflang="nl" href="/nl/docs/architecture/"><link rel="alternate" hreflang="x-default" href="/docs/architecture/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/architecture/#doc","name":"Architectuur","url":"https://holai.org/nl/docs/architecture/","description":"De systeemkern fungeert als Agent; plugins dienen als Tools die de AI dynamisch kan aanroepen. Elke plugin registreert zichzelf met een exacte JSON-beschrijving van zijn mogelijkhe","inLanguage":"nl","dateModified":"2026-11-19","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Architectuur","item":"https://holai.org/nl/docs/architecture/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/architecture/#audio","name":"Luister naar deze pagina — Architectuur","description":"De systeemkern fungeert als Agent; plugins dienen als Tools die de AI dynamisch kan aanroepen. Elke plugin registreert zichzelf met een exacte JSON-beschrijving van zijn mogelijkhe","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/architecture.webm","duration":"PT774S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/architecture/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Architectuur" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/architecture/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/architecture/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/architecture/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/architecture/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/architecture/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/architecture/" data-astro-cid-hcr6y5nv>Architectuur</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/architecture.webm" data-manifest="/audio/nl/docs/architecture.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;AI Agent &amp; Tools-patroon&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;De toestand leeft in de database&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Rechten &amp; rollen&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Waar gewijzigde code thuishoort&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;AI-afbakening &amp; code-integriteit&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;AI-rechten &amp; consent&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Architectuur</h1>
+<h2 id="ai-agent-amp-tools-patroon">AI Agent &amp; Tools-patroon</h2>
+<p>De systeemkern fungeert als <strong>Agent</strong>; plugins dienen als <strong>Tools</strong> die de AI
+dynamisch kan aanroepen. Elke plugin registreert zichzelf met een exacte
+JSON-beschrijving van zijn mogelijkheden; de agent matcht het request tegen
+de tools die beschikbaar zijn voor de huidige gebruiker en voert de
+gekozen tool uit.</p>
+<p>Voice-doorloop (de volledige pipeline):</p>
+<ol>
+<li>De client neemt audio op in <code>.wav</code> (16 kHz PCM) en post die naar de core.</li>
+<li>STT — de core stuurt de audio door naar een faster-whisper-container en
+ontvangt de getranscribeerde tekst.</li>
+<li>Agent — de tekst gaat naar het AI-model (mock matcher, lokale of cloud
+LLM — zie <a href="/nl/docs/agent-and-language/">agent-and-language</a>), dat het
+request matcht tegen de beschikbare tools.</li>
+<li>Tool-uitvoering — de core roept de <code>execute()</code> van de plugin aan; het
+resultaat is een object <code>{success, message?, data?, error?}</code> waarvan
+<code>message</code> is wat de gebruiker hoort.</li>
+<li>TTS &amp; response — piper synthetiseert het antwoord; de client krijgt
+JSON + de response-audio.</li>
+</ol>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>graph TD
+    Client[Flutter Client] --&gt;|1. POST .wav| Core[holai Core Node.js]
+    Core --&gt;|2. Transcribe| Whisper[Faster-Whisper]
+    Core --&gt;|3. Agent| Agent[AI Agent Layer]
+    Agent --&gt;|4. Tool| Plugins[Plugins Engine]
+    Plugins --&gt;|execute| Tool[Specific Plugin]
+    Core --&gt;|5. Synthesize| Piper[Piper TTS]
+    Core --&gt;|6. JSON + .wav| Client
+</pre><noscript>graph shown in the interactive version</noscript></div>
+<p>Details over toestand, plugins en opslag staan hieronder; het REST-oppervlak
+staat in <a href="/nl/docs/api/">api</a>, de admin-UI in <a href="/nl/docs/dashboard/">dashboard</a>.</p>
+<h2 id="de-toestand-leeft-in-de-database">De toestand leeft in de database</h2>
+<p>Gebruikers, instellingen, env-variabelen, de plugin-aan/uit-selectie, de
+plugin-lock en de AUDIT LOG leven in de SQLite-database (<code>holai.db</code>) — tabel
+<code>store</code> (één rij per logische store, JSON-waarde: users / settings / env /
+plugin-state / plugins-lock) en tabel <code>audit</code> (uitgesplitste filterkolommen +
+volledige event-JSON, echte SQL-filtering). De <code>store</code>-interface-klassen
+(<code>SqlStore</code>) zijn drop-in compatibel met oude JSON-file-stores, dus routes en
+services blijven onaangetast.</p>
+<ul>
+<li><code>holai.db</code> is de ENIGE persistente toestandslaag — geen JSON-fallback en
+geen migratie vanuit legacy-bestanden: een ontbrekende store-rij wordt bij
+het opstarten simpelweg gevuld met de defaults van de store. Het bestand
+leeft in de data dir (<code>data/holai.db</code>, <code>DB_PATH</code> overschrijft dit); een
+legacy-kopie in de root wordt bij de volgende start verplaatst.</li>
+<li>Bericht-/gespreksgeschiedenis wordt bewust NIET op deze manier
+gepersisteerd (voice-antwoorden zijn ephemere audio); retentie van het
+chat-log hoort bij de media store.</li>
+<li>Backup van de hele instance is de <strong>backup</strong>-plugin
+(<a href="/nl/docs/plugins/backup/">plugins/backup</a>): die levert een geplande zip van
+uitsluitend de db-snapshot (format 2 — de toestand van elke plugin zit
+binnen de db als <code>ctx.sqlStore</code>-rijen) naar Google
+Drive (standaard)/FTP/S3 en herstelt die op een verse instance. Handmatig:
+kopieer <code>holai.db</code> (+ mediadirs). Legacy zips in format 1 met
+<code>data/plugin-data/**</code> erin restaureren nog steeds — de plugins importeren
+hun JSON-bestanden weer in de db bij de eerste lezing. Het verwijderen
+van het db-bestand reset het huishouden in feite volledig
+(users/settings/env/plugin-selectie keren terug naar defaults: default
+admin/admin, mock provider, geen env-sleutels).</li>
+</ul>
+<h2 id="rechten-amp-rollen">Rechten &amp; rollen</h2>
+<p>Toegangscontrole is verdeeld in twee lagen: <strong>wie vraagt</strong> (gebruikersrollen)
+en <strong>wat een plugin mag</strong> (permission scopes). Beide worden door de core
+afgedwongen voordat er een tool wordt uitgevoerd.</p>
+<h3 id="gebruikersrollen">Gebruikersrollen</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Wie</th>
+<th>Mogelijkheden</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin</code></td>
+<td>Eigenaar</td>
+<td>Alles: plugins installeren/bijwerken/verwijderen, env-config, wisselen van AI-provider, gebruikersbeheer</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Familielid</td>
+<td>Alle plugins aanroepen met <code>minRole: user</code>, apparaatstatussen bekijken</td>
+</tr>
+<tr>
+<td><code>guest</code></td>
+<td>Tijdelijk</td>
+<td>Alleen plugins met <code>minRole: guest</code> (lampen, muziek); geen toegang tot geschiedenis, geen gevoelige tools</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>Kinderen</td>
+<td>Gewhitelistte tools + tijdsbeperkingen (stille uren). De rol-poort laat alleen tools door die op het laagste <code>kid</code>-niveau zijn gedeclareerd — gasten en gebruikers halen die ook (licht, muziek, tijd/alarms); de witte lijst per gebruiker versmalt verder — sloten, camera&#39;s, backups etc. blijven onbereikbaar</td>
+</tr>
+</tbody></table>
+<p>Rolbepaling:</p>
+<ol>
+<li>Clients authentiseren met een JWT (uitgegeven bij login); de rol zit
+ingebed in het token.</li>
+<li>Voor voice mapt een optionele sprekerherkenningsstap (voice embedding)
+de audio op een huishoudprofiel; bij lage betrouwbaarheid valt het
+request terug op de rol met de minste rechten (<code>guest</code>).</li>
+</ol>
+<h3 id="permission-scopes">Permission scopes</h3>
+<p>Plugins declareren wat ze nodig hebben in <code>manifest.json</code>. De Agent ziet
+alleen de tools die de huidige gebruiker mag aanroepen, en bij de
+tool-uitvoering worden de scopes opnieuw gecontroleerd
+(defense in depth):</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;manage_light&quot;,
+  &quot;permissions&quot;: {
+    &quot;scopes&quot;: [&quot;devices:lights:write&quot;],
+    &quot;minRole&quot;: &quot;user&quot;
+  }
+}
+</code></pre>
+<p>Scope-conventie: <code>&lt;domain&gt;:&lt;resource&gt;:&lt;action&gt;</code> — bijv.
+<code>devices:lights:write</code>, <code>media:music:play</code>, <code>system:exec</code>,
+<code>data:history:read</code>, <code>network:external</code> (elke uitgaande HTTP-call vanuit
+een plugin).</p>
+<p>Interne (core-)operaties gebruiken dezelfde conventie:
+<code>plugins:install</code> / <code>plugins:update</code> / <code>plugins:remove</code>, <code>env:write</code>
+(waarden worden in responses altijd gemaskeerd), <code>settings:ai-provider</code>.</p>
+<h3 id="afdwingingsflow">Afdwingingsflow</h3>
+<pre><code class="language-text">voice/HTTP request → auth token / speaker ID → role
+    → tool list filtered by role (the LLM only sees allowed tools)
+    → agent picks tool → callTool()
+    → permission check: role ≥ minRole AND scopes ⊆ user&#39;s granted scopes
+    → execute → audit log (who, which tool, args, result, timestamp)
+</code></pre>
+<p>Elke uitvoering wordt weggeschreven naar de audit log, zichtbaar in het
+Admin Dashboard — zo kun je altijd beantwoorden &quot;welk commando heeft om 3
+uur &#39;s nachts de lampen uitgezet&quot;.</p>
+<h3 id="rechten-amp-toestemmingen-configureren-hoe-doe-je-dat">Rechten &amp; toestemmingen configureren (hoe doe je dat)</h3>
+<p>Alles leeft in het dashboard; geen configuratiebestand nodig.</p>
+<table>
+<thead>
+<tr>
+<th>Wat</th>
+<th>Waar</th>
+<th>Stuurt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accounts &amp; rollen</td>
+<td><strong>Gebruikers</strong></td>
+<td>gebruikers aanmaken, de rol kiezen (<code>admin</code>/<code>user</code>/<code>guest</code>/<code>kid</code>), wachtwoorden</td>
+</tr>
+<tr>
+<td>Tool-witte lijst per gebruiker</td>
+<td><strong>Gebruikers</strong> → „toegestane tools&quot;</td>
+<td>multiselect over de momenteel geïnstalleerde tools (schakelchips, opgeslagen als komma-gescheiden lijst, <code>tuya, media_library</code>); leeg = alles wat de rol toestaat. Gefilterde tools verdwijnen uit de toollenlijst van het LLM EN worden bij uitvoering geweigerd</td>
+</tr>
+<tr>
+<td>AI-rechtenmodi</td>
+<td><strong>AI-rechten</strong></td>
+<td>per gebruiker: <code>altijd toestaan</code> / <code>elke keer vragen</code> / <code>weigeren</code> voor externe providers, stuuracties van tools, losse apparaten, losse scenario&#39;s (zie „AI-rechten &amp; consent&quot; hieronder); de „Altijd”-knop in de consent-dialoog schrijft naar dezelfde opslag</td>
+</tr>
+<tr>
+<td>Stille uren voor kinderen</td>
+<td><strong>Gebruikers</strong> → stille-uren-schakelaar + begin/einde</td>
+<td>tijdens het venster wordt elke tool-aanroep van het kind geweigerd (403, vóórdat er ook maar iets loopt)</td>
+</tr>
+<tr>
+<td>Plugin-scopes</td>
+<td><strong>Marketplace</strong> bij installatie</td>
+<td>de gedeclareerde scopes worden getoond en eenmaal per installatie/update goedgekeurd; niet per gebruiker</td>
+</tr>
+<tr>
+<td>Speaker-identiteit</td>
+<td><code>config.yaml</code> van de speaker (<code>core.username/password</code>)</td>
+<td>elke speaker logt in ALS een huishoudgebruiker — de speaker in de kinderkamer logt in met het kinderaccount, dus rol, witte lijst, stille uren en consent gelden ook daar</td>
+</tr>
+</tbody></table>
+<p>Een praktische kindersetup:</p>
+<ol>
+<li>Maak het kind-account aan met rol <code>kid</code> (de eigen login werkt ook in een
+eigen telefoon-/tablet-app van het kind).</li>
+<li>Zet de tools op de witte lijst die het kind mag gebruiken — bijv. <code>tuya</code>
+voor de lamp in zijn kamer en <code>media_library</code> voor muziek. Let op de
+beperking in twee lagen: een <code>kid</code> moet eerst het <code>minRole</code> van elke tool
+halen (alleen licht, muziek en tijd/alarms zijn op het laagste <code>kid</code>-niveau
+gedeclareerd — dat halen gasten ook — sloten, camera&#39;s, backups, scenario&#39;s, webacties blijven
+voor kinderen onbereikbaar wat de witte lijst ook zegt), en de witte
+lijst versmalt daarna wat overblijft.</li>
+<li>Zet de stille uren aan (bijv. 21 → 7): &#39;s nachts beantwoordt de AI alleen
+algemene vragen — elke tool-aanroep wordt met een heldere melding geweigerd.</li>
+<li>Geef het kind een <strong>eigen speaker</strong>: richt diens <code>config.yaml</code> op de core
+met gebruikersnaam/wachtwoord van het kind. Spraakverzoeken van die speaker
+draaien onder de rol van het kind — witte lijst, stille uren en
+AI-rechtenmodi gelden precies zoals op zijn telefoon. Een algemene vraag
+krijgt &#39;s nachts nog steeds antwoord (geen tool, geen provider als het
+lokale model antwoordt), het huis bedienen niet.</li>
+<li>Consent voor het kind: een <code>ask</code>-verzoek van het kind wordt beantwoord
+door de dialoog van zijn eigen app óf door <strong>elke admin</strong> (de ouder) —
+de app van de ouder toont de open verzoeken van het hele huishouden en
+kan ze op afstand goed- of afkeuren. „Altijd toestaan” wordt daarmee
+feitelijk een ouderlijke beslissing.</li>
+</ol>
+<p>Alles wat het kind doet komt in hetzelfde auditlog terecht (gebruiker, tool,
+argumenten, resultaat) — inclusief welke externe provider antwoordde, wanneer
+om consent werd gevraagd en wie het verleende.</p>
+<h2 id="waar-gewijzigde-code-thuishoort">Waar gewijzigde code thuishoort</h2>
+<p>Belangrijkste punten uit de bronlayout (de core is <code>server/src/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Bestanden</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP-entry + serveren van plugin-UI</td>
+<td><code>server/src/index.js</code></td>
+</tr>
+<tr>
+<td>Plugin-laden, route-mounting, tool-filtering</td>
+<td><code>server/src/core/PluginManager.js</code></td>
+</tr>
+<tr>
+<td>Gestagede plugin-updates, npm-marketplace</td>
+<td><code>server/src/core/PluginUpdater.js</code></td>
+</tr>
+<tr>
+<td>SQLite-toestand + audit</td>
+<td><code>server/src/core/sqlStore.js</code>, <code>server/src/core/audit.js</code></td>
+</tr>
+<tr>
+<td>Voice-pipeline-routes</td>
+<td><code>server/src/routes/voice.js</code>, <code>server/src/routes/chat.js</code></td>
+</tr>
+<tr>
+<td>Agent + LLM-providers</td>
+<td><code>server/src/services/agent.js</code></td>
+</tr>
+<tr>
+<td>Tunnel voor externe toegang</td>
+<td><code>server/src/services/hubSession.js</code>, <code>hub/server.js</code></td>
+</tr>
+<tr>
+<td>Machine-auth voor plugin→core-calls</td>
+<td><code>server/src/core/auth.js</code> (JWT_SECRET)</td>
+</tr>
+</tbody></table>
+<h2 id="ai-afbakening-amp-code-integriteit">AI-afbakening &amp; code-integriteit</h2>
+<p>Een externe AI met geïnjecteerde prompt (of gewoon buggy) mag nooit in staat zijn holai-code te patchen of bij het OS te komen. De verdediging is gelaagd:</p>
+<ul>
+<li><strong>Het agent-oppervlak is een gesloten toollenlijst.</strong> Het model kan alleen <code>{tool, args}</code> uitbrengen tegen de manifests die het kreeg, en <code>callTool</code> valideert elke aanroep opnieuw: onbekende parameters worden geweigerd, <code>enum</code>-velden (bijv. <code>action: on|off</code> bij het licht, <code>action: status|run</code> bij de backup) werken als waardewitte lijst, string-/getaltypes worden strikt gecontroleerd (<code>PluginManager.validateArgs</code>). Geen enkel schema bevat vrije shell-strings, paden of codefragmenten — een „voer commando uit”-tool bestaat niet. Rol, scopes en (voor kinderen) stille uren worden bij uitvoering opnieuw gecontroleerd, niet alleen bij het samenstellen van de lijst.</li>
+<li><strong>Gevaarlijke primitieven zijn nooit agent-tools.</strong> Schrijfrechten op codeniveau (marketplace-installatie, plugin-herstel, migraties) en het starten van processen (esphome-compilatie, backup-CLI) leven uitsluitend achter admin-routes van het dashboard; de voor de agent zichtbare backup-tool kan alleen <code>status</code>/<code>run</code>. Plugin-pakketten komen van de marketplace die de admin koos — een installatie door de admin is een expliciete vertrouwensbeslissing.</li>
+<li><strong>OS-niveau (Docker-deployment).</strong> De core-container draait met een <strong>rootbestandssysteem dat alleen leesbaar is</strong> (<code>read_only: true</code>, <code>/tmp</code> op tmpfs): <code>server/src</code>, <code>node_modules</code> en <code>dashboard/dist</code> zijn tijdens runtime fysiek onbeschrijfbaar — zelfs een volledig gecompromitteerd proces kan de code niet wijzigen; alleen de plugin-bind-mount, het datavolume en <code>/tmp</code> zijn beschrijfbaar, en de Linux-capabilities zijn afgepakt (<code>cap_drop: [ALL]</code>, <code>no-new-privileges</code>). Een gemanipuleerd plugin-bestand is het enige resterende persistente codepad — bekijk de plugins-map even nauwkeurig als de marketplace.</li>
+<li><strong>Zonder Docker (bare metal).</strong> Draai <code>npm start</code> onder een toegewijde, niet-administratieve OS-gebruiker en ontneem die gebruiker schrijfrecht (NTFS-ACL / chmod) op <code>server/src</code>, <code>server/dashboard</code> en <code>node_modules</code>. Dan kan het Node-proces zijn eigen code niet patchen, zelfs niet als een laag bezwijkt.</li>
+</ul>
+<p>Integriteit is observeerbaar: elke tool-aanroep, plugin-installatie/-herstel en rechtenwijziging komt met de handelende gebruiker in het auditlog terecht.</p>
+<h2 id="ai-rechten-amp-consent">AI-rechten &amp; consent</h2>
+<p>Een eigen laag boven de code-integriteit: WAT de AI zelfstandig mag gebruiken, per gebruiker. Drie modi per object — <strong>allow</strong> (handelt vrij), <strong>ask</strong> (elk gebruik wacht op bevestiging: een dialoog in de app, een gesproken ja-nee op de speaker; de standaard) en <strong>deny</strong> (de AI mag het niet aanraken). Objecten:</p>
+<table>
+<thead>
+<tr>
+<th>soort</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>provider</code></td>
+<td>een externe AI-dienst (openrouter, openai, anthropic) — queries verlaten het huis niet zonder consent; lokaal ollama/llamacpp vraagt nooit</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>de stuuracties van een tool (muziek afspelen, in de kluis schrijven, een scenario starten …) — alleen-lezen queries vragen nooit</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>één bestuurbaar apparaat (tuya control per opgelost apparaat, manage_light-kamers)</td>
+</tr>
+<tr>
+<td><code>scenario</code></td>
+<td>één door de gebruiker gedefinieerd scenario (een door de AI gestarte run)</td>
+</tr>
+</tbody></table>
+<p>Mechaniek: de poort (<code>src/core/consent.js</code>) controleert de modus; bij <code>ask</code> publiceert hij een <code>consent.request</code>-event en houdt de pijplijn aan tot de gebruiker antwoordt (<code>POST /consent/respond</code>, timeout ~45 s → weigering). De Flutter-client toont de dialoog (één keer toestaan / altijd / weigeren); de speaker-bridge spreekt de vraag uit en leest het gesproken ja-nee. „Altijd” verheft de modus van het object. Moduswijzigingen beheert de admin in het dashboard (pagina AI-rechten) en komen in het auditlog.</p>
+<p>Door de gebruiker geschreven logica vraagt nooit: autostart van scenario&#39;s (event, voorwaarde, schema) en geketende stappen lopen zonder de poort — de scenario-editor is de uitdrukkelijke wil van de gebruiker. Mechanisch: de kern markeert elke plugin-pseudogebruiker-aanroep met <code>ctx.aiCall = false</code> (PluginManager) en de poort-plugins (tuya, manage_light, scenarios) slaan dan <code>ctx.confirm</code> over — een aanroep uit de chat of het dashboard door een echte gebruiker vraagt nog steeds. Zo kan een externe AI geen apparaat bedienen zonder consent, en verleende consent wordt ingetrokken door de modus op <code>deny</code> te zetten in het dashboard.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/getting-started/" data-astro-cid-hcr6y5nv>← Aan de slag</a> <a class="btn btn-mint" href="/nl/docs/agent-and-language/" data-astro-cid-hcr6y5nv>De agent en de antwoordtaal →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

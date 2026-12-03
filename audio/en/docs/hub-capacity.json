@@ -1,0 +1,40 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 449.94,
+  "title": "Hub capacity planning — VPS sizing per number of users",
+  "slug": "hub-capacity",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 26.231
+    },
+    {
+      "id": "c3",
+      "start": 126.779
+    },
+    {
+      "id": "c4",
+      "start": 160.626
+    },
+    {
+      "id": "c5",
+      "start": 222.168
+    },
+    {
+      "id": "c6",
+      "start": 323.511
+    },
+    {
+      "id": "c7",
+      "start": 412.422
+    }
+  ]
+}

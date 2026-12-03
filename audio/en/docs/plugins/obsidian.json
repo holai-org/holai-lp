@@ -1,0 +1,40 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 444.831,
+  "title": "obsidian — the household's knowledge base (\"second brain\")",
+  "slug": "plugins/obsidian",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 28.139
+    },
+    {
+      "id": "c3",
+      "start": 90.765
+    },
+    {
+      "id": "c4",
+      "start": 213.821
+    },
+    {
+      "id": "c5",
+      "start": 297.336
+    },
+    {
+      "id": "c6",
+      "start": 333.891
+    },
+    {
+      "id": "c7",
+      "start": 363.767
+    }
+  ]
+}

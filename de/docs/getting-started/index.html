@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="de" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Erste Schritte — holai docs</title><meta name="description" content="Ein Skript installiert auf jedem OS eine voll lauffähige Instanz. Danach dient es als Manager und Doctor (./setup.sh / ./setup.ps1, Modi siehe unten)."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Erste Schritte — holai docs"><meta property="og:description" content="Ein Skript installiert auf jedem OS eine voll lauffähige Instanz. Danach dient es als Manager und Doctor (./setup.sh / ./setup.ps1, Modi siehe unten)."><meta property="og:type" content="article"><meta property="og:url" content="/de/docs/getting-started/"><meta property="og:locale" content="de_DE"><link rel="canonical" href="/de/docs/getting-started/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/getting-started/"><link rel="alternate" hreflang="ru" href="/ru/docs/getting-started/"><link rel="alternate" hreflang="es" href="/es/docs/getting-started/"><link rel="alternate" hreflang="de" href="/de/docs/getting-started/"><link rel="alternate" hreflang="pl" href="/pl/docs/getting-started/"><link rel="alternate" hreflang="fr" href="/fr/docs/getting-started/"><link rel="alternate" hreflang="nl" href="/nl/docs/getting-started/"><link rel="alternate" hreflang="x-default" href="/docs/getting-started/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/de/docs/getting-started/#doc","name":"Erste Schritte","url":"https://holai.org/de/docs/getting-started/","description":"Ein Skript installiert auf jedem OS eine voll lauffähige Instanz. Danach dient es als Manager und Doctor (./setup.sh / ./setup.ps1, Modi siehe unten).","inLanguage":"de","dateModified":"2026-11-07","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/de/docs/getting-started/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/de/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/de/docs/"},{"@type":"ListItem","position":3,"name":"Erste Schritte","item":"https://holai.org/de/docs/getting-started/"}]},{"@type":"AudioObject","@id":"https://holai.org/de/docs/getting-started/#audio","name":"Diese Seite anhören — Erste Schritte","description":"Ein Skript installiert auf jedem OS eine voll lauffähige Instanz. Danach dient es als Manager und Doctor (./setup.sh / ./setup.ps1, Modi siehe unten).","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/de/docs/getting-started.webm","duration":"PT519S","inLanguage":"de","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/de/docs/getting-started/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Erste Schritte" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/de/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/de/docs/" class data-astro-cid-hcr6y5nv>holai-Dokumentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/getting-started/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Erste Schritte</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent und Antwortsprache</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/api/" class data-astro-cid-hcr6y5nv>API-Referenz</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-Dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/hub/" class data-astro-cid-hcr6y5nv>Fernzugriff über einen Hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/client/" class data-astro-cid-hcr6y5nv>Der Client (Flutter-App)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vertrag)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-Marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — Zip-Backups für die Katastrophenrettung und deren Rückgängigmachen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung aus dem Browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — der Agent schreibt in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — Raumbeleuchtung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Mediathek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — die Wissensbasis des Haushalts („zweites Gehirn&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — das lokale interne LLM des Assistenten</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — Ort, Uhrzeit und dein Tag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — Heimautomatisierungen aus Gerätebedingungen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — Smart-Geräte aus dem Tuya-Ökosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/getting-started/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/getting-started/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/getting-started/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><strong data-astro-cid-hcr6y5nv>DE</strong><a href="/pl/docs/getting-started/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/getting-started/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/getting-started/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopieren" data-copied-label="Kopiert!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/de/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/getting-started/" data-astro-cid-hcr6y5nv>Erste Schritte</a>  </nav> <div class="audioplayer glass" data-ap data-lang="de" data-audio-src="/audio/de/docs/getting-started.webm" data-manifest="/audio/de/docs/getting-started.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Erste Schritte&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Schnellinstallation&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Voice-Modelle&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Installer-Modi&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Hardware-Auto-Tuning (GPU / Edge-NPU / Modellgröße)&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Hinweise zum ersten Lauf&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Konfiguration (.env neben docker-compose.yml)&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Wo liegen meine Daten?&quot;}]" data-labels="{&quot;title&quot;:&quot;Diese Seite anhören&quot;,&quot;play&quot;:&quot;Audioversion abspielen&quot;,&quot;pause&quot;:&quot;Audioversion pausieren&quot;,&quot;back15&quot;:&quot;15 Sekunden zurück&quot;,&quot;fwd15&quot;:&quot;15 Sekunden vor&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Kapitel&quot;,&quot;linkMoment&quot;:&quot;Link zu dieser Stelle kopieren&quot;,&quot;copied&quot;:&quot;Link kopiert&quot;,&quot;loading&quot;:&quot;Audio wird geladen…&quot;,&quot;fail&quot;:&quot;Die Audioversion ist gerade nicht verfügbar.&quot;,&quot;progressAria&quot;:&quot;Audio-Fortschrittsleiste&quot;,&quot;qWord&quot;:&quot;Frage:&quot;,&quot;aWord&quot;:&quot;Antwort:&quot;,&quot;chIntro&quot;:&quot;Über holai&quot;,&quot;chHero&quot;:&quot;Kurz gesagt&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Diese Seite anhören</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-Fortschrittsleiste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 Sekunden zurück" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Audioversion abspielen" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 Sekunden vor" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Link zu dieser Stelle kopieren" title="Link zu dieser Stelle kopieren" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Kapitel</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Erste Schritte</h1>
+<p>Ein Skript installiert auf jedem OS eine voll lauffähige Instanz. Danach dient
+es als Manager und Doctor (<code>./setup.sh</code> / <code>./setup.ps1</code>, Modi siehe unten).</p>
+<h2 id="schnellinstallation">Schnellinstallation</h2>
+<pre><code class="language-sh"># Linux / macOS — ein Einstiegspunkt
+bash &lt;(curl -fsSL https://raw.githubusercontent.com/holai-org/holai/main/setup.sh)
+# — oder nach dem Klonen: ./setup.sh
+</code></pre>
+<pre><code class="language-powershell"># Windows
+iwr https://raw.githubusercontent.com/holai-org/holai/main/setup.ps1 -OutFile setup.ps1; ./setup.ps1
+</code></pre>
+<p>Das Skript fragt ab:</p>
+<ol>
+<li><strong>Quelle</strong> — klonet das holai-Repository in das gewählte Verzeichnis, wenn
+es eigenständig läuft (git; ohne git fällt es auf ein GitHub-Zipball
+zurück).</li>
+<li><strong>Docker</strong> — prüft die Engine; fehlt sie, bietet es an, sie direkt aus dem
+Skript zu installieren (Linux: Paketmanager der Distribution oder
+get.docker.com; macOS/Windows: Docker Desktop via brew/winget oder
+Download-Seite, dann wartet es).</li>
+<li><strong>Voice-Modelle</strong> — welche Piper-Stimmen in der Instanz sein sollen
+(Mehrfachauswahl aus einer nummerierten Preset-Liste; Standard Englisch) →
+<code>PIPER_VOICES</code> in <code>.env</code>.</li>
+<li><strong>Spracherkennung</strong> — die Größe des faster-whisper-Modells (tiny bis
+medium) → <code>WHISPER_MODEL</code>.</li>
+<li><strong>Fertig gebaute Plugins</strong> — standardmäßig alle deaktiviert; das Skript
+listet, was in fester Reihenfolge installiert werden kann (1 esphome,
+2 google_docs, 3 cameras) und aktiviert die gewählten (Sequenzauswahl wie
+<code>1 2</code>).</li>
+<li><strong>ESPHome-Kompilieren</strong> — wird nur gefragt, wenn esphome ausgewählt wurde;
+der Standard ist das Web-UI (Flashen über web.esphome.io, nichts
+zusätzlich heruntergeladen), der lokale Compile-Dienst (~+2 GB, Compose-
+Profil <code>flash</code>) ist explizit opt-in. Wurde cameras gewählt, wird das
+Profil <code>cameras</code> auf dieselbe Weise angeboten.</li>
+<li><strong>Admin-Passwort</strong> — ein starkes generieren (Standard), <code>admin/admin</code>
+behalten oder eines eingeben.</li>
+</ol>
+<p>Danach schreibt es <code>.env</code> (<code>JWT_SECRET</code> zufällig, <code>PORT</code>, <code>PIPER_VOICES</code>,
+<code>WHISPER_MODEL</code>), führt <code>docker compose up -d --build</code> aus (+ gewählte
+Profile), wartet, bis der Core antwortet, übernimmt die Plugin-Auswahl und das
+Passwort und gibt schließlich die Admin-URI <code>http://localhost:&lt;port&gt;/admin</code>
+aus — und öffnet sie.</p>
+<h2 id="voice-modelle">Voice-Modelle</h2>
+<p>Die gewählten Stimmen werden beim ersten Start des TTS-Containers automatisch
+heruntergeladen (persistent in <code>ai-models/piper/</code>). Weitere Stimmen werden
+von Hand von <a href="https://huggingface.co/rhasspy/piper-voices">https://huggingface.co/rhasspy/piper-voices</a> bezogen — für eine
+Stimme gehören BEIDE Dateien, <code>&lt;voice&gt;.onnx</code> und <code>&lt;voice&gt;.onnx.json</code>, nach
+<code>ai-models/piper/</code>. Der Dateiname ohne die <code>.onnx</code>-Endung ist ein
+<code>PIPER_VOICES</code>-Eintrag in <code>.env</code> (bei mehreren kommasepariert; die erste ist
+die Standardstimme der Instanz).</p>
+<h2 id="installer-modi">Installer-Modi</h2>
+<p>Das Skript entscheidet selbst, was zu tun ist (oder akzeptiert den Modus als
+Argument: <code>setup | manage | doctor</code>).</p>
+<ul>
+<li><strong>Nicht installiert</strong> → <code>setup</code> (der Frageblock oben). Danach zeigt die
+Zusammenfassung auf dasselbe Skript für Verwaltung und Gesundheitsprüfung.</li>
+<li><strong>Instanz erkannt</strong> (eine <code>.env</code> im Repo oder ein laufender Core-Container)
+→ Menü: <code>manage</code> oder <code>doctor</code>.<ul>
+<li><code>manage</code> — aktuell eine Funktion: ein neues Voice-Modell herunterladen.
+Die gewählten Stimmen werden an <code>PIPER_VOICES</code> in der <code>.env</code> angehängt,
+der TTS-Container wird neu erstellt (lädt fehlende Stimmen beim Start
+nach) und das Skript wartet, bis jede Datei in <code>ai-models/piper/</code>
+erscheint. Manuelles Hinzufügen von Modellen (huggingface-Dateien →
+dasselbe Verzeichnis) bleibt jederzeit möglich.</li>
+<li><code>doctor</code> — PASS/WARN/FAIL-Tabelle: Docker-Engine, Quellen vorhanden,
+Plausibilität der <code>.env</code> (<code>JWT_SECRET</code> weit weg vom Compose-Standard,
+<code>PIPER_VOICES</code> / <code>WHISPER_MODEL</code> gesetzt), Vorhandensein jeder
+ -Stimmendatei in <code>ai-models/piper/</code>, laufende Container core/stt/tts,
+optionale Profile esphome/cameras-worker und die HTTP-Antwort des Cores.
+Bricht mit Nicht-Null ab, wenn FAILs auftreten, damit CI/Supervisoren
+sich einklinken können.</li>
+</ul>
+</li>
+</ul>
+<h2 id="hardware-auto-tuning-gpu-edge-npu-modellgröße">Hardware-Auto-Tuning (GPU / Edge-NPU / Modellgröße)</h2>
+<p>Der Installer erkennt die Maschine während <code>setup</code> und stellt den Speech-Stack ein:</p>
+<ul>
+<li><strong>GPU-Erkennung</strong> — <code>nvidia-smi</code> vorhanden (Windows/Linux) → das
+CUDA-Speaches-Image wird verwendet (<code>STT_IMAGE=…:latest-cuda</code> in der
+<code>.env</code>) und das optionale Override <code>docker-compose.gpu.yml</code> (GPU-
+Reservierungen für stt, ollama, cameras-worker) wird über
+<code>COMPOSE_FILE=…</code> in der <code>.env</code> eingebunden. Docker Desktop macht den
+<code>nvidia</code>-Runtime von Haus aus verfügbar; unter Linux braucht man das
+NVIDIA Container Toolkit. Piper TTS bleibt auf der CPU — es ist
+audio-dsp-groß, ein GPU würde nichts bringen.</li>
+<li><strong>Whisper-Modell nach Hardware</strong> (der Installer zeigt einen Vorschlag +
+Standard): GPU-VRAM ≥ 10 GB → <code>large-v3</code>; GPU-VRAM ≥ 4 GB → <code>medium</code>;
+CPU mit ≥ 8 GB RAM → <code>small</code>; ≥ 4 GB RAM → <code>base</code>; sonst <code>tiny</code>. Die
+Antwortsprache wird dadurch nicht beeinflusst (siehe
+<a href="/de/docs/agent-and-language/">agent-and-language</a> — medium und größer behalten
+die mehrsprachige Genauigkeit).</li>
+<li><strong>Edge-Geräte</strong> — ein optionaler Google Coral USB TPU (cameras YOLO) wird
+unter Linux per USB-ID erkannt und als Hinweis angeboten
+(<code>CAMERAS_MODEL=…_edgetpu.tflite</code> + der <code>devices:</code>-Block im Camera-Service
+des Compose); der Nutzer installiert ihn explizit. Die GPU-Datei aktiviert
+Edge-Geräte nie selbst.</li>
+<li><strong>doctor</strong> prüft das Paar auf Zusammenpassen: ein <code>cuda</code>-STT-Image ohne den
+<code>nvidia</code>-Docker-Runtime ist ein WARN mit Ein-Zeilen-Fix (diesen
+<code>STT_IMAGE</code> zurück auf <code>latest-cpu</code> stellen).</li>
+<li>Wird der Installer auf derselben Instanz erneut ausgeführt, ändert er diese
+Einstellungen nur, wenn der Modus es explizit verlangt (repair darf bei
+einer Abweichung eine Korrektur vorschlagen, setup-Fragen überschreiben
+gewählte Werte nie stillschweigend).</li>
+</ul>
+<p>Prüfung einer laufenden Installation: <code>http://localhost:8080/admin</code> öffnen
+(Standard <code>admin</code>/<code>admin</code> — ändern!) und die Gesundheitskarten der Übersicht
+ansehen. Siehe auch <a href="/de/docs/dashboard/">dashboard</a>.</p>
+<h2 id="hinweise-zum-ersten-lauf">Hinweise zum ersten Lauf</h2>
+<ul>
+<li>Docker lädt die Basis-Images und baut den Core (einige Minuten).</li>
+<li>Die erste <strong>Voice-Anfrage</strong> löst einen einmaligen Download des STT-Modells
+aus (~500 MB in ein Docker-Volume) — die erste Transkription ist langsam,
+spätere sind schnell.</li>
+<li>Stimmen werden nach <code>./ai-models/piper/</code> heruntergeladen (auf dem Host
+persistiert).</li>
+<li>Das Admin-Passwort sofort ändern (Users-Screen) und ein echtes
+<code>JWT_SECRET</code> setzen — die Standards gibt es nur für einen schnellen ersten
+Blick.</li>
+</ul>
+<h2 id="konfiguration-env-neben-docker-compose-yml">Konfiguration (<code>.env</code> neben <code>docker-compose.yml</code>)</h2>
+<pre><code class="language-dotenv">JWT_SECRET=long-random-string-of-your-choosing   # default: dev value — CHANGE FOR REAL USE
+PIPER_VOICES=en_US-lessac-medium de_DE-thorsten-medium   # space-separated; first = default
+</code></pre>
+<p>Es existiert auch eine vordefinierte Dev-Variante: <code>docker compose --env-file .env.dev up -d --build</code>.</p>
+<p>Nützliche Variablen, die sich per <code>docker-compose.yml</code>-Mapping weiter
+einstellen lassen:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Bedeutung / Standard</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STT_URL</code> / <code>TTS_URL</code> / <code>TTS_TTS_PATH</code></td>
+<td>wo der Core die Speech-Container findet</td>
+</tr>
+<tr>
+<td><code>STT_MODEL</code></td>
+<td>faster-whisper-Modell-ID (<code>Systran/faster-whisper-small</code>)</td>
+</tr>
+<tr>
+<td><code>STT_DETECT_LANGUAGE</code></td>
+<td><code>false</code> deaktiviert die automatische Spracherkennung pro Aufnahme</td>
+</tr>
+<tr>
+<td><code>NPM_REGISTRY</code></td>
+<td>npm-Registry-Spiegel für den Marketplace</td>
+</tr>
+<tr>
+<td><code>TOOL_TIMEOUT_MS</code></td>
+<td>Timeout für Tool-Ausführungen</td>
+</tr>
+<tr>
+<td><code>ESPHOME_CMD</code></td>
+<td>Befehl einer lokalen esphome-CLI (oder das Profil <code>flash</code> starten — <a href="/de/docs/plugins/esphome/">plugins/esphome</a>)</td>
+</tr>
+</tbody></table>
+<h2 id="wo-liegen-meine-daten">Wo liegen meine Daten?</h2>
+<table>
+<thead>
+<tr>
+<th>Pfad / Volume</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Docker-Volume <code>core-data</code> (<code>/app/data</code>)</td>
+<td>Antwort-Audio, Datenverzeichnisse pro Plugin</td>
+</tr>
+<tr>
+<td>SQLite <code>holai.db</code> (Datenverzeichnis / <code>DB_PATH</code>)</td>
+<td>Nutzer, Einstellungen, Env-Variablen, Plugin Enable/Disable + Lock, Audit-Log, Home-Identität</td>
+</tr>
+<tr>
+<td><code>./server/plugins/</code> (Host-Bind)</td>
+<td>installierte + Marketplace-Plugins, <code>.versions/</code></td>
+</tr>
+<tr>
+<td><code>./ai-models/piper/</code> (Host)</td>
+<td>Piper-Stimmenmodelle (siehe <code>PIPER_VOICES</code>)</td>
+</tr>
+<tr>
+<td>Docker-Volume <code>stt-cache</code></td>
+<td>heruntergeladenes Whisper-Modell</td>
+</tr>
+</tbody></table>
+<p>Sichere <code>core-data</code> + <code>./server/plugins/</code> und du kannst die Installation
+überallhin umziehen. Das State-Modell selbst ist in
+<a href="/de/docs/architecture/">architecture</a> beschrieben.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Aktualisiert: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/de/docs/" data-astro-cid-hcr6y5nv>← holai-Dokumentation</a> <a class="btn btn-mint" href="/de/docs/architecture/" data-astro-cid-hcr6y5nv>Architektur →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

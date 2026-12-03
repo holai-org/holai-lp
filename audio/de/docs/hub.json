@@ -1,0 +1,40 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 645.442,
+  "title": "Fernzugriff über einen Hub",
+  "slug": "hub",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 18.817
+    },
+    {
+      "id": "c3",
+      "start": 94.454
+    },
+    {
+      "id": "c4",
+      "start": 192.706
+    },
+    {
+      "id": "c5",
+      "start": 287.948
+    },
+    {
+      "id": "c6",
+      "start": 548.806
+    },
+    {
+      "id": "c7",
+      "start": 633.324
+    }
+  ]
+}

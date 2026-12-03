@@ -1,0 +1,52 @@
+{
+  "lang": "en",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 559.658,
+  "title": "Plugin marketplace (npm)",
+  "slug": "marketplace",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 26.336
+    },
+    {
+      "id": "c3",
+      "start": 105.018
+    },
+    {
+      "id": "c4",
+      "start": 131.182
+    },
+    {
+      "id": "c5",
+      "start": 237.12
+    },
+    {
+      "id": "c6",
+      "start": 280.694
+    },
+    {
+      "id": "c7",
+      "start": 396.584
+    },
+    {
+      "id": "c8",
+      "start": 486.557
+    },
+    {
+      "id": "c9",
+      "start": 520.489
+    },
+    {
+      "id": "c10",
+      "start": 525.491
+    }
+  ]
+}

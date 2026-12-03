@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="fr" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Le client (application Flutter) — holai docs</title><meta name="description" content="client/ — client centré sur la voix pour le core holai : téléphones (Android/iOS) et web. Sous-page pour les spécificités du hub : hub ; le REST qu'il consomme est documenté dans a"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Le client (application Flutter) — holai docs"><meta property="og:description" content="client/ — client centré sur la voix pour le core holai : téléphones (Android/iOS) et web. Sous-page pour les spécificités du hub : hub ; le REST qu'il consomme est documenté dans a"><meta property="og:type" content="article"><meta property="og:url" content="/fr/docs/client/"><meta property="og:locale" content="fr_FR"><link rel="canonical" href="/fr/docs/client/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/client/"><link rel="alternate" hreflang="ru" href="/ru/docs/client/"><link rel="alternate" hreflang="es" href="/es/docs/client/"><link rel="alternate" hreflang="de" href="/de/docs/client/"><link rel="alternate" hreflang="pl" href="/pl/docs/client/"><link rel="alternate" hreflang="fr" href="/fr/docs/client/"><link rel="alternate" hreflang="nl" href="/nl/docs/client/"><link rel="alternate" hreflang="x-default" href="/docs/client/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/fr/docs/client/#doc","name":"Le client (application Flutter)","url":"https://holai.org/fr/docs/client/","description":"client/ — client centré sur la voix pour le core holai : téléphones (Android/iOS) et web. Sous-page pour les spécificités du hub : hub ; le REST qu'il consomme est documenté dans a","inLanguage":"fr","dateModified":"2026-12-03","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/fr/docs/client/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/fr/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/fr/docs/"},{"@type":"ListItem","position":3,"name":"Le client (application Flutter)","item":"https://holai.org/fr/docs/client/"}]},{"@type":"AudioObject","@id":"https://holai.org/fr/docs/client/#audio","name":"Écouter cette page — Le client (application Flutter)","description":"client/ — client centré sur la voix pour le core holai : téléphones (Android/iOS) et web. Sous-page pour les spécificités du hub : hub ; le REST qu'il consomme est documenté dans a","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/fr/docs/client.webm","duration":"PT26S","inLanguage":"fr","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/fr/docs/client/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Le client (application Flutter)" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/fr/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/fr/docs/" class data-astro-cid-hcr6y5nv>Documentation holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/getting-started/" class data-astro-cid-hcr6y5nv>Premiers pas</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/architecture/" class data-astro-cid-hcr6y5nv>Architecture</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>L&#39;agent et la langue de réponse</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/api/" class data-astro-cid-hcr6y5nv>Référence de l&#39;API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/dashboard/" class data-astro-cid-hcr6y5nv>Tableau de bord d&#39;administration</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/deployment/" class data-astro-cid-hcr6y5nv>Déploiement</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/hub/" class data-astro-cid-hcr6y5nv>Accès distant via un hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/client/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Le client (application Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/speaker/" class data-astro-cid-hcr6y5nv>Enceinte intelligente — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Développer des plugins holai (contrat d&#39;API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace de plugins (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip de reprise après sinistre &amp; restauration</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — détection d&#39;objets RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — actions dans les apps SaaS en ligne</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning d&#39;appareils depuis le navigateur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — l&#39;agent écrit dans Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — éclairage des pièces</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Bibliothèque musicale (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — la base de connaissances de la maison (« second cerveau »)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — le LLM local interne de l&#39;assistant</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — le lieu, l&#39;heure et la journée autour de vous</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatisations de la maison à partir des conditions d&#39;appareils</a> </li><li data-astro-cid-hcr6y5nv> <a href="/fr/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — appareils connectés de l&#39;écosystème Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/client/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/client/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/client/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/client/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/client/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><strong data-astro-cid-hcr6y5nv>FR</strong><a href="/nl/docs/client/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Copier" data-copied-label="Copié !" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/fr/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/fr/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/fr/docs/client/" data-astro-cid-hcr6y5nv>Le client (application Flutter)</a>  </nav> <div class="audioplayer glass" data-ap data-lang="fr" data-audio-src="/audio/fr/docs/client.webm" data-manifest="/audio/fr/docs/client.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Le client (application Flutter)&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Flux&quot;}]" data-labels="{&quot;title&quot;:&quot;Écouter cette page&quot;,&quot;play&quot;:&quot;Lire la version audio&quot;,&quot;pause&quot;:&quot;Mettre la version audio en pause&quot;,&quot;back15&quot;:&quot;Reculer de 15 secondes&quot;,&quot;fwd15&quot;:&quot;Avancer de 15 secondes&quot;,&quot;speed&quot;:&quot;Vitesse&quot;,&quot;chapters&quot;:&quot;Chapitres&quot;,&quot;linkMoment&quot;:&quot;Copier le lien vers ce moment&quot;,&quot;copied&quot;:&quot;Lien copié&quot;,&quot;loading&quot;:&quot;Chargement de l’audio…&quot;,&quot;fail&quot;:&quot;La version audio n’est pas disponible pour le moment.&quot;,&quot;progressAria&quot;:&quot;Barre de progression audio&quot;,&quot;qWord&quot;:&quot;Question :&quot;,&quot;aWord&quot;:&quot;Réponse :&quot;,&quot;chIntro&quot;:&quot;À propos de holai&quot;,&quot;chHero&quot;:&quot;L’essentiel&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Écouter cette page</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Barre de progression audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Reculer de 15 secondes" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Lire la version audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Avancer de 15 secondes" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Vitesse</span> <select data-ap-speed aria-label="Vitesse" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Copier le lien vers ce moment" title="Copier le lien vers ce moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Chapitres</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Le client (application Flutter)</h1>
+<p><code>client/</code> — client centré sur la voix pour le core holai : téléphones
+(Android/iOS) et web. Sous-page pour les spécificités du hub :
+<a href="/fr/docs/hub/">hub</a> ; le REST qu&#39;il consomme est documenté dans
+<a href="/fr/docs/api/">api</a>.</p>
+<h2 id="flux">Flux</h2>
+<p>Configuration → connexion (ou guest) → accueil. L&#39;écran de configuration
+sonde une signature de core holai avant de considérer quoi que ce soit
+comme un backend holai de confiance.</p>
+<h2 id="capacités">Capacités</h2>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Où / comment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Onglet Tableau de bord</td>
+<td>l’écran principal a DEUX pages : le chat et le tableau de bord de widgets de la maison. <strong>Glisser vers la gauche</strong> sur le fil — ou toucher l’icône du tableau de bord (première des actions de la barre, à côté des icônes recherche/historique) — et la page arrive avec une animation ; sur le tableau de bord, le MÊME emplacement de la barre montre une icône de chat pour revenir (l’échange est en fondu croisé). L’onglet charge la disposition sauvegardée de l’utilisateur (<code>GET /dashboard/layout</code>) et affiche chaque widget de plugin comme sa propre page web dans le téléphone — le même HTML de widgets qu’incruste le tableau de bord admin, authentifié avec <code>?token=</code> (le noyau l’accepte sur toute route, comme le WebSocket des événements) et avec les réglages sauvegardés de la tuile dans <code>?s=</code>; les widgets natifs du noyau sont sautés, les hauteurs de tuiles suivent leurs empanes de grille, tirer vers le bas recharge la disposition. Via le hub distant, l’onglet montre une note honnête — les pages web ne peuvent pas voyager dans les trames chiffrées du tunnel. L’icône de recherche du fil n’apparaît que sur la page du chat. Le téléphone a son PROPRE éditeur de disposition (côté client uniquement) : le bouton de réglage ouvre une liste plate — la tuile se glisse pour la réordonner, le bouton de taille parcourt les empanes (demi ⇄ pleine largeur, hauteur 1–3), ✕ la retire ; une feuille d’ajout remet des widgets. La première ouverture adopte la disposition serveur de l’admin ; ensuite les modifications restent locales par maison et ne touchent pas la disposition admin.</td>
+</tr>
+<tr>
+<td>Tour rapide</td>
+<td>au tout premier démarrage (une fois par installation) l’écran principal montre une visite en 10 étapes : une couche floutée avec un évidement autour de l’élément expliqué — micro (toucher / maintenir), pastille de dictée, commandes rapides, le fil (appui long = lecture vocale), recherche du fil, historique des chats, le basculeur du tableau de bord (glisser / toucher) et les réglages ; Retour/Suivant/Passer à chaque étape, le marqueur vit dans SharedPreferences (<code>tour_done</code>) — réinstaller ou effacer les données rejoue la visite</td>
+</tr>
+<tr>
+<td>Commandes vocales</td>
+<td>enregistrer → <code>.wav</code> (16 kHz PCM, mono) → <code>POST /voice</code> ; l&#39;audio de la réponse se joue automatiquement (réglage « jouer toujours / muet » — les utilisateurs muets lisent seulement)</td>
+</tr>
+<tr>
+<td>Dictée</td>
+<td>enregistrement vocal long (minutes à heures) qui est une DONNÉE, pas une commande IA : le petit bouton pilule sous le micro (« Dictée ») ouvre la feuille de cible — <strong>Conversation</strong> (transcription + enregistrement complet en carte du fil), <strong>Google Docs</strong> (ajouté à un document) ou <strong>Obsidian</strong> (ajouté à une note). Pendant l&#39;enregistrement un chronomètre tourne et des chunks wav d&#39;environ 2 minutes partent vers <code>POST /dictation</code> en arrière-plan (transcrits côté serveur pendant que vous continuez de parler) ; stop termine la session et la carte de dictée apparaît dans le fil (transcription défilante dans la carte, minutes + cible affichées, un bouton rejoue l&#39;enregistrement complet). Un appui long sur une carte de dictée ne la lit volontairement PAS — un transcript de 40 minutes n&#39;est pas du matériau TTS. Via le tunnel du hub, les chunks voyagent en JSON (<code>audioBase64</code>)</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td><code>POST /chat</code> avec le texte ; la langue du pipeline peut être changée avec la commande parlée « change language » (voir <a href="/fr/docs/agent-and-language/">agent-and-language</a>)</td>
+</tr>
+<tr>
+<td>Pièces jointes de chat</td>
+<td>choix dans la galerie, photo à la caméra, enregistrement vidéo — envoyés en multipart <code>media</code> avec le texte ; le core stocke le fichier sous <code>data/media/</code> et l&#39;agent voit une note de pièce jointe</td>
+</tr>
+<tr>
+<td>Contexte IA</td>
+<td>chaque chat ouvert est envoyé comme <code>history</code> avec <code>POST /chat</code>, afin que les modèles voient les derniers tours de la conversation, pas seulement le dernier message</td>
+</tr>
+<tr>
+<td>Fil de conversation</td>
+<td>l&#39;écran principal est un fil style chat, groupé par dates : les commandes sont des bulles à droite, les réponses de la maison à gauche, et les événements (p. ex. détections des caméras) des bulles ordinaires à gauche avec une petite mention « événement » — elles s&#39;ajoutent à la fin du fil sans remplacer la réponse. Un appui long sur n&#39;importe quel message le fait lire à voix haute ; les réponses de la maison ont aussi un petit bouton de lecture. La recherche s&#39;ouvre depuis l&#39;icône à côté de l&#39;historique et couvre tout l&#39;historique du chat : les correspondances sont surlignées dans les messages, le fil les montre une par une, le compteur affiche n/m, le ✕ réinitialise. Après la dernière réponse se trouve le bouton vert d&#39;un nouveau chat ; l&#39;historique des chats est accessible via l&#39;icône de retour à côté de l&#39;engrenage dans la barre de l&#39;app</td>
+</tr>
+<tr>
+<td>Historique des chats (sessions)</td>
+<td>chaque « nouveau chat » ouvre une session ; les sessions persistent sur l&#39;appareil par maison (40 dernières sessions, 200 lignes chacune). L&#39;écran d&#39;historique les liste en blocs repliables — toucher le titre replie/déplie les messages ; toucher une session l&#39;ouvre sur l&#39;écran d&#39;accueil ; un appui long (ou le bouton corbeille) supprime une session après une confirmation modale. L&#39;historique est indexé par l&#39;IDENTITÉ DE LA MAISON (<code>homeId</code> — porté par le jumeau QR et verrouillé par le jumeau LAN depuis le <code>/health</code> du core), de sorte que le profil LAN et le profil hub de la même maison voient UN seul historique de chat ; les anciennes sessions indexées par url migrent une fois vers des clés homeId</td>
+</tr>
+<tr>
+<td>Journal d&#39;audit (privilégié)</td>
+<td>pour les admins (ou toute rôle doté du scope <code>audit:read</code>) la barre d&#39;app affiche une icône de reçu → l&#39;écran d&#39;audit : une liste paginée (100 par page, chargée au défilement) de qui a lancé quoi, quand et avec quel résultat ; chaque entrée se déplie en utilisateur, arguments enregistrés et réponse. Filtres : tool, utilisateur, plage de dates Du/Au (calendrier) et une recherche libre dans le JSON enregistré ; les libellés sont traduits dans les sept langues</td>
+</tr>
+<tr>
+<td>Priorités des événements</td>
+<td>les événements de la maison peuvent porter une priorité — les règles se règlent à la main dans le tableau (les événements n&#39;arrivent que dans le futur) : <strong>moderate</strong> montre une notification locale sur le téléphone (une personne à la caméra), <strong>alarme</strong> déclenche une notification d&#39;importance haute ET joue une sirène intégrée à deux tons en boucle sur le téléphone — même en arrière-plan — jusqu&#39;à la barre rouge « arrêter l&#39;alarme » de l&#39;écran d&#39;accueil ; une règle fait correspondre le type, la source et/ou un fragment de texte, le premier match gagne. L&#39;alarme est pour les dangers à réaction immédiate (feu, gaz, eau)</td>
+</tr>
+<tr>
+<td>Dialogue de permission IA</td>
+<td>la porte de permissions IA (<a href="/fr/docs/architecture/">architecture</a> « Permissions de l&#39;IA et consentement ») suspend un appel de contrôle d&#39;un outil ou d&#39;un provider externe jusqu&#39;à la réponse de l&#39;utilisateur : un événement <code>consent.request</code> ouvre une fenêtre sur l&#39;écran d&#39;accueil — <strong>Autoriser une fois</strong> / <strong>Toujours autoriser</strong> (élève le mode du sujet) / <strong>Refuser</strong> ; sans réponse en ~45 s cela compte comme un refus. Les demandes appartiennent à l&#39;utilisateur qui demande ; l&#39;app de l&#39;admin voit aussi (et peut répondre à) celles des autres</td>
+</tr>
+<tr>
+<td>Bascule de mode</td>
+<td>une maison peut exister comme profil LAN ET comme profil hub — tous deux utilisables à tout moment depuis les réglages. Quand le transport LAN meurt en pleine utilisation (Wi-Fi quitté, core qui redémarre), l&#39;app bascule silencieusement vers le jumeau hub enregistré de la même maison et retente l&#39;opération une fois (login, chat, voice — timeouts compris) ; revenir au LAN se fait tout seul : pendant que la maison roule via le hub, l&#39;app sonde discrètement le noyau LAN, et dès qu&#39;il répond à nouveau elle bascule en silence — même token, aucune action de l&#39;utilisateur. Le jumeau hub ne demande pas de scan QR : en LAN, un client admin récupère lui-même le code de connexion (<code>GET /relay/status</code>) et enregistre le jumeau. Un jeton enregistré survit aux pannes de transport (seul un 401/403 l&#39;efface) — la bascule plus le jeton prêté ramènent droit à l&#39;écran d&#39;accueil. Tant que l&#39;utilisateur N&#39;EST PAS authentifié, l&#39;app sonde toutes les maisons enregistrées toutes les 5 s dans cet ordre : d&#39;abord l&#39;URI LAN de la maison active, puis son jumeau hub (accès distant), puis les autres maisons — LAN avant distant ; le premier transport qui répond devient actif (les jetons sont réutilisés, la bascule est transparente). Quand RIEN ne répond, un écran hors-ligne remplace le formulaire — connexion et invité sont inutiles sans chemin ; le sondage continue et ramène l&#39;interface automatiquement (retour dans la portée LAN, core redémarré, hub en ligne)</td>
+</tr>
+<tr>
+<td>Langues de l&#39;interface</td>
+<td>les mêmes langues que le déploiement (actuellement <code>en de es pl ru fr nl</code>). La langue se choisit dans les réglages (défaut : la locale du système quand elle est prise en charge)</td>
+</tr>
+<tr>
+<td>Accès distant</td>
+<td>réglages du client → coller le code <code>holai://connect?…</code> ou <strong>Scanner</strong> (caméra du mobile via <code>barcode_scan2</code>) ; le code vient de l&#39;écran Accès distant du dashboard d&#39;administration ; les appels passent alors par le tunnel du hub</td>
+</tr>
+<tr>
+<td>Push (distant)</td>
+<td>un second socket d&#39;écoute du hub, réception seule, délivre les événements <code>chat</code>/<code>media</code>/<code>notify</code> ; les payloads sont de petits pointeurs, les médias voyagent à la demande par le tunnel</td>
+</tr>
+<tr>
+<td>Apparence</td>
+<td>la couleur de la maison peint tout l&#39;écran d&#39;accueil ; le texte posé dessus bascule automatiquement entre encre claire et encre sombre (pas de paires noire-sur-sombre illisibles). La saisie s&#39;ouvre par un <strong>appui long sur le microphone</strong> (la même feuille que le flux des pièces jointes)</td>
+</tr>
+<tr>
+<td>Client web (PWA)</td>
+<td>le client fonctionne aussi dans le navigateur, sur le site Pages du projet <a href="https://client.holai.org">client.holai.org</a> : même configuration, connexion/appairage QR, chat, voix (après l&#39;autorisation du micro), tableau de bord et réglages ; les conversations restent dans le stockage du navigateur lui-même. « Ajouter à l&#39;écran d&#39;accueil » (menu Android / iOS : Safari → Partager) l&#39;installe comme une application — plein écran, avec sa propre icône. Loin de chez soi, il se connecte via le hub d&#39;accès distant, chiffré de bout en bout ; une adresse LAN en HTTP simple est refusée par le navigateur depuis une page HTTPS (contenu mixte) — à la maison, utilisez l&#39;application ou le panneau d&#39;administration. Tant que l&#39;onglet est ouvert, le fil affiche tous les événements — mais le client web n&#39;a pas encore de notifications locales (ni de sirène d&#39;alarme), et le scan du QR de caméra est un champ à coller au lieu de la caméra</td>
+</tr>
+<tr>
+<td>Publication : le client est empaqueté pour F-Droid — les métadonnées du magasin (descriptions fastlane, changelog, icône et captures d&#39;écran dans les sept langues) vivent dans <code>client/fastlane/metadata/android/</code>, l&#39;identifiant de paquet est <code>org.holai.client</code>, les versions sont étiquetées <code>v&lt;version&gt;</code> selon la version du pubspec.</td>
+<td></td>
+</tr>
+</tbody></table>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Mis à jour: décembre 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/fr/docs/hub/" data-astro-cid-hcr6y5nv>← Accès distant via un hub</a> <a class="btn btn-mint" href="/fr/docs/speaker/" data-astro-cid-hcr6y5nv>Enceinte intelligente — Raspberry  →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

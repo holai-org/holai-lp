@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="pl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>google_docs — agent zapisuje w Google Docs i Sheets — holai docs</title><meta name="description" content="Agent może zapisywać dane w kontach Google użytkownika — np. „zapisz ten rachunek w moim arkuszu” (czat zasilający paragony/zdjęcia/głos w dokumentach/arkuszach). Jeden plugin, jed"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="google_docs — agent zapisuje w Google Docs i Sheets — holai docs"><meta property="og:description" content="Agent może zapisywać dane w kontach Google użytkownika — np. „zapisz ten rachunek w moim arkuszu” (czat zasilający paragony/zdjęcia/głos w dokumentach/arkuszach). Jeden plugin, jed"><meta property="og:type" content="article"><meta property="og:url" content="/pl/docs/plugins/google_docs/"><meta property="og:locale" content="pl_PL"><link rel="canonical" href="/pl/docs/plugins/google_docs/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/google_docs/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/google_docs/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/google_docs/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/google_docs/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/google_docs/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/google_docs/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/google_docs/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/google_docs/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/pl/docs/plugins/google_docs/#doc","name":"google_docs — agent zapisuje w Google Docs i Sheets","url":"https://holai.org/pl/docs/plugins/google_docs/","description":"Agent może zapisywać dane w kontach Google użytkownika — np. „zapisz ten rachunek w moim arkuszu” (czat zasilający paragony/zdjęcia/głos w dokumentach/arkuszach). Jeden plugin, jed","inLanguage":"pl","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/pl/docs/plugins/google_docs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/pl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/pl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/pl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"google_docs — agent zapisuje w Google Docs i Sheets","item":"https://holai.org/pl/docs/plugins/google_docs/"}]},{"@type":"AudioObject","@id":"https://holai.org/pl/docs/plugins/google_docs/#audio","name":"Posłuchaj tej strony — google_docs — agent zapisuje w Google Docs i Sheets","description":"Agent może zapisywać dane w kontach Google użytkownika — np. „zapisz ten rachunek w moim arkuszu” (czat zasilający paragony/zdjęcia/głos w dokumentach/arkuszach). Jeden plugin, jed","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/pl/docs/plugins/google_docs.webm","duration":"PT278S","inLanguage":"pl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/pl/docs/plugins/google_docs/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="google_docs — agent zapisuje w Google Docs i Sheets" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/pl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/pl/docs/" class data-astro-cid-hcr6y5nv>Dokumentacja holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Pierwsze kroki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent i język odpowiedzi</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/api/" class data-astro-cid-hcr6y5nv>Dokumentacja API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel administratora</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/deployment/" class data-astro-cid-hcr6y5nv>Wdrożenie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/hub/" class data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/client/" class data-astro-cid-hcr6y5nv>Klient (aplikacja Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/speaker/" class data-astro-cid-hcr6y5nv>Głośnik inteligentny — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Tworzenie pluginów holai (kontrakt API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace pluginów (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — kopie zapasowe ZIP na wypadek awarii i ich wycofanie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detekcja obiektów RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — akcje w internetowych aplikacjach SaaS</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning urządzeń z przeglądarki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/google_docs/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>google_docs — agent zapisuje w Google Docs i Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — oświetlenie pomieszczeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteka muzyki (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — baza wiedzy domu („drugi mózg&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — wewnętrzny lokalny LLM asystenta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — miejsce, czas i cały Twój dzień</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatyzacje domu z warunków urządzeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — urządzenia smart z ekosystemu Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/google_docs/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/google_docs/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/google_docs/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/google_docs/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><strong data-astro-cid-hcr6y5nv>PL</strong><a href="/fr/docs/plugins/google_docs/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/plugins/google_docs/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiuj" data-copied-label="Skopiowano!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/pl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/plugins/google_docs/" data-astro-cid-hcr6y5nv>google_docs — agent zapisuje w Google Docs i Sheets</a>  </nav> <div class="audioplayer glass" data-ap data-lang="pl" data-audio-src="/audio/pl/docs/plugins/google_docs.webm" data-manifest="/audio/pl/docs/plugins/google_docs.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;googledocs — agent zapisuje w Google Docs i Sheets&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Instalacja&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Podłączanie kont (strona administracyjna /pui/googledocs)&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Działania narzędzia&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Przykład: zeskanowany rachunek&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Szczegóły przechowywania&quot;}]" data-labels="{&quot;title&quot;:&quot;Posłuchaj tej strony&quot;,&quot;play&quot;:&quot;Odtwórz wersję audio&quot;,&quot;pause&quot;:&quot;Zatrzymaj wersję audio&quot;,&quot;back15&quot;:&quot;Cofnij o 15 sekund&quot;,&quot;fwd15&quot;:&quot;Do przodu o 15 sekund&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Rozdziały&quot;,&quot;linkMoment&quot;:&quot;Skopiuj link do tego momentu&quot;,&quot;copied&quot;:&quot;Link skopiowany&quot;,&quot;loading&quot;:&quot;Wczytujemy audio…&quot;,&quot;fail&quot;:&quot;Wersja audio jest teraz niedostępna.&quot;,&quot;progressAria&quot;:&quot;Pasek postępu audio&quot;,&quot;qWord&quot;:&quot;Pytanie:&quot;,&quot;aWord&quot;:&quot;Odpowiedź:&quot;,&quot;chIntro&quot;:&quot;O holai&quot;,&quot;chHero&quot;:&quot;W skrócie&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Posłuchaj tej strony</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Pasek postępu audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Cofnij o 15 sekund" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Odtwórz wersję audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Do przodu o 15 sekund" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Skopiuj link do tego momentu" title="Skopiuj link do tego momentu" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Rozdziały</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>google_docs — agent zapisuje w Google Docs i Sheets</h1>
+<p>Agent może <strong>zapisywać dane w kontach Google użytkownika</strong> — np. „zapisz ten
+rachunek w moim arkuszu” (czat zasilający paragony/zdjęcia/głos w
+dokumentach/arkuszach). Jeden plugin, jedno narzędzie: <code>google_docs</code> z przełącznikiem <code>action</code>.</p>
+<h2 id="instalacja">Instalacja</h2>
+<ul>
+<li><p>Wybierz plugin w instalatorze albo włącz go z ekranu Plugins.</p>
+</li>
+<li><p>Utwórz projekt Google Cloud z włączonymi interfejsami <strong>Docs, Sheets i Drive</strong>; utwórz poświadczenia OAuth consent (typ <em>Web application</em>; ekran zgody domyślnie pozostaje w trybie <em>test</em> i wpuszcza tylko konta, które administrator wprost doda jako użytkowników testowych).</p>
+</li>
+<li><p>Wstaw <code>GOOGLE_CLIENT_ID</code> + <code>GOOGLE_CLIENT_SECRET</code> na ekranie zmiennych Env.</p>
+</li>
+<li><p>Zarejestruj <strong>JEDEN wspólny redirect URI dla WSZYSTKICH pluginów holai Google</strong>:</p>
+<pre><code class="language-text">GET /api/v1/oauth/google/callback?state=&lt;plugin&gt;:&lt;nonce&gt;
+</code></pre>
+<p>np. <code>http://&lt;home&gt;:8080/api/v1/oauth/google/callback</code>. Trasa rdzenia
+rozsyła według prefiksu pluginu jednorazowego nonce <code>state</code> do callbacku
+właścicielskiego pluginu — ten sam klient OAuth działa więc dla każdego
+pluginu Google (Documents/Sheets, Cameras, …). Legacy ścieżki per plugin
+(<code>…/plugins/&lt;name&gt;/oauth/callback</code>) pozostają jako aliasy.</p>
+</li>
+</ul>
+<h2 id="podłączanie-kont-strona-administracyjna-pui-google-docs">Podłączanie kont (strona administracyjna <code>#/pui/google_docs</code>)</h2>
+<ul>
+<li>Strona pokazuje jeden przycisk <strong>Connect Google</strong> na konto z opcjonalną
+etykietą („personal”, „work”, „bills”) — etykieta nazywa konto.</li>
+<li>Klik → zgoda Google otwiera się w <strong>popupie</strong>; strona callbacku sygnalizuje
+otwierającego okno (<code>postMessage &#39;holai-oauth-done&#39;</code>), zamyka się sama, a lista
+kont odświeża się automatycznie. <strong>Wyłącznie popup</strong>: jeśli przeglądarka
+zablokuje popup, strona pokazuje podpowiedź („allow popups”) zamiast
+nawigować sama od siebie — strona admina nigdy nie opuszcza panelu.</li>
+<li>Tokeny zawierają <code>refresh_token</code> (<code>access_type=offline&amp;prompt=consent</code>);
+tokeny dostępu są cicho odświeżane przez plugin, nigdy pokazywane klientom.</li>
+<li>Konta są przechowywane w centralnej bazie SQLite (wiersz
+<code>plugin-google_docs-accounts</code> przez <code>ctx.sqlStore</code>, przeżywa aktualizacje
+pluginu). Każde konto odpowiada po swojej <strong>nazwie</strong> (etykieta lub email,
+bez rozróżniania wielkości liter); pierwsze podłączone jest domyślne.</li>
+<li>Kilka kont: powtórz przepływ z (bądź bez) inną etykietą.</li>
+</ul>
+<h2 id="działania-narzędzia">Działania narzędzia</h2>
+<p><code>POST /api/v1/tools/google_docs { action, … }</code> (rola user; audytowane):</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>params</th>
+<th>co się dzieje</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>accounts</code></td>
+<td>—</td>
+<td>podłączone konta (etykiety/email), spośród których agent może wybierać</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td><code>text</code>, <code>title</code>, <code>account?</code></td>
+<td>dokłada datowany blok tekstu do Dokumentu Google (tworzonego po nazwie, gdy brakuje; najnowszy wpis na górze)</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td><code>title</code>, <code>values</code>, <code>account?</code></td>
+<td>dokłada wiersz do Arkusza Google (tworzonego po nazwie, gdy brakuje; klucze <code>values</code> stają się kolumnami; tworzone arkusze dostają wiersz nagłówkowy)</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Wyraźne id <code>docs/x</code> albo <code>sheets/d&lt;id&gt;</code> skaczą wprost do znanego celu.</li>
+<li>Bez podłączonego/uwierzytelnionego konta narzędzie zawodzi z czytelnym,
+ludzkim słowem ułożonym napisem <code>error</code> (pluginy nigdy nie rzucają surowych błędów).</li>
+<li>Funkcja <a href="/pl/docs/api/">dyktowania</a> jeździ przez to narzędzie po stronie serwera: transkrypcja długiego nagrania głosowego jest dostarczana akcją <code>save</code> (tytuł domyślny „holai notes”), gdy użytkownik dyktuje do dokumentu.</li>
+</ul>
+<h2 id="przykład-zeskanowany-rachunek">Przykład: zeskanowany rachunek</h2>
+<p>Agent prosi wizyjny LLM o przeczytanie zdjęcia (trasa <code>chat</code> już
+dołącza ustrukturyzowaną notatkę „the user attached an image bill.jpg”), wyodrębnia
+sprzedawcę/sumę/datę i wywołuje
+<code>google_docs { action: &quot;record&quot;, title: &quot;bills-2026&quot;, values: { vendor: …, total: …, date: … } }</code> — wiersz ląduje w domyślnym Arkuszu Google konta. Dowolny
+dostawca wypełniający <code>values</code> z kontekstu czatu działa.</p>
+<h2 id="szczegóły-przechowywania">Szczegóły przechowywania</h2>
+<p>Miejsca i tokeny żyją wyłącznie w centralnej bazie SQLite (<code>ctx.sqlStore</code>,
+wiersz <code>plugin-google_docs-accounts</code>).
+Plugin cameras wielokrotnie używa dokładnie tej samej logiki przycisku Connect dla
+swojego celu Drive dla klipów (<a href="/pl/docs/plugins/cameras/">plugins/cameras</a>).</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Zaktualizowano: listopad 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/pl/docs/plugins/esphome/" data-astro-cid-hcr6y5nv>← esphome — provisioning urządzeń z </a> <a class="btn btn-mint" href="/pl/docs/plugins/manage_light/" data-astro-cid-hcr6y5nv>manage_light — oświetlenie pomiesz →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

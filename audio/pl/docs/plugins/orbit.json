@@ -1,0 +1,40 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 347.131,
+  "title": "orbit — miejsce, czas i cały Twój dzień",
+  "slug": "plugins/orbit",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 48.511
+    },
+    {
+      "id": "c3",
+      "start": 78.591
+    },
+    {
+      "id": "c4",
+      "start": 206.87
+    },
+    {
+      "id": "c5",
+      "start": 223.894
+    },
+    {
+      "id": "c6",
+      "start": 298.903
+    },
+    {
+      "id": "c7",
+      "start": 319.938
+    }
+  ]
+}

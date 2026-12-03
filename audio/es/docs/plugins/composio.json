@@ -1,0 +1,44 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 583.985,
+  "title": "composio — acciones en apps SaaS online",
+  "slug": "plugins/composio",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 35.831
+    },
+    {
+      "id": "c3",
+      "start": 150.022
+    },
+    {
+      "id": "c4",
+      "start": 220.777
+    },
+    {
+      "id": "c5",
+      "start": 309.906
+    },
+    {
+      "id": "c6",
+      "start": 403.941
+    },
+    {
+      "id": "c7",
+      "start": 457.006
+    },
+    {
+      "id": "c8",
+      "start": 493.766
+    }
+  ]
+}

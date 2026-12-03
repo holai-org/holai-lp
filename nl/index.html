@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="nl"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>holai — slim huis met lokale AI: self-hosting, privacy, open source</title><meta name="description" content="holai is een gratis slim-homesysteem met lokale AI en open source code. Ollama, Obsidian, Tuya en Music Assistant draaien op je eigen mini-pc — één installatiecommando, nul cloudaccounts, geen abonnement."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta name="author" content="holai"><meta property="og:title" content="holai — slim huis met lokale AI: self-hosting, privacy, open source"><meta property="og:description" content="holai is een gratis slim-homesysteem met lokale AI en open source code. Ollama, Obsidian, Tuya en Music Assistant draaien op je eigen mini-pc — één installatiecommando, nul cloudaccounts, geen abonnement."><meta property="og:type" content="website"><meta property="og:url" content="/nl/"><meta property="og:site_name" content="holai"><meta property="og:locale" content="nl_NL"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:locale:alternate" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="canonical" href="/nl/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/"><link rel="alternate" hreflang="ru" href="/ru/"><link rel="alternate" hreflang="es" href="/es/"><link rel="alternate" hreflang="de" href="/de/"><link rel="alternate" hreflang="pl" href="/pl/"><link rel="alternate" hreflang="fr" href="/fr/"><link rel="alternate" hreflang="nl" href="/nl/"><link rel="alternate" hreflang="x-default" href="/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><meta name="twitter:image" content="https://holai.org/logo-og.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://holai.org/#organization","name":"holai","url":"https://holai.org/","sameAs":["https://github.com/holai-org","https://discord.gg/zBJf8uqpUc","https://github.com/holai-org/holai/discussions"]},{"@type":"WebSite","@id":"https://holai.org/#website","url":"https://holai.org/","name":"holai","publisher":{"@id":"https://holai.org/#organization"},"inLanguage":"nl"},{"@type":"SoftwareApplication","@id":"https://holai.org/#software","name":"holai","applicationCategory":"SmartHomeApplication","operatingSystem":"Linux","url":"https://holai.org/","publisher":{"@id":"https://holai.org/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"holai is een gratis slim-homesysteem met lokale AI en open source code. Ollama, Obsidian, Tuya en Music Assistant draaien op je eigen mini-pc — één installatiecommando, nul cloudaccounts, geen abonnement.","featureList":["Local LLM (Ollama + OpenClaw)","Obsidian and Google Docs knowledge-base sync","QR-based private P2P remote access","Local camera object detection","Music Assistant media server","Composio action automation"],"isAccessibleForFree":true},{"@type":"FAQPage","@id":"https://holai.org/#faq","mainEntity":[{"@type":"Question","name":"Verlaten mijn huisgegevens mijn netwerk?","acceptedAnswer":{"@type":"Answer","text":"Nee. holai draait het Ollama-taalmodel, objectdetectie en de gezinsdatabank op je eigen hardware. Toegang op afstand werkt via een directe versleutelde P2P-tunnel tussen de holai-app en je huisstation: geen enkele byte stem of video gaat via een cloudserver."}},{"@type":"Question","name":"Heb ik een publiek IP of routerconfiguratie nodig voor toegang op afstand?","acceptedAnswer":{"@type":"Answer","text":"Nee. holai koppelt de mobiele app aan het lokale station via een QR-code, gegenereerd uit je privésleutel. De koppeling opent een veilige peer-to-peer-tunnel rechtstreeks in je LAN: er is geen IP publiek te maken en geen poort door te sturen."}},{"@type":"Question","name":"Op welke hardware draait holai?","acceptedAnswer":{"@type":"Answer","text":"Elke kleine Linux-machine volstaat: een mini-pc, een homeserver of een Raspberry Pi-achtig bord. Ollama-inferentie gebruikt automatisch CPU of GPU, en alle integraties — Tuya, Zigbee, Obsidian, Music Assistant — zitten in dezelfde één-commando-installatie."}},{"@type":"Question","name":"Wat kost holai?","acceptedAnswer":{"@type":"Answer","text":"holai is gratis en open source. Geen abonnement, geen cloudniveaus, geen betaald plan voor toegang op afstand. Je betaalt alleen voor de hardware die je al bezit."}},{"@type":"Question","name":"Vervangt holai Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"holai vervangt weken configuratie, niet je apparaten. Je Tuya- en Zigbee-apparaten koppelen via de ingebouwde integraties, en Composio-acties vervangen handgeschreven YAML-scenario’s voor de AI-ondersteunende gebruikssituaties."}}]},{"@type":"AudioObject","@id":"https://holai.org/#audio","name":"Luister naar deze pagina — holai — slim huis met lokale AI: self-hosting, privacy, open source","description":"holai is een gratis slim-homesysteem met lokale AI en open source code. Ollama, Obsidian, Tuya en Music Assistant draaien op je eigen mini-pc — één installatiecommando, nul cloudaccounts, geen abonnement.","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/holai-nl.webm","duration":"PT576S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","associatedMedia":{"@type":"WebPage","url":"/nl/"},"provider":{"@id":"https://holai.org/#organization"}}],"dateModified":"2026-11-30"}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><link rel="stylesheet" href="/_astro/Page.BcOTe8lz.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+.site-header[data-astro-cid-nen7h5rs] {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0d0f12d1;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs] {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo[data-astro-cid-nen7h5rs] {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 1px 6px #00000059;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:hover, .hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:focus-visible {
+  color: var(--mint);
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-lang-current[data-astro-cid-nen7h5rs] {
+  color: var(--mint);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .hdr-langs[data-astro-cid-nen7h5rs] {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .hdr-nav[data-astro-cid-nen7h5rs] {
+    gap: 12px;
+  }
+}
+.final[data-astro-cid-ooukawm3] {
+  text-align: center;
+  padding: 96px 0 40px;
+}
+
+.final-text[data-astro-cid-ooukawm3] {
+  max-width: 52ch;
+  margin: 16px auto 30px;
+}
+
+.copyfield[data-astro-cid-ooukawm3] {
+  margin-inline: auto;
+}
+
+.os-switch[data-astro-cid-ooukawm3] {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: #ffffff05;
+}
+
+.os-btn[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.os-btn[data-astro-cid-ooukawm3]:hover {
+  color: var(--text);
+}
+
+.os-btn[data-astro-cid-ooukawm3].active {
+  color: #041410;
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.copy-status[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--amber);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.repo[data-astro-cid-ooukawm3] {
+  margin: 44px auto 0;
+  padding: 22px;
+  max-width: 460px;
+  display: grid;
+  gap: 16px;
+}
+
+.repo-meta[data-astro-cid-ooukawm3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.repo-name[data-astro-cid-ooukawm3] {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo[data-astro-cid-ooukawm3] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.repo-stars[data-astro-cid-ooukawm3] {
+  color: var(--amber);
+}
+
+.repo-actions[data-astro-cid-ooukawm3] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.repo-actions[data-astro-cid-ooukawm3] .btn[data-astro-cid-ooukawm3] {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.client-soon[data-astro-cid-ooukawm3] {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot-links[data-astro-cid-ooukawm3] {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3] {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:hover, .foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:focus-visible {
+  color: var(--mint);
+}
+
+.copyright[data-astro-cid-ooukawm3] {
+  margin-top: 18px;
+  font-size: 13px;
+}
+</style></head> <body> <header class="site-header" data-astro-cid-nen7h5rs> <div class="container header-inner" data-astro-cid-nen7h5rs> <a class="hdr-brand" href="/nl/" aria-label="holai — home" data-astro-cid-nen7h5rs><img src="/logo.webp" alt="" width="24" height="24" class="brand-logo" data-astro-cid-nen7h5rs> holai</a> <nav class="hdr-nav" aria-label="Primary" data-astro-cid-nen7h5rs> <a href="/nl/docs/" aria-label="Lees de holai-documentatie" data-astro-cid-nen7h5rs>Documentatie bekijken</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Bekijk de holai-broncode op GitHub" data-astro-cid-nen7h5rs>GitHub ↗</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Word lid van de holai-community op Discord" data-astro-cid-nen7h5rs>Discord ↗</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Open de holai GitHub Discussions" data-astro-cid-nen7h5rs>Discussions ↗</a> <span class="hdr-langs" role="navigation" aria-label="Languages" data-astro-cid-nen7h5rs> <a href="/" hreflang="en" data-astro-cid-nen7h5rs>en</a><a href="/ru/" hreflang="ru" data-astro-cid-nen7h5rs>ru</a><a href="/es/" hreflang="es" data-astro-cid-nen7h5rs>es</a><a href="/de/" hreflang="de" data-astro-cid-nen7h5rs>de</a><a href="/pl/" hreflang="pl" data-astro-cid-nen7h5rs>pl</a><a href="/fr/" hreflang="fr" data-astro-cid-nen7h5rs>fr</a><strong class="hdr-lang-current" data-astro-cid-nen7h5rs>nl</strong> </span> </nav> </div> </header> <main> <section class="hero" id="hero" data-astro-cid-ge2uvauf> <div class="container hero-inner" data-astro-cid-ge2uvauf> <div class="hero-copy" data-astro-cid-ge2uvauf> <p class="mono-eyebrow" data-astro-cid-ge2uvauf>// SELF-HOSTING. PRIVACY. OPEN SOURCE.</p> <h1 data-astro-cid-ge2uvauf>Jouw huis. Jouw AI. Onder jouw controle.</h1> <p class="subtitle" data-astro-cid-ge2uvauf>holai is een gratis slim-homesysteem met open source code, waarvan de AI lokaal draait. Het Ollama-taalmodel, de Obsidian-gezinsdatabank, Tuya-apparaten en een mediaserver draaien op je eigen mini-pc. Eén commando installeert alles — zonder cloudaccounts, zonder abonnement, zonder weken aan Home Assistant-configuratie.</p> <ul class="keyfacts" aria-label="Jouw huis. Jouw AI. Onder jouw controle." data-astro-cid-ge2uvauf> <li data-astro-cid-ge2uvauf>1 installatiecommando</li><li data-astro-cid-ge2uvauf>0 cloudaccounts nodig</li><li data-astro-cid-ge2uvauf>100% lokale AI-verwerking</li><li data-astro-cid-ge2uvauf>Versleutelde P2P-toegang op afstand</li> </ul> <div class="os-switch" role="group" aria-label="Terminal" data-astro-cid-ge2uvauf> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ge2uvauf>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ge2uvauf>PowerShell</button> </div> <div class="copyfield" id="copyfield" data-astro-cid-ge2uvauf> <span class="dollar" id="os-prompt" aria-hidden="true" data-astro-cid-ge2uvauf>$</span> <code id="install-cmd" data-astro-cid-ge2uvauf>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn" type="button" aria-label="Kopieer het installatiecommando van holai naar het klembord" data-label="Kopiëren" data-copied="Gekopieerd!" data-copied-status="Gekopieerd! Plak het commando in je terminal om holai te deployen." data-astro-cid-ge2uvauf> Kopiëren </button> </div> <p class="copy-status" id="copy-status" role="status" data-astro-cid-ge2uvauf></p> <div class="hero-cta" data-astro-cid-ge2uvauf> <a class="btn btn-mint" href="#privacy" data-astro-cid-ge2uvauf>Hoe werkt privétoegang op afstand? Bekijk het beveiligingsmodel stap voor stap ↓</a> </div> <p class="client-row mono" data-astro-cid-ge2uvauf> <span class="client-lead" data-astro-cid-ge2uvauf>De app:</span> <a href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Download de holai-app voor Android (.apk) via GitHub Releases" data-astro-cid-ge2uvauf>Android-APK ⤓</a> <span class="client-sep" aria-hidden="true" data-astro-cid-ge2uvauf>·</span> <a href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Open de holai-webclient (PWA) op client.holai.org" data-astro-cid-ge2uvauf>Webclient ↗</a> <span class="client-soon" data-astro-cid-ge2uvauf>Google Play en F-Droid — binnenkort</span> </p> <p class="client-row mono" data-astro-cid-ge2uvauf> <span class="client-lead" data-astro-cid-ge2uvauf>Kom je van Home Assistant?</span> <a href="/nl/vs/home-assistant/" data-astro-cid-ge2uvauf>holai vs Home Assistant</a> <span class="client-sep" aria-hidden="true" data-astro-cid-ge2uvauf>·</span> <a href="/nl/alternatives/" data-astro-cid-ge2uvauf>Top-alternatieven 2026</a> <span class="client-sep" aria-hidden="true" data-astro-cid-ge2uvauf>·</span> <a href="/nl/migrate-from-home-assistant/" data-astro-cid-ge2uvauf>Migratiegids</a> </p> </div> <div class="hero-visual" data-astro-cid-ge2uvauf> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/holai-nl.webm" data-manifest="/audio/nl/holai-nl.json" data-chapters="[{&quot;id&quot;:&quot;intro&quot;,&quot;label&quot;:&quot;Over holai&quot;},{&quot;id&quot;:&quot;hero&quot;,&quot;label&quot;:&quot;Kort samengevat&quot;},{&quot;id&quot;:&quot;problem&quot;,&quot;label&quot;:&quot;Waarom duurt het opzetten van een zelfgehost slim huis meestal weken?&quot;},{&quot;id&quot;:&quot;bento&quot;,&quot;label&quot;:&quot;Wat leeft er in holai?&quot;},{&quot;id&quot;:&quot;perms&quot;,&quot;label&quot;:&quot;Wie mag jouw huis bedienen?&quot;},{&quot;id&quot;:&quot;privacy&quot;,&quot;label&quot;:&quot;Hoe houdt holai je gegevens in huis?&quot;},{&quot;id&quot;:&quot;faq&quot;,&quot;label&quot;:&quot;Veelgestelde vragen over holai&quot;},{&quot;id&quot;:&quot;geeks&quot;,&quot;label&quot;:&quot;Voor wie is de holai-terminal?&quot;},{&quot;id&quot;:&quot;cta&quot;,&quot;label&quot;:&quot;Neem de controle over je slimme huis terug&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="glass phone-float" aria-hidden="true" data-astro-cid-ge2uvauf> <div class="phone" data-astro-cid-ge2uvauf> <div class="phone-status" data-astro-cid-ge2uvauf> <span class="status-dot" data-astro-cid-ge2uvauf></span> <span class="phone-status-text" data-astro-cid-ge2uvauf>Ollama: Online&nbsp;|&nbsp;Network: Private</span> </div> <div class="phone-title" data-astro-cid-ge2uvauf><img src="/logo.webp" alt="" width="26" height="26" class="brand-logo" data-astro-cid-ge2uvauf> holai</div> <div class="phone-card player" data-astro-cid-ge2uvauf> <div class="player-label" data-astro-cid-ge2uvauf>MUSIC ASSISTANT</div> <div class="player-track" data-astro-cid-ge2uvauf>Ambient Evening Mix</div> <div class="player-bar" data-astro-cid-ge2uvauf><span data-astro-cid-ge2uvauf></span></div> <div class="player-meta" data-astro-cid-ge2uvauf><span data-astro-cid-ge2uvauf>▶ 2:14</span><span class="amber" data-astro-cid-ge2uvauf>Kitchen speaker</span></div> </div> <div class="phone-card" data-astro-cid-ge2uvauf> <div class="phone-q" data-astro-cid-ge2uvauf>"What are our plans for tomorrow?"</div> <div class="phone-a" data-astro-cid-ge2uvauf>School run 08:30, dentist 14:00. Coffee machine switches on at 08:00.</div> </div> <div class="phone-chips" data-astro-cid-ge2uvauf> <span class="chip mint-chip" data-astro-cid-ge2uvauf>Ollama</span> <span class="chip" data-astro-cid-ge2uvauf>Obsidian</span> <span class="chip" data-astro-cid-ge2uvauf>Tuya</span> <span class="chip" data-astro-cid-ge2uvauf>Cameras</span> </div> </div> </div> </div> </div> </section><script type="module" src="/_astro/Hero.astro_astro_type_script_index_0_lang.c-2cG951.js"></script> <section class="problem" id="problem" data-astro-cid-swxkmlat> <div class="container" data-astro-cid-swxkmlat> <h2 class="h2" data-astro-cid-swxkmlat>Waarom duurt het opzetten van een zelfgehost slim huis meestal weken?</h2> <div class="split" data-astro-cid-swxkmlat> <article class="glass card card-red" data-astro-cid-swxkmlat> <h3 data-astro-cid-swxkmlat>🛑 De Home Assistant-manier</h3> <p class="facts" data-astro-cid-swxkmlat> <strong data-astro-cid-swxkmlat>Uren handwerk voordat enige AI werkt:</strong> WireGuard instellen. Poorten doorsturen in je router. Een betaald abonnement voor toegang op afstand. Tientallen handgeschreven YAML-regels. Zo’n eenvoudig scenario als “camera-events naar Telegram sturen” wordt een weekendproject. </p> </article> <article class="glass card card-mint" id="solution" data-astro-cid-swxkmlat> <h3 data-astro-cid-swxkmlat>✨ De holai-manier</h3> <p class="facts" data-astro-cid-swxkmlat> <strong data-astro-cid-swxkmlat>Eén QR-code verbindt je telefoon met het huisstation.</strong> holai koppelt de app en het station via een versleutelde P2P-tunnel — geen publiek IP, geen port-forwarding, geen abonnement. Het lokale Ollama-model ontdekt je Tuya-apparaten en Obsidian-notities automatisch en draait voor 100% op je eigen hardware. </p> </article> </div> </div> </section> <section class="demo" id="demo" data-astro-cid-trxcs2lc> <div class="container" data-astro-cid-trxcs2lc> <h2 class="h2" data-astro-cid-trxcs2lc>Zie holai in actie</h2> <figure class="glass shot wide" data-astro-cid-trxcs2lc> <video src="/demo/device-widget-demo.webm" controls muted playsinline preload="metadata" data-astro-cid-trxcs2lc></video> <figcaption data-astro-cid-trxcs2lc>Beheerdersdashboard — één klik op een schakelaar beweegt hem meteen, ✓ bevestigt, en het huis schakelt het apparaat.</figcaption> </figure> <figure class="glass shot wide" data-astro-cid-trxcs2lc> <video src="/demo/voice-console-demo.webm" controls muted playsinline preload="metadata" data-astro-cid-trxcs2lc></video> <figcaption data-astro-cid-trxcs2lc>Spraakconsole — één gesproken vraag: lokaal getranscribeerd, beantwoord door de lokale agent, uitgesproken door de lokale TTS.</figcaption> </figure> <div class="split" data-astro-cid-trxcs2lc> <figure class="glass shot" data-astro-cid-trxcs2lc> <video src="/demo/mobile-voice-demo.webm" controls muted playsinline preload="metadata" data-astro-cid-trxcs2lc></video> </figure> <figure class="glass shot" data-astro-cid-trxcs2lc> <video src="/demo/mobile-dashboard-demo.webm" controls muted playsinline preload="metadata" data-astro-cid-trxcs2lc></video> </figure> </div> <p class="mobile-cap" data-astro-cid-trxcs2lc>Telefoonclient (Flutter) — ingedrukt houden om te spreken met snelle commando’s en hetzelfde thuisdashboard: camera, weer, schakelaars, scenario’s.</p> </div> </section> <section class="bento" id="features" data-astro-cid-brzfg34r> <div class="container" data-astro-cid-brzfg34r> <h2 class="h2" data-astro-cid-brzfg34r>Wat leeft er in holai?</h2> <p class="muted asof bento-lead" data-astro-cid-brzfg34r>Elke integratie zit er al in. Stand november 2026:</p> <div class="grid" data-astro-cid-brzfg34r> <article class="glass cell cell-lg" data-astro-cid-brzfg34r>  <span class="cell-icon" aria-hidden="true" data-astro-cid-brzfg34r>🧠</span> <h3 data-astro-cid-brzfg34r>Wie draait het lokale brein?<span class="cell-sub" data-astro-cid-brzfg34r>Ollama + OpenClaw</span></h3> <p class="cell-capsule" data-astro-cid-brzfg34r>holai draait een volledige LLM op je eigen hardware. Vraag het huis “Wat doen we morgen?” — het lokale Ollama-model leest de gezinsagenda, activeert Composio-acties op je apparaten en antwoordt met gegevens die je huis nooit verlaten hebben.</p> </article><article class="glass cell" data-astro-cid-brzfg34r>  <span class="cell-icon" aria-hidden="true" data-astro-cid-brzfg34r>📚</span> <h3 data-astro-cid-brzfg34r>Wat onthoudt holai?<span class="cell-sub" data-astro-cid-brzfg34r>Obsidian + Google Docs-synchronisatie</span></h3> <p class="cell-capsule" data-astro-cid-brzfg34r>holai synchroniseert met je Obsidian-vault en Google Docs. Het kent je notities, instructies, Wi-Fi-wachtwoorden en recepten. Zoek niet meer in mappen — vraag het huis en krijg het antwoord binnen enkele seconden.</p> </article><article class="glass cell cell-scan" tabindex="0" data-astro-cid-brzfg34r> <span class="scanline" aria-hidden="true" data-astro-cid-brzfg34r></span> <span class="cell-icon" aria-hidden="true" data-astro-cid-brzfg34r>📡</span> <h3 data-astro-cid-brzfg34r>Hoe verbind je op afstand?<span class="cell-sub" data-astro-cid-brzfg34r>Privé-toegangshub + QR-code</span></h3> <p class="cell-capsule" data-astro-cid-brzfg34r>De ingebouwde toegangshub koppelt je telefoon aan het huisstation. Scan één QR-code: de app opent een directe versleutelde P2P-tunnel naar je LAN. Geen publieke IP-adressen, geen routerconfiguratie, geen abonnement.</p> </article><article class="glass cell" data-astro-cid-brzfg34r>  <span class="cell-icon" aria-hidden="true" data-astro-cid-brzfg34r>👁️</span> <h3 data-astro-cid-brzfg34r>Waar gaan camera-opnames heen?<span class="cell-sub" data-astro-cid-brzfg34r>Camera&#39;s + lokale objectdetectie</span></h3> <p class="cell-capsule" data-astro-cid-brzfg34r>Het neuraal netwerk analyseert de camerabeelden in real-time op jouw hardware: het onderscheidt een koerier van een buurman en een poes van een indringer. Opnames blijven op je thuis-schijf; een versleutelde backup gaat alleen bij noodgevallen naar je persoonlijke cloud.</p> </article><article class="glass cell" data-astro-cid-brzfg34r>  <span class="cell-icon" aria-hidden="true" data-astro-cid-brzfg34r>🎵</span> <h3 data-astro-cid-brzfg34r>Wie speelt de muziek?<span class="cell-sub" data-astro-cid-brzfg34r>Music Assistant</span></h3> <p class="cell-capsule" data-astro-cid-brzfg34r>Eén mediabibliotheek streamt naar elke speaker in huis. De lokale AI leert je smaak en bouwt avond- of ochtendplaylists per tijdstip, zonder gewoontes naar externe diensten te sturen.</p> </article> </div> </div> </section> <section class="perms" id="permissions" data-astro-cid-55zzwo37> <div class="container" data-astro-cid-55zzwo37> <p class="mono-eyebrow" data-astro-cid-55zzwo37>AI-TOEGANG</p> <h2 class="h2" data-astro-cid-55zzwo37>Wie mag jouw huis bedienen?</h2> <p class="muted asof" data-astro-cid-55zzwo37>Toestemmingsmodi, toestemming en kinderspeakers — per november 2026.</p> <div class="perm-grid" data-astro-cid-55zzwo37> <article class="perm-card glass" data-astro-cid-55zzwo37> <span class="perm-icon" aria-hidden="true" data-astro-cid-55zzwo37>🔑</span> <h3 data-astro-cid-55zzwo37>Hoe bepaal je wat de AI mag doen?</h3> <p class="perm-sub" data-astro-cid-55zzwo37>Drie toestemmingsmodi per gebruiker</p> <p class="perm-body" data-astro-cid-55zzwo37>In het dashboard stel je per gebruiker in waar de AI zelfstandig gebruik van mag maken: externe providers, tools, losse apparaten en scenario’s — elk op «altijd toestaan», «elke keer vragen» of «weigeren». Een verzoek wacht op jouw antwoord Eén keer toestaan / Altijd / Weigeren in de app — of op een gesproken ja of nee via de speaker. Antwoorden van het lokale model vragen nooit toestemming, en elke beslissing komt in het auditlog.</p> </article><article class="perm-card glass" data-astro-cid-55zzwo37> <span class="perm-icon" aria-hidden="true" data-astro-cid-55zzwo37>🔊</span> <h3 data-astro-cid-55zzwo37>Kan er een slimme speaker zonder cloud zijn?</h3> <p class="perm-sub" data-astro-cid-55zzwo37>Raspberry Pi + ReSpeaker, wake-word op het apparaat</p> <p class="perm-body" data-astro-cid-55zzwo37>Ja. Een Raspberry Pi met een ReSpeaker 2-Mic HAT wordt een altijd-aan spraakterminal: het wake-word wordt lokaal herkend, het commando gaat door dezelfde spraakpijplijn als de app en het antwoord klinkt uit de speaker. Zonder cloud en zonder extra accounts — het hele gesprek blijft in jouw thuisnetwerk.</p> </article><article class="perm-card glass" data-astro-cid-55zzwo37> <span class="perm-icon" aria-hidden="true" data-astro-cid-55zzwo37>🧒</span> <h3 data-astro-cid-55zzwo37>Mogen kinderen een eigen speaker hebben?</h3> <p class="perm-sub" data-astro-cid-55zzwo37>Kinderrol, whitelist, stille uren, ouderlijke toestemming</p> <p class="perm-body" data-astro-cid-55zzwo37>Ja. De speaker op de kinderkamer logt in met het account van het kind: rol, tool-whitelist (de kamplamp, muziek), stille uren en toestemmingsmodi gelden precies zoals op diens telefoon. ’s Nachts beantwoordt de AI nog steeds vragen, maar bedient het huis niet. Toestemmingsverzoeken van het kind keurt een ouder op afstand goed of af — en elke actie komt in het auditlog.</p> </article> </div> </div> </section> <section class="privacy" id="privacy" data-astro-cid-yo4oqxgp> <div class="container" data-astro-cid-yo4oqxgp> <p class="mono-eyebrow" data-astro-cid-yo4oqxgp>BEVEILIGINGSMODEL</p> <h2 class="h2" data-astro-cid-yo4oqxgp>Hoe houdt holai je gegevens in huis?</h2> <p class="muted asof" data-astro-cid-yo4oqxgp>Van één installatiecommando naar een volledig privé-tunnel — het beveiligingsmodel van holai, stand november 2026.</p> <ol class="timeline" data-astro-cid-yo4oqxgp> <li class="step" data-astro-cid-yo4oqxgp> <div class="step-node" data-astro-cid-yo4oqxgp> <span class="step-num" data-astro-cid-yo4oqxgp>01</span> </div> <div class="step-body glass" data-astro-cid-yo4oqxgp> <h3 data-astro-cid-yo4oqxgp>Installeren</h3> <p data-astro-cid-yo4oqxgp>Je voert het installatiecommando één keer uit. holai deployt op je mini-pc of homeserver en start elke dienst lokaal.</p> </div> </li><li class="step" data-astro-cid-yo4oqxgp> <div class="step-node" data-astro-cid-yo4oqxgp> <span class="step-num" data-astro-cid-yo4oqxgp>02</span> </div> <div class="step-body glass" data-astro-cid-yo4oqxgp> <h3 data-astro-cid-yo4oqxgp>Genereren</h3> <p data-astro-cid-yo4oqxgp>Het lokale station genereert een unieke QR-code. De code is versleuteld met je privésleutel — holai uploadt hem nergens heen.</p> </div> </li><li class="step" data-astro-cid-yo4oqxgp> <div class="step-node" data-astro-cid-yo4oqxgp> <span class="step-num" data-astro-cid-yo4oqxgp>03</span> </div> <div class="step-body glass" data-astro-cid-yo4oqxgp> <h3 data-astro-cid-yo4oqxgp>Scannen</h3> <p data-astro-cid-yo4oqxgp>Je scant de QR-code met de holai-app. De koppeling gebeurt tussen app en station, over de lucht, in je lokale netwerk.</p> </div> </li> <li class="step step-result" data-astro-cid-yo4oqxgp> <div class="step-node" data-astro-cid-yo4oqxgp> <span class="step-num amber-num" data-astro-cid-yo4oqxgp>✓</span> </div> <div class="step-body glass glass-result" data-astro-cid-yo4oqxgp> <h3 data-astro-cid-yo4oqxgp>Resultaat</h3> <p data-astro-cid-yo4oqxgp> <strong data-astro-cid-yo4oqxgp>Een directe, versleutelde peer-to-peer-tunnel verbindt je telefoon met je huis — van overal ter wereld.</strong> Geen cloudserver leidt je verkeer om. Nul bytes stem of video passeren op enig moment een onversleutelde server. </p> </div> </li> </ol> </div> </section> <section class="faq" id="faq" data-astro-cid-7synugci> <div class="container faq-inner" data-astro-cid-7synugci> <h2 class="h2" data-astro-cid-7synugci>Veelgestelde vragen over holai</h2> <div class="faq-list" data-astro-cid-7synugci> <details class="glass faq-item" data-astro-cid-7synugci> <summary data-astro-cid-7synugci><h3 data-astro-cid-7synugci>Verlaten mijn huisgegevens mijn netwerk?</h3></summary> <p data-astro-cid-7synugci>Nee. holai draait het Ollama-taalmodel, objectdetectie en de gezinsdatabank op je eigen hardware. Toegang op afstand werkt via een directe versleutelde P2P-tunnel tussen de holai-app en je huisstation: geen enkele byte stem of video gaat via een cloudserver.</p> </details><details class="glass faq-item" data-astro-cid-7synugci> <summary data-astro-cid-7synugci><h3 data-astro-cid-7synugci>Heb ik een publiek IP of routerconfiguratie nodig voor toegang op afstand?</h3></summary> <p data-astro-cid-7synugci>Nee. holai koppelt de mobiele app aan het lokale station via een QR-code, gegenereerd uit je privésleutel. De koppeling opent een veilige peer-to-peer-tunnel rechtstreeks in je LAN: er is geen IP publiek te maken en geen poort door te sturen.</p> </details><details class="glass faq-item" data-astro-cid-7synugci> <summary data-astro-cid-7synugci><h3 data-astro-cid-7synugci>Op welke hardware draait holai?</h3></summary> <p data-astro-cid-7synugci>Elke kleine Linux-machine volstaat: een mini-pc, een homeserver of een Raspberry Pi-achtig bord. Ollama-inferentie gebruikt automatisch CPU of GPU, en alle integraties — Tuya, Zigbee, Obsidian, Music Assistant — zitten in dezelfde één-commando-installatie.</p> </details><details class="glass faq-item" data-astro-cid-7synugci> <summary data-astro-cid-7synugci><h3 data-astro-cid-7synugci>Wat kost holai?</h3></summary> <p data-astro-cid-7synugci>holai is gratis en open source. Geen abonnement, geen cloudniveaus, geen betaald plan voor toegang op afstand. Je betaalt alleen voor de hardware die je al bezit.</p> </details><details class="glass faq-item" data-astro-cid-7synugci> <summary data-astro-cid-7synugci><h3 data-astro-cid-7synugci>Vervangt holai Home Assistant?</h3></summary> <p data-astro-cid-7synugci>holai vervangt weken configuratie, niet je apparaten. Je Tuya- en Zigbee-apparaten koppelen via de ingebouwde integraties, en Composio-acties vervangen handgeschreven YAML-scenario’s voor de AI-ondersteunende gebruikssituaties.</p> </details> </div> <p class="muted asof" data-astro-cid-7synugci>Laatst bijgewerkt: november 2026</p> </div> </section> <section class="geeks" id="geeks" data-astro-cid-bxjfwak2> <div class="netbg" aria-hidden="true" data-astro-cid-bxjfwak2> <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" data-astro-cid-bxjfwak2> <g class="lines" stroke="rgba(0,255,163,0.08)" fill="none" data-astro-cid-bxjfwak2> <path d="M0,120 L280,300 L620,90 L980,260 L1200,140" data-astro-cid-bxjfwak2></path> <path d="M0,420 L340,300 L620,520 L980,260 L1200,440" data-astro-cid-bxjfwak2></path> <path d="M620,90 L620,520" data-astro-cid-bxjfwak2></path> </g> <g class="nodes" fill="#00ffa3" data-astro-cid-bxjfwak2> <circle cx="280" cy="300" r="4" data-astro-cid-bxjfwak2></circle><circle cx="620" cy="90" r="4" data-astro-cid-bxjfwak2></circle> <circle cx="980" cy="260" r="4" data-astro-cid-bxjfwak2></circle><circle cx="340" cy="300" r="3" data-astro-cid-bxjfwak2></circle> <circle cx="620" cy="520" r="3" data-astro-cid-bxjfwak2></circle> </g> </svg> </div> <div class="container" data-astro-cid-bxjfwak2> <div class="glass geeks-mist" data-astro-cid-bxjfwak2> <h2 class="h2" data-astro-cid-bxjfwak2>Voor wie is de holai-terminal?</h2> <p class="geeks-text" data-astro-cid-bxjfwak2>Gebouwd door liefhebbers. Gemaakt voor mensen. holai is een open source-project: bouw meerstaps-actieketens met Composio-plugins, koppel om het even welke Tuya- en Zigbee-apparaten en schrijf je eigen systeemprompts voor het lokale Ollama-model. Elk uitbreidingspunt is gedocumenteerd, en niets in de stack rapporteert aan de server van een leverancier.</p> <p class="geeks-note" data-astro-cid-bxjfwak2>Geen vendor lock-in. Geen gesloten ecosystemen. Geen maandelijkse cloudhuur.</p> </div> </div> </section><script type="module">// src/components/GeeksBlock.astro?astro&type=script&index=0&lang.ts
+var bg = document.querySelector(".netbg svg");
+var section = document.getElementById("geeks");
+if (bg && section) {
+	section.addEventListener("mousemove", (e) => {
+		const r = section.getBoundingClientRect();
+		const x = (e.clientX - r.left) / r.width - .5;
+		const y = (e.clientY - r.top) / r.height - .5;
+		bg.style.transform = `translate(${x * 14}px, ${y * 10}px)`;
+		bg.style.willChange = "transform";
+	});
+	section.addEventListener("mouseleave", () => {
+		bg.style.transform = "";
+	});
+}</script> <section class="docsnav" id="docs" data-astro-cid-n2u5f25a> <div class="container" data-astro-cid-n2u5f25a> <p class="mono-eyebrow" data-astro-cid-n2u5f25a>DOCUMENTATION</p> <h2 class="h2" data-astro-cid-n2u5f25a>Waar leeft de documentatie?</h2> <p class="muted docsnav-lead" data-astro-cid-n2u5f25a>Elk commando, elke integratie en elk endpoint is in zeven talen gedocumenteerd — begin met één pagina of lees het hele handboek.</p> <div class="docsgrid" data-astro-cid-n2u5f25a> <a class="glass docsitem" href="/nl/docs/getting-started/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>Eerste stappen</h3> <p class="muted" data-astro-cid-n2u5f25a>Eén script installeert een volledig werkende instantie op elk OS en fungeert daarna als manager en dokter.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a><a class="glass docsitem" href="/nl/docs/architecture/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>Architectuur</h3> <p class="muted" data-astro-cid-n2u5f25a>Hoe agent, plugins, state en machtigingen samenwerken — rondgang langs de voice-pipeline.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a><a class="glass docsitem" href="/nl/docs/plugins-api/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>Plugin-API</h3> <p class="muted" data-astro-cid-n2u5f25a>Bouw en publiceer eigen plugins: tool-acties, instellingen, verpakking.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a><a class="glass docsitem" href="/nl/docs/api/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>REST &amp; WebSocket-API</h3> <p class="muted" data-astro-cid-n2u5f25a>Alle endpoints van de kernserver in één referentie voor scripting en automatisering.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a><a class="glass docsitem" href="/nl/docs/hub/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>Hub voor toegang op afstand</h3> <p class="muted" data-astro-cid-n2u5f25a>Bereik je huis van internet met QR-koppeling in plaats van port-forwarding.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a><a class="glass docsitem" href="/nl/docs/deployment/" hreflang="nl" data-astro-cid-n2u5f25a> <h3 data-astro-cid-n2u5f25a>Deployment</h3> <p class="muted" data-astro-cid-n2u5f25a>GPU-profielen, sidecars en service-compose-samenvoeging voor eigen stacks.</p> <span class="docsitem-more mono-eyebrow" aria-hidden="true" data-astro-cid-n2u5f25a>READ →</span> </a> </div> <a class="btn btn-mint docs-all" href="/nl/docs/" hreflang="nl" data-astro-cid-n2u5f25a>Bekijk de volledige documentatie →</a> </div> </section> <footer class="final" id="cta" data-astro-cid-ooukawm3> <div class="container final-inner" data-astro-cid-ooukawm3> <h2 class="h2" data-astro-cid-ooukawm3>Neem de controle over je slimme huis terug</h2> <p class="muted final-text" data-astro-cid-ooukawm3>Zet holai meteen in: één installatiecommando, nul cloudaccounts — en je gegevens blijven thuis.</p> <div class="os-switch os-switch-bottom" role="group" aria-label="Terminal" data-astro-cid-ooukawm3> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ooukawm3>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ooukawm3>PowerShell</button> </div> <div class="copyfield" id="copyfield-bottom" data-astro-cid-ooukawm3> <span class="dollar" id="os-prompt-bottom" aria-hidden="true" data-astro-cid-ooukawm3>$</span> <code id="install-cmd-bottom" data-astro-cid-ooukawm3>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn-bottom" type="button" aria-label="Kopieer het installatiecommando van holai naar het klembord" data-label="Kopiëren" data-copied="Gekopieerd!" data-copied-status="Gekopieerd! Plak het commando in je terminal om holai te deployen." data-astro-cid-ooukawm3> Kopiëren </button> </div> <p class="copy-status" id="copy-status-bottom" role="status" data-astro-cid-ooukawm3></p> <div class="repo glass" data-astro-cid-ooukawm3> <div class="repo-meta" data-astro-cid-ooukawm3> <span class="repo-name" data-astro-cid-ooukawm3><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-ooukawm3> holai-org/holai</span> <span class="repo-stars" id="stars-count" data-stars-label="sterren" data-astro-cid-ooukawm3>1 sterren</span> </div> <div class="repo-actions" data-astro-cid-ooukawm3> <a class="btn btn-mint" href="https://github.com/holai-org/holai/stargazers" target="_blank" rel="noopener" aria-label="Geef het holai-repository een ster op GitHub" data-astro-cid-ooukawm3> Geef ons een ster op GitHub ⭐ </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/fork" target="_blank" rel="noopener" aria-label="Maak een fork van het holai-repository op GitHub" data-astro-cid-ooukawm3> Fork </a> <a class="btn btn-ghost" href="/nl/docs/" aria-label="Lees de holai-documentatie" data-astro-cid-ooukawm3> Documentatie bekijken </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Download de holai-app voor Android (.apk) via GitHub Releases" data-astro-cid-ooukawm3> Android-APK ⤓ </a> <a class="btn btn-ghost" href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Open de holai-webclient (PWA) op client.holai.org" data-astro-cid-ooukawm3> Webclient ↗ </a> </div> <p class="client-soon" data-astro-cid-ooukawm3>Google Play en F-Droid — binnenkort</p> </div> <nav class="foot-links" aria-label="Footer" data-astro-cid-ooukawm3> <a href="/nl/vs/home-assistant/" aria-label="Lees de holai-documentatie" data-astro-cid-ooukawm3>holai vs Home Assistant</a> <a href="/nl/alternatives/" aria-label="Lees de holai-documentatie" data-astro-cid-ooukawm3>Alternatives</a> <a href="/nl/migrate-from-home-assistant/" aria-label="Lees de holai-documentatie" data-astro-cid-ooukawm3>Migrate from Home Assistant</a> <a href="/nl/docs/" aria-label="Lees de holai-documentatie" data-astro-cid-ooukawm3>Docs</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Bekijk de holai-broncode op GitHub" data-astro-cid-ooukawm3>GitHub</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Word lid van de holai-community op Discord" data-astro-cid-ooukawm3>Discord</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Open de holai GitHub Discussions" data-astro-cid-ooukawm3>Discussions</a> <a href="/nl/privacy/" aria-label="Lees het privacybeleid van holai" data-astro-cid-ooukawm3>Privacy Policy</a> </nav> <p class="muted copyright" data-astro-cid-ooukawm3>© 2026 holai. Je gegevens blijven thuis. Bijgewerkt: november 2026.</p> </div> </footer><script type="module" src="/_astro/FooterCTA.astro_astro_type_script_index_0_lang.YuWduXP6.js"></script> </main> </body> </html>

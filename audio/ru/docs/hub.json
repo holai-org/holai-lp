@@ -1,0 +1,40 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 667.225,
+  "title": "Удалённый доступ через хаб",
+  "slug": "hub",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 21.281
+    },
+    {
+      "id": "c3",
+      "start": 98.56
+    },
+    {
+      "id": "c4",
+      "start": 207.619
+    },
+    {
+      "id": "c5",
+      "start": 302.35
+    },
+    {
+      "id": "c6",
+      "start": 561.01
+    },
+    {
+      "id": "c7",
+      "start": 653.208
+    }
+  ]
+}

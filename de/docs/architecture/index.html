@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="de" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Architektur — holai docs</title><meta name="description" content="Der Systemkern agiert als Agent; Plugins dienen als Tools, die die AI dynamisch aufrufen kann. Jedes Plugin registriert sich mit einer präzisen JSON-Beschreibung seiner Fähigkeiten"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Architektur — holai docs"><meta property="og:description" content="Der Systemkern agiert als Agent; Plugins dienen als Tools, die die AI dynamisch aufrufen kann. Jedes Plugin registriert sich mit einer präzisen JSON-Beschreibung seiner Fähigkeiten"><meta property="og:type" content="article"><meta property="og:url" content="/de/docs/architecture/"><meta property="og:locale" content="de_DE"><link rel="canonical" href="/de/docs/architecture/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/architecture/"><link rel="alternate" hreflang="ru" href="/ru/docs/architecture/"><link rel="alternate" hreflang="es" href="/es/docs/architecture/"><link rel="alternate" hreflang="de" href="/de/docs/architecture/"><link rel="alternate" hreflang="pl" href="/pl/docs/architecture/"><link rel="alternate" hreflang="fr" href="/fr/docs/architecture/"><link rel="alternate" hreflang="nl" href="/nl/docs/architecture/"><link rel="alternate" hreflang="x-default" href="/docs/architecture/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/de/docs/architecture/#doc","name":"Architektur","url":"https://holai.org/de/docs/architecture/","description":"Der Systemkern agiert als Agent; Plugins dienen als Tools, die die AI dynamisch aufrufen kann. Jedes Plugin registriert sich mit einer präzisen JSON-Beschreibung seiner Fähigkeiten","inLanguage":"de","dateModified":"2026-11-19","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/de/docs/architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/de/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/de/docs/"},{"@type":"ListItem","position":3,"name":"Architektur","item":"https://holai.org/de/docs/architecture/"}]},{"@type":"AudioObject","@id":"https://holai.org/de/docs/architecture/#audio","name":"Diese Seite anhören — Architektur","description":"Der Systemkern agiert als Agent; Plugins dienen als Tools, die die AI dynamisch aufrufen kann. Jedes Plugin registriert sich mit einer präzisen JSON-Beschreibung seiner Fähigkeiten","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/de/docs/architecture.webm","duration":"PT796S","inLanguage":"de","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/de/docs/architecture/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Architektur" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/de/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/de/docs/" class data-astro-cid-hcr6y5nv>holai-Dokumentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/getting-started/" class data-astro-cid-hcr6y5nv>Erste Schritte</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/architecture/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Architektur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent und Antwortsprache</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/api/" class data-astro-cid-hcr6y5nv>API-Referenz</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-Dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/hub/" class data-astro-cid-hcr6y5nv>Fernzugriff über einen Hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/client/" class data-astro-cid-hcr6y5nv>Der Client (Flutter-App)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vertrag)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-Marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — Zip-Backups für die Katastrophenrettung und deren Rückgängigmachen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung aus dem Browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — der Agent schreibt in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — Raumbeleuchtung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Mediathek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — die Wissensbasis des Haushalts („zweites Gehirn&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — das lokale interne LLM des Assistenten</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — Ort, Uhrzeit und dein Tag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — Heimautomatisierungen aus Gerätebedingungen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — Smart-Geräte aus dem Tuya-Ökosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/architecture/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/architecture/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><strong data-astro-cid-hcr6y5nv>DE</strong><a href="/pl/docs/architecture/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/architecture/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/architecture/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopieren" data-copied-label="Kopiert!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/de/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/architecture/" data-astro-cid-hcr6y5nv>Architektur</a>  </nav> <div class="audioplayer glass" data-ap data-lang="de" data-audio-src="/audio/de/docs/architecture.webm" data-manifest="/audio/de/docs/architecture.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;AI Agent &amp; Tools-Muster&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Der State lebt in der Datenbank&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Berechtigungen &amp; Rollen&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Wohin geänderter Code gehört&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;KI-Einsperrung &amp; Code-Integrität&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;KI-Berechtigungen &amp; Consent&quot;}]" data-labels="{&quot;title&quot;:&quot;Diese Seite anhören&quot;,&quot;play&quot;:&quot;Audioversion abspielen&quot;,&quot;pause&quot;:&quot;Audioversion pausieren&quot;,&quot;back15&quot;:&quot;15 Sekunden zurück&quot;,&quot;fwd15&quot;:&quot;15 Sekunden vor&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Kapitel&quot;,&quot;linkMoment&quot;:&quot;Link zu dieser Stelle kopieren&quot;,&quot;copied&quot;:&quot;Link kopiert&quot;,&quot;loading&quot;:&quot;Audio wird geladen…&quot;,&quot;fail&quot;:&quot;Die Audioversion ist gerade nicht verfügbar.&quot;,&quot;progressAria&quot;:&quot;Audio-Fortschrittsleiste&quot;,&quot;qWord&quot;:&quot;Frage:&quot;,&quot;aWord&quot;:&quot;Antwort:&quot;,&quot;chIntro&quot;:&quot;Über holai&quot;,&quot;chHero&quot;:&quot;Kurz gesagt&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Diese Seite anhören</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-Fortschrittsleiste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 Sekunden zurück" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Audioversion abspielen" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 Sekunden vor" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Link zu dieser Stelle kopieren" title="Link zu dieser Stelle kopieren" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Kapitel</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Architektur</h1>
+<h2 id="ai-agent-amp-tools-muster">AI Agent &amp; Tools-Muster</h2>
+<p>Der Systemkern agiert als <strong>Agent</strong>; Plugins dienen als <strong>Tools</strong>, die die AI
+dynamisch aufrufen kann. Jedes Plugin registriert sich mit einer präzisen
+JSON-Beschreibung seiner Fähigkeiten; der Agent gleicht die Anfrage mit den
+für den aktuellen Nutzer verfügbaren Tools ab und führt das ausgewählte aus.</p>
+<p>Voice-Durchgang (die volle Pipeline):</p>
+<ol>
+<li>Der Client nimmt Audio als <code>.wav</code> (16 kHz PCM) auf und postet es an den
+Core.</li>
+<li>STT — der Core leitet das Audio an einen faster-whisper-Container weiter
+und erhält den transkribierten Text.</li>
+<li>Agent — der Text geht an das AI-Modell (Mock-Matcher, lokales oder
+Cloud-LLM — siehe <a href="/de/docs/agent-and-language/">agent-and-language</a>), das die
+Anfrage mit den verfügbaren Tools abgleicht.</li>
+<li>Tool-Ausführung — der Core ruft <code>execute()</code> des Plugins auf; das Ergebnis
+ist ein Objekt <code>{success, message?, data?, error?}</code>, dessen <code>message</code>
+das ist, was der Nutzer hört.</li>
+<li>TTS &amp; Antwort — piper synthetisiert die Antwort; der Client erhält JSON +
+das Antwort-Audio.</li>
+</ol>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>graph TD
+    Client[Flutter Client] --&gt;|1. POST .wav| Core[holai Core Node.js]
+    Core --&gt;|2. Transcribe| Whisper[Faster-Whisper]
+    Core --&gt;|3. Agent| Agent[AI Agent Layer]
+    Agent --&gt;|4. Tool| Plugins[Plugins Engine]
+    Plugins --&gt;|execute| Tool[Specific Plugin]
+    Core --&gt;|5. Synthesize| Piper[Piper TTS]
+    Core --&gt;|6. JSON + .wav| Client
+</pre><noscript>graph shown in the interactive version</noscript></div>
+<p>State-, Plugin- und Storage-Details folgen unten; die REST-Oberfläche steht
+in <a href="/de/docs/api/">api</a>, das Admin-UI in <a href="/de/docs/dashboard/">dashboard</a>.</p>
+<h2 id="der-state-lebt-in-der-datenbank">Der State lebt in der Datenbank</h2>
+<p>Nutzer, Einstellungen, Env-Variablen, die Plugin-An/Aus-Auswahl, der Plugin-
+Lock und das AUDIT-LOG leben in der SQLite-Datenbank (<code>holai.db</code>) — Tabelle
+<code>store</code> (eine Zeile pro logischem Store, JSON-Wert: users / settings / env /
+plugin-state / plugins-lock) und Tabelle <code>audit</code> (extrahierte Filterspalten +
+vollständiges Event-JSON, echte SQL-Filterung). Die <code>store</code>-Interface-Klassen
+(<code>SqlStore</code>) sind Drop-in-kompatibel mit alten JSON-Datei-Stores, sodass
+Routes und Services unangetastet bleiben.</p>
+<ul>
+<li><code>holai.db</code> ist die EINZIGE persistente State-Schicht — kein JSON-Fallback
+und keine Migration aus Legacy-Dateien: Ein fehlender Store-Row wird beim
+Boot einfach mit den Defaults des Stores gefüllt. Die Datei liegt im
+Datenverzeichnis (<code>data/holai.db</code>, <code>DB_PATH</code> überschreibt); eine
+Legacy-Kopie im Root wandert beim nächsten Start.</li>
+<li>Nachrichten-/Konversationshistorie wird ABSICHTLICH nicht so persistiert
+(Voice-Antworten sind flüchtiges Audio); Chat-Log-Aufbewahrung gehört zum
+Media-Store.</li>
+<li>Backup der ganzen Instanz macht das <strong>backup</strong>-Plugin
+(<a href="/de/docs/plugins/backup/">plugins/backup</a>): geplant lädt es ein Zip aus dem
+nur den DB-Snapshot (Format 2 — der Zustand jedes Plugins steckt
+ohnehin in der DB, in <code>ctx.sqlStore</code>-Zeilen) auf Google Drive
+(Standard)/FTP/S3 — und stellt es auf einer frischen Installation wieder
+her. Manuell: <code>holai.db</code> kopieren (+ Media-Verzeichnisse). Alte
+Format-1-Zips mit <code>data/plugin-data/**</code> lassen sich weiterhin
+wiederherstellen — die Plugins re-importieren ihre JSON-Dateien beim
+ersten Lesen in die DB.
+Das Löschen der DB-Datei setzt den Haushalt faktisch zurück
+(Nutzer/Einstellungen/Env/Plugin-Auswahl kehren zu den Defaults zurück:
+Standard admin/admin, Mock-Provider, keine Env-Keys).</li>
+</ul>
+<h2 id="berechtigungen-amp-rollen">Berechtigungen &amp; Rollen</h2>
+<p>Die Zugriffskontrolle ist in zwei Schichten geteilt: <strong>wer fragt</strong>
+(Nutzerrollen) und <strong>was ein Plugin tun darf</strong> (Permission-Scopes). Beide
+werden vom Core erzwungen, bevor irgendein Tool ausgeführt wird.</p>
+<h3 id="nutzerrollen">Nutzerrollen</h3>
+<table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Wer</th>
+<th>Fähigkeiten</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin</code></td>
+<td>Besitzer</td>
+<td>Alles: Plugin installieren/aktualisieren/entfernen, Env-Konfiguration, Wechsel des AI-Providers, Nutzerverwaltung</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Familienmitglied</td>
+<td>Alle Plugins mit <code>minRole: user</code> aufrufen, Gerätezustände ansehen</td>
+</tr>
+<tr>
+<td><code>guest</code></td>
+<td>Temporär</td>
+<td>Nur Plugins mit <code>minRole: guest</code> (Lichter, Musik); kein Historienzugriff, keine sensiblen Tools</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>Kinder</td>
+<td>Freigegebene Tools + zeitliche Beschränkungen (Ruhezeiten). Das Rollen-Tor lässt nur Tools zu, die auf der untersten <code>kid</code>-Stufe deklariert sind — Gäste und Benutzer bestehen sie ebenfalls (Licht, Musik, Zeit/Alarme); die Whitelist pro Benutzer engt weiter ein — Schlösser, Kameras, Backups etc. bleiben unerreichbar</td>
+</tr>
+</tbody></table>
+<p>Rollenauflösung:</p>
+<ol>
+<li>Clients authentifizieren sich mit einem JWT (beim Login ausgestellt); die
+Rolle steckt im Token.</li>
+<li>Für Voice mappt ein optionaler Sprechererkennungsschritt (Voice-Embedding)
+das Audio auf ein Haushaltsprofil; bei geringer Konfidenz fällt die
+Anfrage auf die am wenigsten privilegierte Rolle (<code>guest</code>) zurück.</li>
+</ol>
+<h3 id="permission-scopes">Permission-Scopes</h3>
+<p>Plugins deklarieren ihren Bedarf in der <code>manifest.json</code>. Der Agent sieht nur
+Tools, die der aktuelle Nutzer aufrufen darf, und die Tool-Ausführung prüft
+die Scopes bei der Ausführung erneut (Defense in Depth):</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;manage_light&quot;,
+  &quot;permissions&quot;: {
+    &quot;scopes&quot;: [&quot;devices:lights:write&quot;],
+    &quot;minRole&quot;: &quot;user&quot;
+  }
+}
+</code></pre>
+<p>Scope-Konvention: <code>&lt;domain&gt;:&lt;resource&gt;:&lt;action&gt;</code> — z. B.
+<code>devices:lights:write</code>, <code>media:music:play</code>, <code>system:exec</code>,
+<code>data:history:read</code>, <code>network:external</code> (jeder ausgehende HTTP-Aufruf aus
+einem Plugin).</p>
+<p>Interne (Core-)Operationen folgen derselben Konvention:
+<code>plugins:install</code> / <code>plugins:update</code> / <code>plugins:remove</code>, <code>env:write</code> (Werte
+werden in Antworten immer maskiert), <code>settings:ai-provider</code>.</p>
+<h3 id="erzwingungsablauf">Erzwingungsablauf</h3>
+<pre><code class="language-text">voice/HTTP request → auth token / speaker ID → role
+    → tool list filtered by role (the LLM only sees allowed tools)
+    → agent picks tool → callTool()
+    → permission check: role ≥ minRole AND scopes ⊆ user&#39;s granted scopes
+    → execute → audit log (who, which tool, args, result, timestamp)
+</code></pre>
+<p>Jede Ausführung wird ins Audit-Log geschrieben, sichtbar im Admin-Dashboard —
+dass sich die Frage „welcher Befehl hat die Lichter um 3 Uhr morgens
+ausgeschaltet&quot; immer beantworten lässt.</p>
+<h3 id="rechte-amp-berechtigungen-konfigurieren-anleitung">Rechte &amp; Berechtigungen konfigurieren (Anleitung)</h3>
+<p>Alles lebt im Dashboard; keine Konfigurationsdatei nötig.</p>
+<table>
+<thead>
+<tr>
+<th>Was</th>
+<th>Wo</th>
+<th>Steuert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Konten &amp; Rollen</td>
+<td><strong>Benutzer</strong></td>
+<td>Benutzer anlegen, Rolle wählen (<code>admin</code>/<code>user</code>/<code>guest</code>/<code>kid</code>), Passwörter</td>
+</tr>
+<tr>
+<td>Tool-Whitelist pro Benutzer</td>
+<td><strong>Benutzer</strong> → „erlaubte Tools&quot;</td>
+<td>Multiselect über die aktuell installierten Tools (Umschalt-Chips, gespeichert als kommaseparierte Liste, <code>tuya, media_library</code>); leer = alles, was die Rolle erlaubt. Gefilterte Tools verschwinden aus der Tool-Liste des LLM UND werden bei der Ausführung abgelehnt</td>
+</tr>
+<tr>
+<td>KI-Berechtigungsmodi</td>
+<td><strong>KI-Berechtigungen</strong></td>
+<td>pro Benutzer: <code>immer erlauben</code> / <code>jedes Mal fragen</code> / <code>verweigern</code> für externe Provider, Steuer-Aktionen von Tools, einzelne Geräte, einzelne Szenarien (siehe „KI-Berechtigungen &amp; Consent&quot; unten); der „Immer&quot;-Button im Consent-Dialog schreibt in denselben Speicher</td>
+</tr>
+<tr>
+<td>Ruhezeiten für Kinder</td>
+<td><strong>Benutzer</strong> → Ruhezeiten-Schalter + Start/Ende</td>
+<td>während des Fensters wird jeder Tool-Aufruf des Kindes abgelehnt (403, bevor irgendein Tool läuft)</td>
+</tr>
+<tr>
+<td>Plugin-Scopes</td>
+<td><strong>Marketplace</strong> bei der Installation</td>
+<td>die deklarierten Scopes werden angezeigt und einmal pro Installation/Update freigegeben; nicht pro Benutzer</td>
+</tr>
+<tr>
+<td>Lautsprecher-Identität</td>
+<td><code>config.yaml</code> des Lautsprechers (<code>core.username/password</code>)</td>
+<td>jeder Lautsprecher meldet sich ALS einen Haushaltsbenutzer an — der Lautsprecher im Kinderzimmer meldet sich mit dem Kinderkonto, sodass Rolle, Whitelist, Ruhezeiten und Consent auch dort gelten</td>
+</tr>
+</tbody></table>
+<p>Ein praktischer Kinder-Aufbau:</p>
+<ol>
+<li>Lege das Kinderkonto mit Rolle <code>kid</code> an (der eigene Login funktioniert
+auch in einer eigenen Telefon-/Tablet-App des Kindes).</li>
+<li>Whitliste die Tools, die das Kind benutzen darf —    z. B. <code>tuya</code> für die Lampe im Zimmer und <code>media_library</code> für Musik.
+Beachte die zweistufige Einschränkung: ein <code>kid</code> muss zuerst das
+<code>minRole</code> jedes Tools bestehen (nur Licht, Musik und Zeit/Alarme sind
+auf der untersten <code>kid</code>-Stufe deklariert — die Gäste auch bestehen — Schlösser, Kameras, Backups, Szenarien,
+Web-Aktionen bleiben für Kinder unerreichbar, egal was die Whitelist
+sagt), und die Whitelist engt dann den Rest ein.</li>
+<li>Aktiviere die Ruhezeiten (z. B. 21 → 7): nachts beantwortet die KI nur
+allgemeine Fragen — jeder Tool-Aufruf wird mit klarer Meldung abgelehnt.</li>
+<li>Gib dem Kind einen <strong>eigenen Lautsprecher</strong>: richte dessen <code>config.yaml</code>
+auf den Core mit Benutzername/Passwort des Kindes. Sprachanfragen dieses
+Lautsprechers laufen unter der Rolle des Kindes — Whitelist, Ruhezeiten
+und KI-Berechtigungsmodi gelten genau wie auf seinem Handy. Nachts wird
+eine allgemeine Frage trotzdem beantwortet (kein Tool, kein Provider,
+wenn das lokale Modell antwortet), das Haus betätigen nicht.</li>
+<li>Consent für das Kind: eine <code>ask</code>-Anfrage des Kindes beantwortet entweder
+der eigene App-Dialog des Kindes oder <strong>ein beliebiger Admin</strong> (das
+Elternteil) — die App des Elternteils listet die offenen Anfragen des
+ganzen Haushalts und kann sie aus der Ferne genehmigen oder ablehnen.
+„Immer erlauben&quot; ist damit faktisch eine elterliche Entscheidung.</li>
+</ol>
+<p>Alles, was das Kind tut, landet imselben Audit-Log (Benutzer, Tool, Argumente,
+Ergebnis) — inklusive welchem externen Provider geantwortet hat, wann Consent
+gefragt wurde und wer ihn erteilt hat.</p>
+<h2 id="wohin-geänderter-code-gehört">Wohin geänderter Code gehört</h2>
+<p>Highlights des Source-Layouts (der Kern ist <code>server/src/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Dateien</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP-Einstieg + Plugin-UI-Auslieferung</td>
+<td><code>server/src/index.js</code></td>
+</tr>
+<tr>
+<td>Plugin-Laden, Routen-Mounting, Tool-Filterung</td>
+<td><code>server/src/core/PluginManager.js</code></td>
+</tr>
+<tr>
+<td>Gestaffelte Plugin-Updates, npm-Marketplace</td>
+<td><code>server/src/core/PluginUpdater.js</code></td>
+</tr>
+<tr>
+<td>SQLite-State + Audit</td>
+<td><code>server/src/core/sqlStore.js</code>, <code>server/src/core/audit.js</code></td>
+</tr>
+<tr>
+<td>Voice-Pipeline-Routen</td>
+<td><code>server/src/routes/voice.js</code>, <code>server/src/routes/chat.js</code></td>
+</tr>
+<tr>
+<td>Agent + LLM-Provider</td>
+<td><code>server/src/services/agent.js</code></td>
+</tr>
+<tr>
+<td>Fernzugriff-Tunnel</td>
+<td><code>server/src/services/hubSession.js</code>, <code>hub/server.js</code></td>
+</tr>
+<tr>
+<td>Machine-Auth für Plugin→Core-Aufrufe</td>
+<td><code>server/src/core/auth.js</code> (JWT_SECRET)</td>
+</tr>
+</tbody></table>
+<h2 id="ki-einsperrung-amp-code-integrität">KI-Einsperrung &amp; Code-Integrität</h2>
+<p>Ein per Prompt injizierter (oder einfach fehlerhafter) externer KI-Agent darf niemals in der Lage sein, den holai-Code zu patchen oder zum OS durchzustoßen. Die Verteidigung ist mehrschichtig:</p>
+<ul>
+<li><strong>Die Agent-Oberfläche ist eine geschlossene Tool-Liste.</strong> Das Modell kann nur <code>{tool, args}</code> gegen die ihm gegebenen Manifeste ausgeben, und <code>callTool</code> validiert jeden Aufruf erneut: unbekannte Parameter werden abgelehnt, <code>enum</code>-Felder (z. B. <code>action: on|off</code> beim Licht, <code>action: status|run</code> beim Backup) wirken als Wert-Whitelist, String-/Zahltypen werden strikt geprüft (<code>PluginManager.validateArgs</code>). Freie Shell-Strings, Dateipfade oder Code-Schnipsel stehen in keinem Tool-Schema — ein „Befehl ausführen“-Tool existiert nicht. Rolle, Scopes und (für Kinder) Ruhezeiten werden zur Ausführung erneut geprüft, nicht nur beim Aufbau der Tool-Liste.</li>
+<li><strong>Gefährliche Primitive sind nie Agent-Tools.</strong> Schreibzugriffe auf Code-Ebene (Marketplace-Installation, Plugin-Wiederherstellung, Migrationen) und Prozessstarts (esphome-Kompilierung, Backup-CLI) liegen ausschließlich hinter Admin-routen des Dashboards; das agent-sichtbare Backup-Tool kann nur <code>status</code>/<code>run</code>. Plugin-Pakete kommen vom Marketplace, den der Admin gewählt hat — eine Admin-Installation ist eine explizite Vertrauensentscheidung.</li>
+<li><strong>OS-Ebene (Docker-Deployment).</strong> Der Core-Container läuft mit <strong>schreibgeschütztem Root-Dateisystem</strong> (<code>read_only: true</code>, <code>/tmp</code> auf tmpfs): <code>server/src</code>, <code>node_modules</code> und <code>dashboard/dist</code> sind zur Laufzeit physisch unbeschreibbar — selbst ein vollkommen kompromittierter Prozess kann den Code nicht ändern; beschreibbar sind nur das Plugin-Bind-Mount, das Daten-Volume und <code>/tmp</code>, und die Linux-Capabilities sind gestrichen (<code>cap_drop: [ALL]</code>, <code>no-new-privileges</code>). Eine manipulierte Plugin-Datei ist der einzige verbleibende persistente Code-Pfad — prüfe den plugins-Ordner genauso sorgfältig wie den Marketplace.</li>
+<li><strong>Ohne Docker (bare metal).</strong> Starte <code>npm start</code> unter einem dedizierten, nicht-administrativen OS-Benutzer und verweigere diesem Benutzer den Schreibzugriff (NTFS-ACL / chmod) auf <code>server/src</code>, <code>server/dashboard</code> und <code>node_modules</code>. Dann kann der Node-Prozess seinen eigenen Code nicht patchen, selbst wenn eine Schicht fällt.</li>
+</ul>
+<p>Integrität ist beobachtbar: jeder Tool-Aufruf, jede Plugin-Installation/-Wiederherstellung und jede Rechteänderung landet mit dem handelnden Benutzer im Audit-Log.</p>
+<h2 id="ki-berechtigungen-amp-consent">KI-Berechtigungen &amp; Consent</h2>
+<p>Eigene Ebene oberhalb der Code-Integrität: WAS die KI selbstständig benutzen darf, pro Benutzer. Drei Modi pro Subjekt — <strong>allow</strong> (läuft frei), <strong>ask</strong> (jede Benutzung wartet auf eine Bestätigung: ein Dialog in der App, ein gesprochenes Ja-Nein am Lautsprecher; der Standard) und <strong>deny</strong> (die KI darf es nicht anfassen). Subjekte:</p>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>was</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>provider</code></td>
+<td>ein externer KI-Dienst (openrouter, openai, anthropic) — Anfragen verlassen das Haus nicht ohne Consent; lokales ollama/llamacpp fragt nie</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>die Steuer-Aktionen eines Tools (Musik abspielen, Vault schreiben, Szenario starten …) — Nur-Lese-Anfragen fragen nie</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>ein steuerbares Gerät (tuya control pro aufgelöstem Gerät, manage_light-Zimmer)</td>
+</tr>
+<tr>
+<td><code>scenario</code></td>
+<td>ein benutzerdefiniertes Szenario (ein KI-gestarteter Lauf)</td>
+</tr>
+</tbody></table>
+<p>Mechanik: das Tor (<code>src/core/consent.js</code>) prüft den Modus; bei <code>ask</code> veröffentlicht es ein <code>consent.request</code>-Event und hält die Pipeline an, bis der Benutzer antwortet (<code>POST /consent/respond</code>, Timeout ~45 s → Ablehnung). Der Flutter-Client zeigt den Dialog (einmal erlauben / immer / verweigern); die Lautsprecher-Bridge spricht die Frage und wertet das gesprochene Ja-Nein aus. „Immer“ hebt den Modus des Subjekts an. Modusänderungen verwaltet der Admin im Dashboard (Seite KI-Berechtigungen) und landen im Audit-Log.</p>
+<p>Vom Benutzer geschriebene Logik fragt nie: Szenario-Autostart (Ereignis, Bedingung, Zeitplan) und verkettete Schritte laufen ohne das Tor — der Szenario-Editor ist der ausdrückliche Wille des Benutzers. Mechanisch: der Kern markiert jeden Plugin-Pseudouser-Aufruf mit <code>ctx.aiCall = false</code> (PluginManager) und die Tor-Plugins (tuya, manage_light, scenarios) überspringen dann <code>ctx.confirm</code> — ein Aufruf aus dem Chat oder Dashboard durch einen echten Benutzer fragt weiterhin. So kann eine externe KI kein Gerät ohne Consent betätigen, und erteilter Consent wird durch Umschalten auf <code>deny</code> im Dashboard widerrufen.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Aktualisiert: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/de/docs/getting-started/" data-astro-cid-hcr6y5nv>← Erste Schritte</a> <a class="btn btn-mint" href="/de/docs/agent-and-language/" data-astro-cid-hcr6y5nv>Agent und Antwortsprache →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

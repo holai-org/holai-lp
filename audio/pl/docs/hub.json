@@ -1,0 +1,40 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 658.564,
+  "title": "Zdalny dostęp przez hub",
+  "slug": "hub",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 20.995
+    },
+    {
+      "id": "c3",
+      "start": 96.504
+    },
+    {
+      "id": "c4",
+      "start": 206.446
+    },
+    {
+      "id": "c5",
+      "start": 303.057
+    },
+    {
+      "id": "c6",
+      "start": 564.467
+    },
+    {
+      "id": "c7",
+      "start": 647.011
+    }
+  ]
+}

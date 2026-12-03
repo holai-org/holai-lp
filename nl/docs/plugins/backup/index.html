@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="nl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>backup — noodherstel-zip &amp; restore — holai docs</title><meta name="description" content="Het vangnet voor de hele holai-installatie: het pakt één zip-bestand dat de volledige configuratie bevat — uitsluitend de SQLite-homedatabase, die alles omvat (gebruikers, instelli"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="backup — noodherstel-zip &amp; restore — holai docs"><meta property="og:description" content="Het vangnet voor de hele holai-installatie: het pakt één zip-bestand dat de volledige configuratie bevat — uitsluitend de SQLite-homedatabase, die alles omvat (gebruikers, instelli"><meta property="og:type" content="article"><meta property="og:url" content="/nl/docs/plugins/backup/"><meta property="og:locale" content="nl_NL"><link rel="canonical" href="/nl/docs/plugins/backup/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/plugins/backup/"><link rel="alternate" hreflang="ru" href="/ru/docs/plugins/backup/"><link rel="alternate" hreflang="es" href="/es/docs/plugins/backup/"><link rel="alternate" hreflang="de" href="/de/docs/plugins/backup/"><link rel="alternate" hreflang="pl" href="/pl/docs/plugins/backup/"><link rel="alternate" hreflang="fr" href="/fr/docs/plugins/backup/"><link rel="alternate" hreflang="nl" href="/nl/docs/plugins/backup/"><link rel="alternate" hreflang="x-default" href="/docs/plugins/backup/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/nl/docs/plugins/backup/#doc","name":"backup — noodherstel-zip & restore","url":"https://holai.org/nl/docs/plugins/backup/","description":"Het vangnet voor de hele holai-installatie: het pakt één zip-bestand dat de volledige configuratie bevat — uitsluitend de SQLite-homedatabase, die alles omvat (gebruikers, instelli","inLanguage":"nl","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/nl/docs/plugins/backup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/nl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/nl/docs/"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://holai.org/nl/docs/plugins-api/"},{"@type":"ListItem","position":4,"name":"backup — noodherstel-zip & restore","item":"https://holai.org/nl/docs/plugins/backup/"}]},{"@type":"AudioObject","@id":"https://holai.org/nl/docs/plugins/backup/#audio","name":"Luister naar deze pagina — backup — noodherstel-zip & restore","description":"Het vangnet voor de hele holai-installatie: het pakt één zip-bestand dat de volledige configuratie bevat — uitsluitend de SQLite-homedatabase, die alles omvat (gebruikers, instelli","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/nl/docs/plugins/backup.webm","duration":"PT417S","inLanguage":"nl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/nl/docs/plugins/backup/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="backup — noodherstel-zip &amp; restore" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/nl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/nl/docs/" class data-astro-cid-hcr6y5nv>holai-documentatie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Aan de slag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architectuur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>De agent en de antwoordtaal</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/api/" class data-astro-cid-hcr6y5nv>API-referentie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/hub/" class data-astro-cid-hcr6y5nv>Externe toegang via een hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/client/" class data-astro-cid-hcr6y5nv>De client (Flutter-app)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/speaker/" class data-astro-cid-hcr6y5nv>Smart speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-plugins ontwikkelen (API-contract)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/backup/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — acties in online SaaS-apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — apparaten inrichten vanuit de browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent schrijft in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — kamerverlichting</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Muziekbibliotheek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — de kennisbank van het huis (&quot;tweede brein&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — de interne lokale LLM van de assistent</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — plaats, tijd &amp; de dag om je heen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — huisautomatisering uit apparaatvoorwaarden</a> </li><li data-astro-cid-hcr6y5nv> <a href="/nl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — slimme apparaten uit het Tuya-ecosysteem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/plugins/backup/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/plugins/backup/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/plugins/backup/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/plugins/backup/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/plugins/backup/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/plugins/backup/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><strong data-astro-cid-hcr6y5nv>NL</strong> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiëren" data-copied-label="Gekopieerd!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/nl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins-api/" data-astro-cid-hcr6y5nv>Plugins</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/nl/docs/plugins/backup/" data-astro-cid-hcr6y5nv>backup — noodherstel-zip &amp; restore</a>  </nav> <div class="audioplayer glass" data-ap data-lang="nl" data-audio-src="/audio/nl/docs/plugins/backup.webm" data-manifest="/audio/nl/docs/plugins/backup.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;backup — noodherstel-zip &amp; restore&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Wat er in de zip gaat&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Schema &amp; retentie&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Opslagbestemmingen (Google Drive standaard)&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Restore&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Tool-acties (POST /api/v1/tools/backup, admin-rol)&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Troubleshooting&quot;}]" data-labels="{&quot;title&quot;:&quot;Luister naar deze pagina&quot;,&quot;play&quot;:&quot;Speel de audioversie af&quot;,&quot;pause&quot;:&quot;Pauzeer de audioversie&quot;,&quot;back15&quot;:&quot;15 seconden terug&quot;,&quot;fwd15&quot;:&quot;15 seconden vooruit&quot;,&quot;speed&quot;:&quot;Snelheid&quot;,&quot;chapters&quot;:&quot;Hoofdstukken&quot;,&quot;linkMoment&quot;:&quot;Kopieer een link naar dit moment&quot;,&quot;copied&quot;:&quot;Link gekopieerd&quot;,&quot;loading&quot;:&quot;Audio wordt geladen…&quot;,&quot;fail&quot;:&quot;De audioversie is nu niet beschikbaar.&quot;,&quot;progressAria&quot;:&quot;Audio-voortgangsbalk&quot;,&quot;qWord&quot;:&quot;Vraag:&quot;,&quot;aWord&quot;:&quot;Antwoord:&quot;,&quot;chIntro&quot;:&quot;Over holai&quot;,&quot;chHero&quot;:&quot;Kort samengevat&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Luister naar deze pagina</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-voortgangsbalk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 seconden terug" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Speel de audioversie af" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 seconden vooruit" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Snelheid</span> <select data-ap-speed aria-label="Snelheid" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Kopieer een link naar dit moment" title="Kopieer een link naar dit moment" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Hoofdstukken</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>backup — noodherstel-zip &amp; restore</h1>
+<p>Het vangnet voor de hele holai-installatie: het pakt <strong>één zip-bestand</strong> dat
+de volledige configuratie bevat — uitsluitend de SQLite-homedatabase, die
+alles omvat (gebruikers, instellingen, env-variabelen,
+plugin-selectie/lock, config-tabel en de eigen toestandsrijen van elke
+plugin), zodat een verse instance op nieuwe hardware na een restore weer
+het oude huis wordt. Gaat de box dood, dan staat de zip op Google Drive
+(standaard) of FTP/S3.</p>
+<p>De plugin is admin-only (admin-scope), alles wordt beheerd op de
+plugin-pagina &quot;Backup &amp; restore&quot;.</p>
+<h2 id="wat-er-in-de-zip-gaat">Wat er in de zip gaat</h2>
+<pre><code>manifest.json          app &quot;holai&quot;, kind &quot;backup&quot;, createdAt, dbBytes
+db/holai.db            consistent SQLite snapshot (WAL) with ALL state
+files/&lt;plugin&gt;/…       de mappen die een plugin DECLAREERT voor backup
+</code></pre>
+<p>De hele persistente toestand van holai leeft in <code>data/</code> (zie
+<a href="/nl/docs/architecture/">../architecture</a>); de toestand van elke plugin zijn
+rijen van de centrale db (<code>ctx.sqlStore</code>), geen per-plugin-bestanden.
+Daarom is deze zip plus een verse installatie het complete huis:
+gebruikers, logins, voices, plugins, gekoppelde accounts en hun
+instellingen. Bovendien draagt het archief elke map die het manifest van
+een plugin declareert als <code>backup.include</code> (bijv. de
+<a href="/nl/docs/plugins/obsidian/">obsidian-kluis</a> — door de gebruiker bewerkte md-bestanden die
+alleen in het bestandssysteem leven); het vinkje <strong>„Ook back-ups maken van
+de plugin-datamappen“</strong> op de plugin-pagina (standaard aan) bepaalt of ze
+meereizen. Beperkingen: één bestand 12 MB, 192 MB per backup, grotere
+bijlagen worden overgeslagen. Een restore verwisselt precies de
+gedeclareerde dirs; plugins zonder declaratie houden hun huidige
+bestanden.</p>
+<ul>
+<li>Media (<code>data/audio</code>, cameraclips in hun eigen volume, antwoordspraak) is
+bewust <strong>niet</strong> inbegrepen — het is regenereerbaar, geen configuratie.</li>
+<li>De zip bevat <strong>secrets</strong> (tokens, API-sleutels van de env-store) — berg
+hem uitsluitend op in de gekoppelde cloud, mail hem niet rond.</li>
+</ul>
+<h2 id="schema-amp-retentie">Schema &amp; retentie</h2>
+<p>Periodiciteit (plugin-pagina, ook per voice in te stellen via de agent):</p>
+<table>
+<thead>
+<tr>
+<th>modus</th>
+<th>betekenis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>change</code></td>
+<td>een backup na elke instellingswijziging — de mtime-fingerprint van de core-db wordt gemonitord; een stille periode van 5 minuten klapt een bundel bewerkingen samen tot één backup</td>
+</tr>
+<tr>
+<td><code>daily</code></td>
+<td>één keer per dag (standaard)</td>
+</tr>
+<tr>
+<td><code>weekly</code></td>
+<td>één keer per 7 dagen</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>backups alleen via de knop &quot;Maak nu een backup&quot; / het agent-tool</td>
+</tr>
+</tbody></table>
+<p><strong>Retentie</strong> (standaard <strong>3</strong>): de laatste N backups blijven bewaard —
+zowel als lokale zips (<code>data/plugin-data/backup/backups/</code>) als in elke
+cloud-bestemming; oudere worden automatisch verwijderd. De lijst op de
+pagina is een <strong>uitvoeringslogboek</strong> (de laatste 50), niet de set
+opgeslagen back-ups: rijen waarvan de zip door retentie is verwijderd
+blijven erin staan — gedimd, gemarkeerd „verwijderd door retentie&quot;,
+zonder downloaden/toepassen — en zo&#39;n rij verdwijnt net als elke andere
+met Verwijderen.</p>
+<h2 id="opslagbestemmingen-google-drive-standaard">Opslagbestemmingen (Google Drive standaard)</h2>
+<ul>
+<li><strong>Google Drive</strong> (standaard, uitgeklapt): dezelfde één-knop
+OAuth-koppeling als bij de andere Google-plugins — druk op <em>Connect</em>,
+geef in de popup toestemming, klaar. Vereist <code>GOOGLE_CLIENT_ID</code> /
+<code>GOOGLE_CLIENT_SECRET</code> in het scherm Env variables (en de geregistreerde
+redirect <code>/api/v1/oauth/google/callback</code> — zie
+<a href="/nl/docs/agent-and-language/">../agent-and-language</a>). Uploads gaan naar
+een Drive-map (naam configureerbaar, standaard <code>holai backups</code>, aangemaakt
+wanneer ontbrekend). Er kunnen willekeurig veel accounts worden
+gekoppeld; de eerste uploadt.</li>
+<li><strong>FTP</strong> (standaard ingeklapt): host, poort, gebruiker, wachtwoord,
+optionele map. Plain FTP over TCP (geen FTPS), passieve modus.</li>
+<li><strong>S3</strong> (standaard ingeklapt): endpoint, regio, bucket, access key,
+secret key, optionele prefix. Werkt met AWS en elke S3-compatibele store
+(MinIO, B2, Scaleway …), signature V4.</li>
+</ul>
+<p>Elke backup wordt tegelijk geüpload naar <strong>elke geconfigureerde
+bestemming</strong> (een hardwarecrash kan ook het netwerk meenemen — meer dan
+één bestemming is een goedkope verzekering), plus de lokale kopie op de
+box.</p>
+<h2 id="restore">Restore</h2>
+<ol>
+<li><strong>Upload</strong> de zip op de plugin-pagina (of sleep hem erin) — de plugin
+leest de manifest, valideert de db en toont een overzicht:
+backup-tijdstempel, db-grootte en de in de manifest opgenomen
+pluginlijst.</li>
+<li><strong>Toepassen</strong> — achter een bevestigingsdialoog, want toepassen wist de
+huidige configuratie (de bevestigingstekst verwoordt dit; typen is niet
+vereist, de intentievraag is genoeg). Vóór het wissen maakt de plugin
+automatisch een <strong>safety-backup</strong> van de huidige toestand, dus elke
+toepassing is altijd omkeerbaar.</li>
+<li><strong>Herstart</strong> de core (de pagina zegt dat) — het SQLite-bestand wordt op
+schijf verwisseld en het verse proces laadt de herstelde
+gebruikers/instellingen. Na elke docker/core-restart is het herstelde
+huis live (de logingegevens komen uit de backup terug — inclusief het
+admin-wachtwoord dat gold toen de zip werd gemaakt).</li>
+<li><strong>Ongedaan maken</strong> — zolang er een safety-kopie bestaat, laat &quot;Laatste
+restore ongedaan maken&quot; de toestand van vóór de restore weer
+gelden (met een eigen bevestiging + restart).</li>
+</ol>
+<p>Verse installatie zonder eerdere instance: draai holai een keer, log in,
+zet de backup-plugin aan, upload de zip, bevestig, herstart. Klaar.</p>
+<h2 id="tool-acties-post-api-v1-tools-backup-admin-rol">Tool-acties (POST /api/v1/tools/backup, admin-rol)</h2>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>wat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td>lopend schema, retentie-aantal, bestemmingen, laatste backup (wanneer, grootte, waar hij heen ging), laatste restore</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>nu een backup maken (zelfde als de knop)</td>
+</tr>
+</tbody></table>
+<p>De restore heeft opzettelijk <strong>geen</strong> agent-tool — het huis per voice
+wissen is een UI-only operatie met bevestiging.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>De Connect-knop meldt ontbrekende credentials → zet eerst
+<code>GOOGLE_CLIENT_ID</code>/<code>GOOGLE_CLIENT_SECRET</code> (Env variables-scherm).</li>
+<li>&quot;no storage destination configured&quot; → koppel een Drive-account (of vul
+FTP/S3 in); lokale backups worden zonder bestemming toch gemaakt.</li>
+<li>De restore weigert de zip → het moet een holai-backup zijn (manifest met
+<code>app: &quot;holai&quot;</code>, <code>kind: &quot;backup&quot;</code>) die <code>db/holai.db</code> bevat.</li>
+<li>Na een toepassing gedraagt alles zich vreemd → voer &quot;Laatste restore
+ongedaan maken&quot; uit (herstelt precies de toestand van vóór de
+toepassing) of upload een oudere zip uit de cloud.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Bijgewerkt: november 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/nl/docs/marketplace/" data-astro-cid-hcr6y5nv>← Plugin-marketplace (npm)</a> <a class="btn btn-mint" href="/nl/docs/plugins/cameras/" data-astro-cid-hcr6y5nv>cameras — RTSP-objectdetectie →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

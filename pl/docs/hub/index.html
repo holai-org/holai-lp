@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="pl" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Zdalny dostęp przez hub — holai docs</title><meta name="description" content="Rdzeń holai zarządza tylko czujnikami/urządzeniami wewnątrz domowej LAN, więc mieszka za NAT/routerem. Ale użytkownik chce sterować domem z drogi — z dowolnego połączenia interneto"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Zdalny dostęp przez hub — holai docs"><meta property="og:description" content="Rdzeń holai zarządza tylko czujnikami/urządzeniami wewnątrz domowej LAN, więc mieszka za NAT/routerem. Ale użytkownik chce sterować domem z drogi — z dowolnego połączenia interneto"><meta property="og:type" content="article"><meta property="og:url" content="/pl/docs/hub/"><meta property="og:locale" content="pl_PL"><link rel="canonical" href="/pl/docs/hub/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/hub/"><link rel="alternate" hreflang="ru" href="/ru/docs/hub/"><link rel="alternate" hreflang="es" href="/es/docs/hub/"><link rel="alternate" hreflang="de" href="/de/docs/hub/"><link rel="alternate" hreflang="pl" href="/pl/docs/hub/"><link rel="alternate" hreflang="fr" href="/fr/docs/hub/"><link rel="alternate" hreflang="nl" href="/nl/docs/hub/"><link rel="alternate" hreflang="x-default" href="/docs/hub/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/pl/docs/hub/#doc","name":"Zdalny dostęp przez hub","url":"https://holai.org/pl/docs/hub/","description":"Rdzeń holai zarządza tylko czujnikami/urządzeniami wewnątrz domowej LAN, więc mieszka za NAT/routerem. Ale użytkownik chce sterować domem z drogi — z dowolnego połączenia interneto","inLanguage":"pl","dateModified":"2026-12-01","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/pl/docs/hub/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/pl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/pl/docs/"},{"@type":"ListItem","position":3,"name":"Zdalny dostęp przez hub","item":"https://holai.org/pl/docs/hub/"}]},{"@type":"AudioObject","@id":"https://holai.org/pl/docs/hub/#audio","name":"Posłuchaj tej strony — Zdalny dostęp przez hub","description":"Rdzeń holai zarządza tylko czujnikami/urządzeniami wewnątrz domowej LAN, więc mieszka za NAT/routerem. Ale użytkownik chce sterować domem z drogi — z dowolnego połączenia interneto","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/pl/docs/hub.webm","duration":"PT659S","inLanguage":"pl","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/pl/docs/hub/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Zdalny dostęp przez hub" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/pl/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/pl/docs/" class data-astro-cid-hcr6y5nv>Dokumentacja holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/getting-started/" class data-astro-cid-hcr6y5nv>Pierwsze kroki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektura</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent i język odpowiedzi</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/api/" class data-astro-cid-hcr6y5nv>Dokumentacja API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/dashboard/" class data-astro-cid-hcr6y5nv>Panel administratora</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/deployment/" class data-astro-cid-hcr6y5nv>Wdrożenie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/hub/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/client/" class data-astro-cid-hcr6y5nv>Klient (aplikacja Flutter)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/speaker/" class data-astro-cid-hcr6y5nv>Głośnik inteligentny — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Tworzenie pluginów holai (kontrakt API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/marketplace/" class data-astro-cid-hcr6y5nv>Marketplace pluginów (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — kopie zapasowe ZIP na wypadek awarii i ich wycofanie</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — detekcja obiektów RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — akcje w internetowych aplikacjach SaaS</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — provisioning urządzeń z przeglądarki</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — agent zapisuje w Google Docs i Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — oświetlenie pomieszczeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Biblioteka muzyki (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — baza wiedzy domu („drugi mózg&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — wewnętrzny lokalny LLM asystenta</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — miejsce, czas i cały Twój dzień</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — automatyzacje domu z warunków urządzeń</a> </li><li data-astro-cid-hcr6y5nv> <a href="/pl/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — urządzenia smart z ekosystemu Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/hub/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/hub/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/hub/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/hub/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><strong data-astro-cid-hcr6y5nv>PL</strong><a href="/fr/docs/hub/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/hub/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopiuj" data-copied-label="Skopiowano!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/pl/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/pl/docs/hub/" data-astro-cid-hcr6y5nv>Zdalny dostęp przez hub</a>  </nav> <div class="audioplayer glass" data-ap data-lang="pl" data-audio-src="/audio/pl/docs/hub.webm" data-manifest="/audio/pl/docs/hub.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Zdalny dostęp przez hub&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Tło: dwie role, zero przekierowań portów&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Hub (wdrożony na VPS)&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Push (dom → telefon): powiadomienia, wiadomości czatu, media&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Szyfrowanie end-to-end — hub działa z ws:// lub wss://&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Strona domu + strona klienta&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Testy&quot;}]" data-labels="{&quot;title&quot;:&quot;Posłuchaj tej strony&quot;,&quot;play&quot;:&quot;Odtwórz wersję audio&quot;,&quot;pause&quot;:&quot;Zatrzymaj wersję audio&quot;,&quot;back15&quot;:&quot;Cofnij o 15 sekund&quot;,&quot;fwd15&quot;:&quot;Do przodu o 15 sekund&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Rozdziały&quot;,&quot;linkMoment&quot;:&quot;Skopiuj link do tego momentu&quot;,&quot;copied&quot;:&quot;Link skopiowany&quot;,&quot;loading&quot;:&quot;Wczytujemy audio…&quot;,&quot;fail&quot;:&quot;Wersja audio jest teraz niedostępna.&quot;,&quot;progressAria&quot;:&quot;Pasek postępu audio&quot;,&quot;qWord&quot;:&quot;Pytanie:&quot;,&quot;aWord&quot;:&quot;Odpowiedź:&quot;,&quot;chIntro&quot;:&quot;O holai&quot;,&quot;chHero&quot;:&quot;W skrócie&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Posłuchaj tej strony</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Pasek postępu audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Cofnij o 15 sekund" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Odtwórz wersję audio" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Do przodu o 15 sekund" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Skopiuj link do tego momentu" title="Skopiuj link do tego momentu" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Rozdziały</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Zdalny dostęp przez hub</h1>
+<p>Rdzeń holai zarządza tylko czujnikami/urządzeniami wewnątrz domowej LAN, więc mieszka
+za NAT/routerem. Ale użytkownik chce sterować domem z drogi —
+z dowolnego połączenia internetowego. Dostarcza to mała,
+opcjonalna usługa hub.</p>
+<h2 id="tło-dwie-role-zero-przekierowań-portów">Tło: dwie role, zero przekierowań portów</h2>
+<p>Zdalny dostęp potrzebuje dwóch klasycznych ról serwera: <strong>rendezvous</strong>
+(oboje peeringi zgłaszają się tam) i <strong>relay</strong> (niesie ruch, gdy peeringi
+nie osiągają się bezpośrednio). Oba końce wykonują tylko <em>wychodzące</em>
+połączenia do rendezvous, więc sieć domowa nie potrzebuje przekierowań portów.
+Hub holai zachowuje dokładnie te dwie role, zaadaptowane do HTTP/WS API
+(bezpośrednie hole punching nic nie daje dla żądania/odpowiedzi):</p>
+<ul>
+<li><strong>sesja domu</strong> — rdzeń zawsze otwiera <em>wychodzący</em> WebSocket do huba i
+pozostaje podpięty pod swoim id domu</li>
+<li><strong>tunel</strong> — hub łączy WebSocket klienta z WebSocketem domu; ramki API
+przepływają end-to-end</li>
+<li><strong>klucz parowania</strong> — dom podpina się sekretem; klient może tunelować do
+tego domu tylko wtedy, gdy klucz z QR pasuje</li>
+</ul>
+<p>Instancja domowa zachowuje swoje życie na localhost (czujniki, urządzenia); hub
+nic nie wie o zawartości domu — dom „telefonuje” do VPS, a każde
+tunelowane żądanie nadal niesie prawdziwy JWT użytkownika.</p>
+<h2 id="hub-wdrożony-na-vps">Hub (wdrożony na VPS)</h2>
+<p><code>hub/</code> — jeden mały kontener Node pełniący obie role (rendezvous + relay)
+w jednym procesie
+(<code>hub/server.js</code>, uruchom go jako zwykły kontener na VPS; bez socketa docker,
+bez danych użytkowników).</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Kto</th>
+<th>Cel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /health</code></td>
+<td>każdy</td>
+<td><code>{ok, app:&quot;holai-hub&quot;, homes}</code> — także sygnatura huba do wykrywania przez klienta</td>
+</tr>
+<tr>
+<td><code>GET /admin/pubkey</code></td>
+<td>każdy</td>
+<td>klucz publiczny ed25519 huba (przypinanie id)</td>
+</tr>
+<tr>
+<td><code>POST /admin/homes</code></td>
+<td>hub-podpisany token admina</td>
+<td>rejestracja domu / ustawienie-rotacja jego klucza par (przechowywany jest tylko skrót)</td>
+</tr>
+<tr>
+<td><code>DELETE /admin/homes/:id</code></td>
+<td>hub-podpisany token admina</td>
+<td>odwołanie zdalnego dostępu domu</td>
+</tr>
+<tr>
+<td>WS <code>/home-session?home=&lt;id&gt;&amp;key=&lt;pairKey&gt;</code></td>
+<td><em>rdzeń domu</em> (wychodząco z LAN)</td>
+<td>rejestracja + obecność (heartbeat); id musi być admin-rejestrowany</td>
+</tr>
+<tr>
+<td>WS <code>/tunnel?home=&lt;id&gt;&amp;key=&lt;pairKey&gt;</code></td>
+<td>klient z internetu</td>
+<td>waliduje klucz + obecność, po czym mostkuje do sesji domu</td>
+</tr>
+</tbody></table>
+<h3 id="bezpieczeństwo-i-anty-spam-huba-bez-haseł-na-przewodzie">Bezpieczeństwo i anty-spam huba (bez haseł na przewodzie)</h3>
+<ul>
+<li><strong>Para kluczy ed25519 generowana automatycznie raz</strong>, trzymana w <code>hub.json</code> na VPS;
+<em>token admina</em> (wypisany przy pierwszym starcie) jest hub-podpisany i weryfikowany
+zarówno przez dom (względem wklejonego klucza publicznego), jak i sam hub.</li>
+<li>Domy podpinają się tylko z <strong>zarejestrowanym id + kluczem par</strong>; nieznane id / złe
+klucze są odrzucane przed upgrade (HTTP 401) — żaden socket nigdy nie powstaje.</li>
+<li><strong>Limity szybkości per IP</strong> na upgrade&#39;y (30/min) i wywołania admina (10/min),
+ograniczone mapy tokenów, limit ramki 8 MB.</li>
+<li>Użytkownicy nigdy mogą sami wykuć klucze; każda operacja admina to hub-podpisany
+token.</li>
+<li>Hub utrwala tylko parę kluczy + zarejestrowane domy w <code>hub.json</code>
+(przeżywa restarty; dom podpina się ponownie automatycznie); brak użytkowników, brak
+payloadów — porzucenie sesji domu niszczy jej tuneli klientów.</li>
+<li><code>wss://</code> (TLS) należy do reverse proxy na VPS.</li>
+</ul>
+<h3 id="protokół-ramek-tekstowe-wiadomości-json-w-obu-kierunkach">Protokół ramek (tekstowe wiadomości JSON, w obu kierunkach)</h3>
+<pre><code class="language-json">{&quot;c&quot;:&quot;hReq&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;POST&quot;,&quot;path&quot;:&quot;/chat&quot;,&quot;headers&quot;:{...},&quot;body&quot;:&quot;...&quot;}
+{&quot;c&quot;:&quot;hRes&quot;,&quot;id&quot;:1,&quot;status&quot;:200,&quot;headers&quot;:{...},&quot;body&quot;:&quot;...&quot;}
+</code></pre>
+<h2 id="push-dom-telefon-powiadomienia-wiadomości-czatu-media">Push (dom → telefon): powiadomienia, wiadomości czatu, media</h2>
+<p>Zdalne profile też muszą odbierać dane <strong>rozpoczynane przez serwer</strong>, dokładnie jak
+klienci LAN (słuchający na <code>ws /api/v1/events</code>). Socket tunelu jest
+zarezerwowany 1:1 dla hReq/hRes — więc pushy używają własnego <strong>tunelu trybu
+listen</strong>:</p>
+<ul>
+<li>klient otwiera drugi WS
+<code>GET /tunnel?home=&lt;id&gt;&amp;key=&lt;key&gt;&amp;listen=1</code> (ta sama zapora przed upgrade) i
+odpowiada <code>{&quot;c&quot;:&quot;listenOk&quot;}</code>; ten socket niesie <strong>wyłącznie dom → klient</strong>. Maks.
+<code>HUB_MAX_LISTENERS</code> (8) na dom.</li>
+<li>rdzeń domu subskrybuje lokalną magistralę zdarzeń i pakuje każde zdarzenie jako
+<code>{&quot;c&quot;:&quot;push&quot;,&quot;event&quot;:{type, ts, …}}</code> przez swoją główną sesję; hub
+przekazuje je każdemu żywemu słuchaczowi (limit ramki 64 KB na zdarzenie).</li>
+<li>Upuszczenie sesji domu niszczy jej słuchaczy (close 4502); klient
+automatycznie podłącza socket listen ponownie.</li>
+</ul>
+<p>Typy zdarzeń dostarczane tą drogą (identyczny kształt na LAN i zdalnie):</p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>payload</th>
+<th>reakcja klienta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>chat</code></td>
+<td>transcript, tool, reply, audioId, media</td>
+<td>bąbelek czatu + <strong>głos</strong>: pobierz i odtwórz <code>GET /api/v1/audio/:id</code> (respektując ustawienie „zawsze/wyciszone”)</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td>id, kind, name, url</td>
+<td>miniatura załącznika przez <code>GET /api/v1/media/:id</code> (przez tunel)</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>title, body, audioId?</td>
+<td>powiadomienie w aplikacji (publikowane przez pluginy przez <code>ctx.publish(&#39;notify&#39;, …)</code>)</td>
+</tr>
+</tbody></table>
+<p>Payloads push to <strong>małe wskaźniki</strong>, nigdy bloby: audio/wideo podróżuje na
+żądanie przez zwyczajne endpointy tunelu hReq z JWT użytkownika, więc hub
+nadal nie widzi payloadów i nic nie omija autoryzacji.</p>
+<h2 id="szyfrowanie-end-to-end-hub-działa-z-ws-lub-wss">Szyfrowanie end-to-end — hub działa z ws:// lub wss://</h2>
+<p>Hub sprawnie działa na gołym <code>http://&lt;vps-ip&gt;:8091</code> (TLS jest opcjonalny; zwykłe
+<code>ws://</code> id domu + klucze par nadal są sprawdzane przez zaporę przed upgrade).
+Ponieważ IP VPS nie może za darmo dostać certyfikatu, a złośliwy operator huba
+nie może nic odczytać, <strong>cały ruch payloadów jest dodatkowo szyfrowany end-to-end</strong>
+między rdzeniem domu a dowolnym zdalnym klientem
+(telefon Flutter, klient web, inteligentny głośnik — cokolwiek mówi protokołem ramek):</p>
+<ul>
+<li><strong><code>ek</code> (klucz szyfrowania)</strong>: druga losowość 256-bitowa, generowana razem
+z kluczem par przy parowaniu/rotacji. Żyje <strong>wyłącznie w
+ciągu QR/połączenia</strong>
+(<code>holai://connect?hub=…&amp;home=…&amp;key=&lt;pairKey&gt;&amp;ek=&lt;ek&gt;</code>) i na telefonie —
+jest <strong>nigdy wysyłany do huba</strong>, więc hub pozostaje hub-blind. Rotacja kluczy
+rotuje <code>ek</code> w tym samym czasie (nowy QR do zeskanowania).</li>
+<li><strong>Ramki</strong> (hReq, hRes, zdarzenia push) są owijane jako
+<code>{&quot;c&quot;:&quot;enc&quot;,&quot;v&quot;:1,&quot;n&quot;:&lt;12B nonce b64url&gt;,&quot;ct&quot;:&lt;ciphertext‖GCM-tag b64url&gt;}</code>
+z <strong>AES-256-GCM</strong>, klucz = wprost <code>ek</code> (32 bajty). Każda ramka dostaje
+świeży losowy nonce; awarie deszyfrowania zrzucają ramkę.</li>
+<li><strong>Kompatybilność</strong>: klient bez <code>ek</code> (stary QR, narzędzie tylko LAN) może
+się podłączyć i otwierać ramki plaintext — dom wykrywa wsparcie po tym, jak
+klient zaraz po otwarciu tunelu powie <code>{&quot;c&quot;:&quot;helo&quot;,&quot;enc&quot;:1}</code> i dopiero wtedy
+odpowiada szyfrowane na tym wywołaniu. Słuchacze push zawsze dostają ramki AES,
+gdy <code>ek</code> jest skonfigurowany. Dostęp LAN jest nietknięty (żadnych ramek
+w ogóle).</li>
+<li>Co hub wciąż widzi: obecność id domu, rozmiary ramek, timing — bez
+URL, bez treści, bez JWT, bez tekstu powiadomień. Połącz z <code>wss://</code>, gdy jest
+dostępne, aby ukryć także metadane.</li>
+</ul>
+<h3 id="model-zagrożeń-przerwanie-kontra-man-in-the-middle">Model zagrożeń: przerwanie kontra man-in-the-middle</h3>
+<ul>
+<li><strong>MITM odczyt/modyfikacja: nie.</strong> TLS na <code>wss://</code> plus powyższe hub-ślepe
+ramy AES-256-GCM: atakujący na linii (lub całkowicie wrogi operator huba)
+rejestruje tylko szyfrogram i metadane; każda zmanipulowana rama zawodzi
+na tagu GCM i jest odrzucana, a dial oflagowany jako E2E odmawia czytelnych
+danych (bez obniżenia). Rdzeń pinuje klucz ed25519 huba przy parowaniu
+i <strong>odmawia ponownego sparowania, gdy się zmieni</strong> — podmieniony lub
+typosquatowany hub jest odrzucany; klucz parowania leży w hubie wyłącznie
+jako hash sha256.</li>
+<li><strong>Przerwanie (DoS): tak — i pozostaje wyłącznie kwestią dostępności.</strong>
+Hub to pojedynczy publiczny punkt; położenie go (lub wyrzucanie ramek)
+tymczasowo traci zdalny dostęp. Nie eskaluje: sterowanie po LAN nietknięte,
+sesja rdzenia łączy się sama od nowa, w hubie nie ma stanu, przerwane
+zapytania uczciwie padają po stronie klienta.</li>
+<li><strong>Korzeniem zaufania jest QR/kod połączenia.</strong> Niesie klucz parowania +
+<code>ek</code> — traktuj go jak hasło: kto go trzyma, tunneluje. Rotacja w panelu
+bije świeży klucz parowania + ek i unieważnia wszystkie stare QR.</li>
+<li>Reszta: wrogi główny CA na urządzeniu łamie <em>weryfikację</em> TLS (warstwa E2E
+trzyma); goły hub <code>ws://</code> zachowuje szyfrowanie E2E, ale rzuca metadanymi —
+preferuj domeny TLS.</li>
+</ul>
+<h2 id="strona-domu-strona-klienta">Strona domu + strona klienta</h2>
+<ul>
+<li><strong>Rdzeń domu</strong> (<code>server/src/services/hubSession.js</code>): trwały wychodzący
+WS z backoffem ponownego łączenia; ramki przychodzące przez tunel są odtwarzane
+względem <code>http://127.0.0.1:&lt;port&gt;/api/v1/…</code>, więc JWT/role/zakresy/audyt są
+egzekwowane lokalnie dokładnie jak na LAN. Konfiguracja na ekranie
+<strong>Admin → Remote access</strong>: hub URL, klucz publiczny huba + token admina
+(wklejany raz per hub z konsoli VPS), po czym jedno kliknięcie
+<strong>Register / get pair key</strong> (hub weryfikuje token, zanim cokolwiek
+zostanie wysłane). Id domu jest przydzielany przy pierwszym parowaniu; „Rotate pair key”
+ponownie odpala podpisane wywołanie w dowolnym momencie.</li>
+<li><strong>Panel administratora</strong>: strona Remote access — stan, kod QR połączenia,
+poświadczenia huba, rejestracja/rotacja, kopiowanie ciągu.</li>
+<li><strong>Klient Flutter</strong> (<a href="/pl/docs/client/">client</a>): ekran ustawień dostaje opcję
+<strong>Scan QR code</strong> (<code>barcode_scan2</code>, platformy mobilne) plus ręczne
+pole wklejenia <code>holai://...</code> jako awaryjne na web. Profil podłączony do huba
+zachowuje się dokładnie jak profil LAN: każde wywołanie API przezroczyście jedzie
+transportem tunelu.</li>
+</ul>
+<h2 id="testy">Testy</h2>
+<p><code>hub/tests/e2e.js</code> dowodzi całego cyklu: parowanie → podpięcie → tunel → restart huba</p>
+<ul>
+<li>trwałość → rotacja klucza + odwołanie + ramki push.</li>
+</ul>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Zaktualizowano: grudzień 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/pl/docs/deployment/" data-astro-cid-hcr6y5nv>← Wdrożenie</a> <a class="btn btn-mint" href="/pl/docs/client/" data-astro-cid-hcr6y5nv>Klient (aplikacja Flutter) →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

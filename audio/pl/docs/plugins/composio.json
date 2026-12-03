@@ -1,0 +1,44 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 539.94,
+  "title": "composio — akcje w internetowych aplikacjach SaaS",
+  "slug": "plugins/composio",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 34.07
+    },
+    {
+      "id": "c3",
+      "start": 146.019
+    },
+    {
+      "id": "c4",
+      "start": 210.14
+    },
+    {
+      "id": "c5",
+      "start": 302.202
+    },
+    {
+      "id": "c6",
+      "start": 385.47
+    },
+    {
+      "id": "c7",
+      "start": 420.797
+    },
+    {
+      "id": "c8",
+      "start": 447.901
+    }
+  ]
+}

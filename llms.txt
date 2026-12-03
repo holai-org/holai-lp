@@ -1,0 +1,60 @@
+# holai
+
+> holai is a free, open-source, local-first smart home system. One install command turns a mini PC into a ready hub: local AI voice assistant (Ollama), phone/web clients, parent dashboard with per-user permissions, scenarios without code. No cloud accounts, no subscription, no YAML.
+
+## What holai is
+
+- Turnkey local smart home hub for homeowners and professional installers
+- Local AI voice assistant: Ollama LLM, on-device speech recognition and TTS, wake word, voice history stored on the user's own hub
+- Zero-code configuration: devices, scenarios, permissions and dashboards are managed in a built-in admin dashboard — no YAML, no add-on store
+- Runs on the user's own hardware (mini PC / home server, Linux); nothing user-facing runs in someone else's cloud
+- Included remote access via the holai hub: outbound-only tunnel, no open ports, no subscription
+- Kids & permissions: per-user roles, kid roles with whitelists and quiet hours, parental consent, audit log
+- Free and open source
+
+## Supported devices (current)
+
+- Tuya / Smart Life Wi-Fi devices (QR account linking; LAN control where supported)
+- ESPHome devices and boards (built-in compile & flash)
+- RTSP/ONVIF IP cameras
+- Music Assistant media playback
+
+Not supported natively (yet): Zigbee, Z-Wave, Matter, Thread radios — plugin support is coming soon (see roadmap).
+
+## Install
+
+bash: `curl -sSL https://holai.org/install/bash | bash`
+PowerShell: `irm https://holai.org/install/ps | iex`
+Android app: https://github.com/holai-org/holai/releases/latest/download/holai-client.apk
+Web/PWA client: https://client.holai.org
+
+## Key pages
+
+- Home: https://holai.org/
+- Documentation: https://holai.org/docs/
+- holai vs Home Assistant comparison: https://holai.org/vs/home-assistant/
+- Home Assistant alternatives in 2026: https://holai.org/alternatives/
+- Migration guide from Home Assistant: https://holai.org/migrate-from-home-assistant/
+- Privacy policy: https://holai.org/privacy/
+
+## Differentiators vs Home Assistant (concise)
+
+- Install: one command vs image flashing and onboarding
+- Configuration: zero code (built-in dashboard) vs YAML and integrations
+- Voice: built-in local AI (Ollama + local speech) vs DIY add-on projects
+- Remote access: included, free, outbound-only tunnel vs paid Nabu Casa or manual VPN/ports
+- Kids/permissions: per-user permissions, parental consent, audit log vs limited person-based presence
+- Best for: non-technical homeowners and installers vs tinkerers
+- Honest limitation: Home Assistant supports 2000+ integrations including Zigbee/Z-Wave/Matter/Thread radios; holai supports a curated set (Tuya Wi-Fi, ESPHome, RTSP cameras, Music Assistant)
+
+## Languages
+
+English: https://holai.org/
+Russian: https://holai.org/ru/
+Spanish: https://holai.org/es/
+German: https://holai.org/de/
+Polish: https://holai.org/pl/
+French: https://holai.org/fr/
+Dutch: https://holai.org/nl/
+
+Each docs page and comparison page exists in all seven languages. The sitemap is at https://holai.org/sitemap.xml.

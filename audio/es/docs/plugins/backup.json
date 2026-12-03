@@ -1,0 +1,40 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 441.942,
+  "title": "backup — copias zip para recuperación ante desastres y su deshacer",
+  "slug": "plugins/backup",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 42.784
+    },
+    {
+      "id": "c3",
+      "start": 144.038
+    },
+    {
+      "id": "c4",
+      "start": 184.838
+    },
+    {
+      "id": "c5",
+      "start": 270.401
+    },
+    {
+      "id": "c6",
+      "start": 377.288
+    },
+    {
+      "id": "c7",
+      "start": 387.581
+    }
+  ]
+}

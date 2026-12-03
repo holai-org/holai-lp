@@ -1,0 +1,44 @@
+{
+  "lang": "es",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 536.847,
+  "title": "Primeros pasos",
+  "slug": "getting-started",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 17.365
+    },
+    {
+      "id": "c3",
+      "start": 156.394
+    },
+    {
+      "id": "c4",
+      "start": 203.822
+    },
+    {
+      "id": "c5",
+      "start": 308.398
+    },
+    {
+      "id": "c6",
+      "start": 459.36
+    },
+    {
+      "id": "c7",
+      "start": 504.227
+    },
+    {
+      "id": "c8",
+      "start": 523.191
+    }
+  ]
+}

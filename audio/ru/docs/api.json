@@ -1,0 +1,36 @@
+{
+  "lang": "ru",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 248.562,
+  "title": "Справочник API",
+  "slug": "api",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 20.289
+    },
+    {
+      "id": "c3",
+      "start": 59.725
+    },
+    {
+      "id": "c4",
+      "start": 158.83
+    },
+    {
+      "id": "c5",
+      "start": 170.744
+    },
+    {
+      "id": "c6",
+      "start": 223.526
+    }
+  ]
+}

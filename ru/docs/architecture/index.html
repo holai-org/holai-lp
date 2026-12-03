@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="ru" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Архитектура — holai docs</title><meta name="description" content="Ядро системы выступает в роли Агента; плагины служат Tools (инструментами), которые ИИ может динамически вызывать. Каждый плагин регистрирует себя точным JSON-описанием своих возмо"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Архитектура — holai docs"><meta property="og:description" content="Ядро системы выступает в роли Агента; плагины служат Tools (инструментами), которые ИИ может динамически вызывать. Каждый плагин регистрирует себя точным JSON-описанием своих возмо"><meta property="og:type" content="article"><meta property="og:url" content="/ru/docs/architecture/"><meta property="og:locale" content="ru_RU"><link rel="canonical" href="/ru/docs/architecture/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/architecture/"><link rel="alternate" hreflang="ru" href="/ru/docs/architecture/"><link rel="alternate" hreflang="es" href="/es/docs/architecture/"><link rel="alternate" hreflang="de" href="/de/docs/architecture/"><link rel="alternate" hreflang="pl" href="/pl/docs/architecture/"><link rel="alternate" hreflang="fr" href="/fr/docs/architecture/"><link rel="alternate" hreflang="nl" href="/nl/docs/architecture/"><link rel="alternate" hreflang="x-default" href="/docs/architecture/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/ru/docs/architecture/#doc","name":"Архитектура","url":"https://holai.org/ru/docs/architecture/","description":"Ядро системы выступает в роли Агента; плагины служат Tools (инструментами), которые ИИ может динамически вызывать. Каждый плагин регистрирует себя точным JSON-описанием своих возмо","inLanguage":"ru","dateModified":"2026-11-19","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/ru/docs/architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/ru/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/ru/docs/"},{"@type":"ListItem","position":3,"name":"Архитектура","item":"https://holai.org/ru/docs/architecture/"}]},{"@type":"AudioObject","@id":"https://holai.org/ru/docs/architecture/#audio","name":"Слушайте страницу — Архитектура","description":"Ядро системы выступает в роли Агента; плагины служат Tools (инструментами), которые ИИ может динамически вызывать. Каждый плагин регистрирует себя точным JSON-описанием своих возмо","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/ru/docs/architecture.webm","duration":"PT799S","inLanguage":"ru","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/ru/docs/architecture/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Архитектура" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/ru/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/ru/docs/" class data-astro-cid-hcr6y5nv>Документация holai</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/getting-started/" class data-astro-cid-hcr6y5nv>Начало работы</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/architecture/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Архитектура</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Агент и язык ответа</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/api/" class data-astro-cid-hcr6y5nv>Справочник API</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/dashboard/" class data-astro-cid-hcr6y5nv>Админ-дашборд</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/deployment/" class data-astro-cid-hcr6y5nv>Развёртывание</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/hub/" class data-astro-cid-hcr6y5nv>Удалённый доступ через хаб</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/client/" class data-astro-cid-hcr6y5nv>Клиент (Flutter-приложение)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/speaker/" class data-astro-cid-hcr6y5nv>Умный динамик — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins-api/" class data-astro-cid-hcr6y5nv>Разработка плагинов holai (контракт API)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/marketplace/" class data-astro-cid-hcr6y5nv>Маркетплейс плагинов (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — zip-копии для аварийного восстановления и их откат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — обнаружение объектов по RTSP</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — действия в онлайн-SaaS-приложениях</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — подготовка устройств из браузера</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — агент пишет в Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — освещение комнат</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Медиатека (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — база знаний дома («второй мозг»)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — внутренняя локальная LLM ассистента</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — место, время и весь ваш день</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — автоматизации дома по условиям устройств</a> </li><li data-astro-cid-hcr6y5nv> <a href="/ru/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — умные устройства экосистемы Tuya</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/architecture/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><strong data-astro-cid-hcr6y5nv>RU</strong><a href="/es/docs/architecture/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><a href="/de/docs/architecture/" hreflang="de" data-astro-cid-hcr6y5nv>DE</a><a href="/pl/docs/architecture/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/architecture/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/architecture/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Копировать" data-copied-label="Скопировано!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/ru/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/ru/docs/architecture/" data-astro-cid-hcr6y5nv>Архитектура</a>  </nav> <div class="audioplayer glass" data-ap data-lang="ru" data-audio-src="/audio/ru/docs/architecture.webm" data-manifest="/audio/ru/docs/architecture.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;AI Agent &amp; паттерн Tools&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Состояние живёт в базе данных&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Права и роли&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Где живёт изменённый код&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Изоляция ИИ и целостность кода&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Разрешения ИИ и согласие&quot;}]" data-labels="{&quot;title&quot;:&quot;Слушайте страницу&quot;,&quot;play&quot;:&quot;Воспроизвести аудиоверсию&quot;,&quot;pause&quot;:&quot;Поставить аудиоверсию на паузу&quot;,&quot;back15&quot;:&quot;Назад на 15 секунд&quot;,&quot;fwd15&quot;:&quot;Вперёд на 15 секунд&quot;,&quot;speed&quot;:&quot;Скорость&quot;,&quot;chapters&quot;:&quot;Главы&quot;,&quot;linkMoment&quot;:&quot;Скопировать ссылку на этот момент&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;,&quot;loading&quot;:&quot;Загружаем аудио…&quot;,&quot;fail&quot;:&quot;Аудиоверсия сейчас недоступна.&quot;,&quot;progressAria&quot;:&quot;Полоса прогресса аудио&quot;,&quot;qWord&quot;:&quot;Вопрос:&quot;,&quot;aWord&quot;:&quot;Ответ:&quot;,&quot;chIntro&quot;:&quot;О holai&quot;,&quot;chHero&quot;:&quot;Кратко&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Слушайте страницу</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Полоса прогресса аудио" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="Назад на 15 секунд" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Воспроизвести аудиоверсию" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="Вперёд на 15 секунд" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Скорость</span> <select data-ap-speed aria-label="Скорость" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Скопировать ссылку на этот момент" title="Скопировать ссылку на этот момент" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Главы</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Архитектура</h1>
+<h2 id="ai-agent-amp-паттерн-tools">AI Agent &amp; паттерн Tools</h2>
+<p>Ядро системы выступает в роли <strong>Агента</strong>; плагины служат <strong>Tools</strong>
+(инструментами), которые ИИ может динамически вызывать. Каждый плагин
+регистрирует себя точным JSON-описанием своих возможностей; агент сопоставляет
+запрос с инструментами, доступными текущему пользователю, и выполняет
+выбранный.</p>
+<p>Шаги голосового конвейера (полный пайплайн):</p>
+<ol>
+<li>Клиент записывает звук в <code>.wav</code> (16 кГц PCM) и отправляет его ядру.</li>
+<li>STT — ядро пересылает звук в контейнер faster-whisper и получает
+расшифрованный текст.</li>
+<li>Agent — текст передаётся ИИ-модели (mock-матчер, локальная или облачная
+LLM — см. <a href="/ru/docs/agent-and-language/">agent-and-language</a>), которая
+сопоставляет запрос с доступными инструментами.</li>
+<li>Выполнение Tool — ядро вызывает <code>execute()</code> плагина; результат — объект
+<code>{success, message?, data?, error?}</code>, у которого <code>message</code> — то, что
+услышит пользователь.</li>
+<li>TTS и ответ — piper синтезирует ответ; клиент получает JSON + звуковой
+отклик.</li>
+</ol>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>graph TD
+    Client[Flutter Client] --&gt;|1. POST .wav| Core[holai Core Node.js]
+    Core --&gt;|2. Transcribe| Whisper[Faster-Whisper]
+    Core --&gt;|3. Agent| Agent[AI Agent Layer]
+    Agent --&gt;|4. Tool| Plugins[Plugins Engine]
+    Plugins --&gt;|execute| Tool[Specific Plugin]
+    Core --&gt;|5. Synthesize| Piper[Piper TTS]
+    Core --&gt;|6. JSON + .wav| Client
+</pre><noscript>graph shown in the interactive version</noscript></div>
+<p>Детали состояния, плагинов и хранилища продолжаются ниже; REST-поверхность —
+в <a href="/ru/docs/api/">api</a>, админ-интерфейс — в <a href="/ru/docs/dashboard/">dashboard</a>.</p>
+<h2 id="состояние-живёт-в-базе-данных">Состояние живёт в базе данных</h2>
+<p>Пользователи, настройки, переменные env, выбор включённых/отключённых
+плагинов, блокировка плагинов и ЖУРНАЛ АУДИТА живут в базе SQLite
+(<code>holai.db</code>) — таблица <code>store</code> (одна строка на логическое хранилище,
+JSON-значение: users / settings / env / plugin-state / plugins-lock) и
+таблица <code>audit</code> (вынесенные колонки для фильтрации + полный JSON события,
+настоящий SQL-фильтр). Классы <code>store</code>-интерфейса (<code>SqlStore</code>) являются
+drop-in-заменой старых JSON-файловых хранилищ, поэтому маршруты и сервисы
+не тронуты.</p>
+<ul>
+<li><code>holai.db</code> — ЕДИНСТВЕННЫЙ слой постоянного состояния — без JSON-фолбэка и
+без миграции из legacy-файлов: отсутствующая строка store просто
+заполняется дефолтами хранилища при загрузке. Файл лежит в каталоге данных
+(<code>data/holai.db</code>, переопределяется через <code>DB_PATH</code>); legacy-копия в
+корне переносится автоматически при следующем старте.</li>
+<li>История сообщений/разговоров НАМЕРЕННО не сохраняется этим способом
+(голосовые ответы — эфемерные аудио); удержание чат-логов относится к
+media-хранилищу.</li>
+<li>Бэкап всего инстанса делает плагин <strong>backup</strong>
+(<a href="/ru/docs/plugins/backup/">plugins/backup</a>): он по расписанию отгружает zip
+из одного лишь снимка базы (формат 2 — состояние каждого плагина и так
+внутри базы, в строках <code>ctx.sqlStore</code>) в Google Drive (по
+умолчанию)/FTP/S3 и восстанавливает его на чистой установке. Вручную:
+скопировать <code>holai.db</code> (+ директории медиа). Старые zip-копии формата 1,
+включавшие <code>data/plugin-data/**</code>, всё ещё восстанавливаются — плагины
+при первом чтении ре-импортируют свои JSON-файлы в базу.
+Удаление файла db фактически сбрасывает домочадцев
+(пользователи/настройки/env/выбор плагинов возвращаются к дефолтам:
+admin/admin по умолчанию, mock-провайдер, без ключей env).</li>
+</ul>
+<h2 id="права-и-роли">Права и роли</h2>
+<p>Контроль доступа разделён на два слоя: <strong>кто спрашивает</strong> (роли
+пользователей) и <strong>что плагину разрешено делать</strong> (сферы разрешений,
+permissions scopes). Оба слоя проверяются ядром до выполнения любого
+инструмента.</p>
+<h3 id="роли-пользователей">Роли пользователей</h3>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Кто</th>
+<th>Возможности</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin</code></td>
+<td>Владелец</td>
+<td>Всё: установка/обновление/удаление плагинов, конфигурация env, переключение ИИ-провайдера, управление пользователями</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Член семьи</td>
+<td>Вызов всех плагинов с <code>minRole: user</code>, просмотр состояний устройств</td>
+</tr>
+<tr>
+<td><code>guest</code></td>
+<td>Гость</td>
+<td>Только плагины с <code>minRole: guest</code> (свет, музыка); без доступа к истории и чувствительным инструментам</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>Дети</td>
+<td>Белый список инструментов + ограничения по времени (тихие часы). Ролевой шлюз пропускает только инструменты с самым низким уровнем <code>kid</code> — его проходят и гости, и пользователи (свет, музыка, время/будильники); белый список на пользователя сужает дальше — замки, камеры, бэкапы и т.п. недостижимы</td>
+</tr>
+</tbody></table>
+<p>Разрешение роли:</p>
+<ol>
+<li>Клиенты аутентифицируются JWT (выдаётся при логине); роль встроена в токен.</li>
+<li>Для голоса опциональный шаг распознавания говорящего (voice embedding)
+сопоставляет звук с профилем домохозяйства; при низкой уверенности запрос
+откатывается к наименее привилегированной роли (<code>guest</code>).</li>
+</ol>
+<h3 id="сферы-разрешений-permission-scopes">Сферы разрешений (permission scopes)</h3>
+<p>Плагины декларируют, что им нужно, в <code>manifest.json</code>. Агент видит только те
+инструменты, которые текущий пользователь вправе вызвать, и выполнение
+инструмента повторно проверяет scopes в момент исполнения (защита в глубину):</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;manage_light&quot;,
+  &quot;permissions&quot;: {
+    &quot;scopes&quot;: [&quot;devices:lights:write&quot;],
+    &quot;minRole&quot;: &quot;user&quot;
+  }
+}
+</code></pre>
+<p>Конвенция scope: <code>&lt;domain&gt;:&lt;resource&gt;:&lt;action&gt;</code> — например
+<code>devices:lights:write</code>, <code>media:music:play</code>, <code>system:exec</code>,
+<code>data:history:read</code>, <code>network:external</code> (любой исходящий HTTP-вызов из
+плагина).</p>
+<p>Внутренние (ядровые) операции используют ту же конвенцию:
+<code>plugins:install</code> / <code>plugins:update</code> / <code>plugins:remove</code>, <code>env:write</code>
+(значения в ответах всегда замаскированы), <code>settings:ai-provider</code>.</p>
+<h3 id="поток-проверки">Поток проверки</h3>
+<pre><code class="language-text">voice/HTTP request → auth token / speaker ID → role
+    → tool list filtered by role (the LLM only sees allowed tools)
+    → agent picks tool → callTool()
+    → permission check: role ≥ minRole AND scopes ⊆ user&#39;s granted scopes
+    → execute → audit log (who, which tool, args, result, timestamp)
+</code></pre>
+<p>Каждое выполнение записывается в журнал аудита, видимый в Admin Dashboard —
+так что всегда можно ответить на вопрос «какая команда выключила свет в
+3 часа ночи».</p>
+<h3 id="настройка-прав-и-разрешений-практика">Настройка прав и разрешений (практика)</h3>
+<p>Всё живёт в дашборде; конфиг-файлы не нужны.</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Где</th>
+<th>Управляет</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Аккаунты и роли</td>
+<td><strong>Пользователи</strong></td>
+<td>создание пользователей, выбор роли (<code>admin</code>/<code>user</code>/<code>guest</code>/<code>kid</code>), пароли</td>
+</tr>
+<tr>
+<td>Белый список инструментов на пользователя</td>
+<td><strong>Пользователи</strong> → «разрешённые инструменты»</td>
+<td>мультиселект по установленным сейчас инструментам (чипы-переключатели, сохраняется как список через запятую, <code>tuya, media_library</code>); пусто = всё, что позволяет роль. Отфильтрованные инструменты исчезают из списка инструментов LLM И отклоняются при исполнении</td>
+</tr>
+<tr>
+<td>Режимы разрешений ИИ</td>
+<td><strong>Разрешения ИИ</strong></td>
+<td>по пользователю: <code>всегда разрешать</code> / <code>спрашивать каждый раз</code> / <code>запретить</code> для внешних провайдеров, управляющих действий инструментов, отдельных устройств, отдельных сценариев (см. «Разрешения ИИ и согласие» ниже); кнопка «Всегда» в диалоге согласия пишет в то же хранилище</td>
+</tr>
+<tr>
+<td>Тихие часы детей</td>
+<td><strong>Пользователи</strong> → переключатель тихих часов + начало/конец</td>
+<td>в окне любой вызов инструмента от ребёнка отклоняется (403, до запуска какого-либо инструмента)</td>
+</tr>
+<tr>
+<td>Скоупы плагинов</td>
+<td><strong>Marketplace</strong> при установке</td>
+<td>заявленные скоупы показываются и одобряются один раз на установку/обновление; не по пользователям</td>
+</tr>
+<tr>
+<td>Личность спикера</td>
+<td><code>config.yaml</code> спикера (<code>core.username/password</code>)</td>
+<td>каждая колонка входит КАК пользователь дома — колонка в детской входит с аккаунтом ребёнка, поэтому роль, белый список, тихие часы и согласие применяются и к ней</td>
+</tr>
+</tbody></table>
+<p>Практическая настройка для ребёнка:</p>
+<ol>
+<li>Заведите аккаунт ребёнка с ролью <code>kid</code> (собственный логин работает и на
+телефоне/планшете ребёнка).</li>
+<li>Белым списком разрешите инструменты, которыми ребёнок может пользоваться —
+например <code>tuya</code> для лампы в его комнате и <code>media_library</code> для музыки.
+Заметьте двухслойное ограничение: <code>kid</code> сначала должен пройти <code>minRole</code>
+каждого инструмента (самый низкий уровень <code>kid</code> объявлен только у света, музыки и
+времени/будильников — его проходят и гости — замки, камеры, бэкапы, сценарии, веб-действия для
+детей недостижимы независимо от белого списка), а белый список затем
+сужает оставшееся.</li>
+<li>Включите тихие часы (например 21 → 7): ночью ИИ отвечает только на общие
+вопросы — любой вызов инструмента отклоняется с внятным сообщением.</li>
+<li>Дайте ребёнку <strong>собственную колонку</strong>: укажите в её <code>config.yaml</code> ядро
+с логином/паролем ребёнка. Голосовые запросы с этой колонки идут под
+ролью ребёнка — белый список, тихие часы и режимы разрешений ИИ
+действуют так же, как на его телефоне. Ночью общий вопрос всё ещё
+отвечает (без инструмента и без провайдера, когда отвечает локальная
+модель), а приведение дома в действие — нет.</li>
+<li>Согласие для ребёнка: запрос режима <code>ask</code>, поднятый ребёнком, отвечает
+либо собственный диалог приложения ребёнка, либо <strong>любой админ</strong> (родитель) —
+приложение родителя перечисляет ожидающие запросы всего дома и может
+одобрить или отклонить их удалённо. «Всегда разрешать» фактически
+становится родительским решением.</li>
+</ol>
+<p>Всё, что делает ребёнок, попадает в тот же журнал аудита (пользователь,
+инструмент, аргументы, результат) — включая того, какой внешний провайдер
+ответил, когда запрашивалось согласие и кто его дал.</p>
+<h2 id="где-живёт-изменённый-код">Где живёт изменённый код</h2>
+<p>Ключевые места исходников (ядро — <code>server/src/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Файлы</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP-вход + раздача UI плагинов</td>
+<td><code>server/src/index.js</code></td>
+</tr>
+<tr>
+<td>Загрузка плагинов, монтирование маршрутов, фильтрация инструментов</td>
+<td><code>server/src/core/PluginManager.js</code></td>
+</tr>
+<tr>
+<td>Staged-обновления плагинов, npm-маркетплейс</td>
+<td><code>server/src/core/PluginUpdater.js</code></td>
+</tr>
+<tr>
+<td>SQLite-состояние + аудит</td>
+<td><code>server/src/core/sqlStore.js</code>, <code>server/src/core/audit.js</code></td>
+</tr>
+<tr>
+<td>Маршруты голосового конвейера</td>
+<td><code>server/src/routes/voice.js</code>, <code>server/src/routes/chat.js</code></td>
+</tr>
+<tr>
+<td>Агент + провайдеры LLM</td>
+<td><code>server/src/services/agent.js</code></td>
+</tr>
+<tr>
+<td>Туннель удалённого доступа</td>
+<td><code>server/src/services/hubSession.js</code>, <code>hub/server.js</code></td>
+</tr>
+<tr>
+<td>Machine-auth для вызовов плагин→ядро</td>
+<td><code>server/src/core/auth.js</code> (JWT_SECRET)</td>
+</tr>
+</tbody></table>
+<h2 id="изоляция-ии-и-целостность-кода">Изоляция ИИ и целостность кода</h2>
+<p>Взломанный через промпт (или просто сбойный) внешний ИИ никогда не должен уметь латать код holai или добраться до ОС. Защита многослойная:</p>
+<ul>
+<li><strong>Поверхность агента — закрытый список инструментов.</strong> Модель может выдать только <code>{tool, args}</code> по тем манифестам, которые ей дали, а <code>callTool</code> повторно проверяет каждый вызов: неизвестные параметры отклоняются, поля с <code>enum</code> (например <code>action: on|off</code> у света, <code>action: status|run</code> у бэкапа) работают как белый список значений, типы строк/чисел строго проверяются (<code>PluginManager.validateArgs</code>). Свободных шелл-строк, путей или кусков кода нет ни в одной схеме — инструмента «выполнить команду» не существует. Роль, скоупы и (для детей) тихие часы перепроверяются в момент исполнения, а не только при построении списка инструментов.</li>
+<li><strong>Опасные примитивы никогда не являются инструментами агента.</strong> Запись на уровне кода (установка с маркетплейса, восстановление плагина, миграции) и запуск процессов (компиляция esphome, CLI бэкапа) живут только за админ-маршрутами дашборда; видимый агенту инструмент бэкапа умеет лишь <code>status</code>/<code>run</code>. Пакеты плагинов приходят с маркетплейса, который выбрал администратор, — установка админом и есть явное решение о доверии.</li>
+<li><strong>Уровень ОС (развёртывание в Docker).</strong> Контейнер ядра работает с <strong>корневой файловой системой только для чтения</strong> (<code>read_only: true</code>, <code>/tmp</code> на tmpfs): <code>server/src</code>, <code>node_modules</code> и <code>dashboard/dist</code> физически нельзя изменить во время работы — даже полностью скомпрометированный процесс не сможет отредактировать код; записываемы только bind-монтирование плагинов, том данных и <code>/tmp</code>, а возможности Linux урезаны (<code>cap_drop: [ALL]</code>, <code>no-new-privileges</code>). Подменённый файл плагина — единственный оставшийся постоянный кодовый путь; папку plugins проверяйте так же тщательно, как и маркетплейс.</li>
+<li><strong>Без Docker (bare metal).</strong> Запускайте <code>npm start</code> от отдельного непривилегированного пользователя ОС и запретите ему запись (NTFS ACL / chmod) в <code>server/src</code>, <code>server/dashboard</code> и <code>node_modules</code>. Тогда процесс Node не сможет пропатчить собственный код, даже если какой-то слой пробит.</li>
+</ul>
+<p>Целостность наблюдаема: каждый вызов инструмента, установка/восстановление плагина и смена прав попадают в журнал аудита с указанием пользователя.</p>
+<h2 id="разрешения-ии-и-согласие">Разрешения ИИ и согласие</h2>
+<p>Отдельный слой от описанной выше целостности кода: ЧТО ИИ может использовать сам, по каждому пользователю. Три режима на объект — <strong>allow</strong> (действует свободно), <strong>ask</strong> (каждое использование ждёт подтверждения: диалог в приложении, произносимое да-нет на колонке; по умолчанию) и <strong>deny</strong> (ИИ не должен этого касаться). Объекты:</p>
+<table>
+<thead>
+<tr>
+<th>вид</th>
+<th>что</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>provider</code></td>
+<td>внешний ИИ-сервис (openrouter, openai, anthropic) — запросы не должны покидать дом без согласия; локальные ollama/llamacpp никогда не спрашивают</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>управляющие действия инструмента (воспроизведение музыки, запись в хранилище, запуск сценария …) — чтение никогда не спрашивает</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>одно управляемое устройство (tuya control по разрешённому устройству, комнаты manage_light)</td>
+</tr>
+<tr>
+<td><code>scenario</code></td>
+<td>один пользовательский сценарий (запуск, инициированный ИИ)</td>
+</tr>
+</tbody></table>
+<p>Механика: шлюз (<code>src/core/consent.js</code>) проверяет режим; при <code>ask</code> он публикует событие <code>consent.request</code> и приостанавливает конвейер, пока пользователь не ответит (<code>POST /consent/respond</code>, таймаут ~45 с → отказ). Flutter-клиент показывает диалог (разрешить один раз / всегда / запретить); мост колонки произносит вопрос и разбирает произнесённое да-нет. «Всегда» повышает режим объекта. Смена режимов — админ-операция в дашборде (страница «Разрешения ИИ») и попадает в аудит.</p>
+<p>Пользовательская логика никогда не спрашивает: автозапуск сценариев (событие, условие, расписание) и шаги цепочек идут без шлюза — редактор сценариев и есть явная воля пользователя. Механически: ядро помечает каждый вызов от псевдопользователя плагина флагом <code>ctx.aiCall = false</code> (PluginManager), а шлюзующие плагины (tuya, manage_light, scenarios) при этом пропускают <code>ctx.confirm</code> — вызов из чата или с дашборда от реального пользователя по-прежнему спрашивает. Так что внешний ИИ не может привести устройство в действие без согласия, а выданное согласие отзывается переключением режима в <code>deny</code> в дашборде.</p>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Обновлено: ноябрь 2026 г. </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/ru/docs/getting-started/" data-astro-cid-hcr6y5nv>← Начало работы</a> <a class="btn btn-mint" href="/ru/docs/agent-and-language/" data-astro-cid-hcr6y5nv>Агент и язык ответа →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="de" data-astro-cid-hcr6y5nv> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><title>Smart Speaker — Raspberry Pi + ReSpeaker — holai docs</title><meta name="description" content="speaker/ — ein dauerhaft laufendes LAN-Sprachterminal für den holai-Core. Es macht aus einem Raspberry Pi mit ReSpeaker 2-Mic HAT einen Smart Speaker: er lauscht lokal auf ein Weck"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0f12"><meta property="og:title" content="Smart Speaker — Raspberry Pi + ReSpeaker — holai docs"><meta property="og:description" content="speaker/ — ein dauerhaft laufendes LAN-Sprachterminal für den holai-Core. Es macht aus einem Raspberry Pi mit ReSpeaker 2-Mic HAT einen Smart Speaker: er lauscht lokal auf ein Weck"><meta property="og:type" content="article"><meta property="og:url" content="/de/docs/speaker/"><meta property="og:locale" content="de_DE"><link rel="canonical" href="/de/docs/speaker/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="/docs/speaker/"><link rel="alternate" hreflang="ru" href="/ru/docs/speaker/"><link rel="alternate" hreflang="es" href="/es/docs/speaker/"><link rel="alternate" hreflang="de" href="/de/docs/speaker/"><link rel="alternate" hreflang="pl" href="/pl/docs/speaker/"><link rel="alternate" hreflang="fr" href="/fr/docs/speaker/"><link rel="alternate" hreflang="nl" href="/nl/docs/speaker/"><link rel="alternate" hreflang="x-default" href="/docs/speaker/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:image" content="https://holai.org/logo-og.png"><meta property="og:image:alt" content="holai logo — local AI smart home"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://holai.org/de/docs/speaker/#doc","name":"Smart Speaker — Raspberry Pi + ReSpeaker","url":"https://holai.org/de/docs/speaker/","description":"speaker/ — ein dauerhaft laufendes LAN-Sprachterminal für den holai-Core. Es macht aus einem Raspberry Pi mit ReSpeaker 2-Mic HAT einen Smart Speaker: er lauscht lokal auf ein Weck","inLanguage":"de","dateModified":"2026-11-30","isAccessibleForFree":true,"author":{"@id":"https://holai.org/#organization"},"publisher":{"@id":"https://holai.org/#organization"},"isPartOf":{"@id":"https://holai.org#website"}},{"@type":"BreadcrumbList","@id":"https://holai.org/de/docs/speaker/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"holai","item":"https://holai.org/de/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://holai.org/de/docs/"},{"@type":"ListItem","position":3,"name":"Smart Speaker — Raspberry Pi + ReSpeaker","item":"https://holai.org/de/docs/speaker/"}]},{"@type":"AudioObject","@id":"https://holai.org/de/docs/speaker/#audio","name":"Diese Seite anhören — Smart Speaker — Raspberry Pi + ReSpeaker","description":"speaker/ — ein dauerhaft laufendes LAN-Sprachterminal für den holai-Core. Es macht aus einem Raspberry Pi mit ReSpeaker 2-Mic HAT einen Smart Speaker: er lauscht lokal auf ein Weck","encodingFormat":"audio/mpeg","contentUrl":"https://holai.org/audio/de/docs/speaker.webm","duration":"PT854S","inLanguage":"de","readBy":"runpod:xtts_v2:1c88580cdc3686e8","isAccessibleForFree":true,"associatedMedia":{"@type":"WebPage","url":"https://holai.org/de/docs/speaker/"},"provider":{"@id":"https://holai.org/#organization"}}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.audioplayer[data-astro-cid-fsou344l] {
+  margin-top: 26px;
+  padding: 20px 22px 14px;
+}
+
+.ap-head[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-title[data-astro-cid-fsou344l] {
+  font-size: 18px;
+  flex: 1;
+}
+
+.ap-total[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mono[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+}
+
+.ap-bar[data-astro-cid-fsou344l] {
+  position: relative;
+  height: 10px;
+  margin-top: 16px;
+  background: #ffffff14;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.ap-bar[data-astro-cid-fsou344l]:focus-visible {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+.ap-fill[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--mint);
+  border-radius: 999px;
+  transition: width .15s linear;
+}
+
+.ap-markers[data-astro-cid-fsou344l] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ap-markers[data-astro-cid-fsou344l] .ap-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 16px;
+  background: #000000d9;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+}
+
+.ap-scrub[data-astro-cid-fsou344l] {
+  display: none;
+}
+
+.ap-controls[data-astro-cid-fsou344l] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.ap-btn[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.ap-btn[data-astro-cid-fsou344l]:hover {
+  border-color: #00ffa380;
+}
+
+.ap-play[data-astro-cid-fsou344l] {
+  background: var(--mint);
+  color: #041410;
+  font-weight: 700;
+  border: none;
+  min-width: 96px;
+}
+
+.ap-time[data-astro-cid-fsou344l] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 46px;
+}
+
+.ap-speed[data-astro-cid-fsou344l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-speed[data-astro-cid-fsou344l] select[data-astro-cid-fsou344l] {
+  font-family: var(--font-mono);
+  background: var(--bg-1);
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] {
+  margin-top: 14px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l] {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] summary[data-astro-cid-fsou344l]:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] ol[data-astro-cid-fsou344l] {
+  list-style: decimal;
+  margin: 10px 0 6px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter {
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter:hover {
+  color: var(--mint);
+}
+
+.ap-chapters[data-astro-cid-fsou344l] .ap-chapter.ap-active {
+  color: var(--mint);
+}
+
+.ap-status[data-astro-cid-fsou344l] {
+  display: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.ap-status[data-astro-cid-fsou344l].ap-show {
+  display: block;
+}
+
+@media (width <= 640px) {
+  .audioplayer[data-astro-cid-fsou344l] {
+    padding: 16px;
+  }
+
+  .ap-play[data-astro-cid-fsou344l] {
+    min-width: 76px;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/DocsPage.BBs4Z0kg.css"></head> <body data-astro-cid-hcr6y5nv> <main class="doc-shell" data-astro-cid-hcr6y5nv> <div class="container doc-grid" data-astro-cid-hcr6y5nv> <aside class="doc-docs glass" data-astro-cid-hcr6y5nv> <details class="doc-collapse" open data-astro-cid-hcr6y5nv> <summary aria-label="Toggle documentation menu" data-astro-cid-hcr6y5nv> <span data-astro-cid-hcr6y5nv>holai docs — menu</span> <span class="chev" aria-hidden="true" data-astro-cid-hcr6y5nv>▾</span> </summary> <nav aria-label="Smart Speaker — Raspberry Pi + ReSpeaker" data-astro-cid-hcr6y5nv> <a class="doc-brand" href="/de/" data-astro-cid-hcr6y5nv><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-hcr6y5nv> holai</a> <span class="doc-section-label" data-astro-cid-hcr6y5nv>holai docs</span> <ul class="doc-nav" data-astro-cid-hcr6y5nv> <li data-astro-cid-hcr6y5nv> <a href="/de/docs/" class data-astro-cid-hcr6y5nv>holai-Dokumentation</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/getting-started/" class data-astro-cid-hcr6y5nv>Erste Schritte</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/architecture/" class data-astro-cid-hcr6y5nv>Architektur</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/agent-and-language/" class data-astro-cid-hcr6y5nv>Agent und Antwortsprache</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/api/" class data-astro-cid-hcr6y5nv>API-Referenz</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/dashboard/" class data-astro-cid-hcr6y5nv>Admin-Dashboard</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/deployment/" class data-astro-cid-hcr6y5nv>Deployment</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/hub/" class data-astro-cid-hcr6y5nv>Fernzugriff über einen Hub</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/client/" class data-astro-cid-hcr6y5nv>Der Client (Flutter-App)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/speaker/" class="active" aria-current="page" data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins-api/" class data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vertrag)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/marketplace/" class data-astro-cid-hcr6y5nv>Plugin-Marketplace (npm)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/backup/" class data-astro-cid-hcr6y5nv>backup — Zip-Backups für die Katastrophenrettung und deren Rückgängigmachen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/cameras/" class data-astro-cid-hcr6y5nv>cameras — RTSP-Objekterkennung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/composio/" class data-astro-cid-hcr6y5nv>composio — Aktionen in Online-SaaS-Apps</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/esphome/" class data-astro-cid-hcr6y5nv>esphome — Device-Provisionierung aus dem Browser</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/google_docs/" class data-astro-cid-hcr6y5nv>google_docs — der Agent schreibt in Google Docs &amp; Sheets</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/manage_light/" class data-astro-cid-hcr6y5nv>manage_light — Raumbeleuchtung</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/media-library/" class data-astro-cid-hcr6y5nv>Mediathek (Music Assistant)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/obsidian/" class data-astro-cid-hcr6y5nv>obsidian — die Wissensbasis des Haushalts („zweites Gehirn&quot;)</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/ollama/" class data-astro-cid-hcr6y5nv>ollama — das lokale interne LLM des Assistenten</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/orbit/" class data-astro-cid-hcr6y5nv>orbit — Ort, Uhrzeit und dein Tag</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/scenarios/" class data-astro-cid-hcr6y5nv>scenarios — Heimautomatisierungen aus Gerätebedingungen</a> </li><li data-astro-cid-hcr6y5nv> <a href="/de/docs/plugins/tuya/" class data-astro-cid-hcr6y5nv>tuya — Smart-Geräte aus dem Tuya-Ökosystem</a> </li> </ul> <div class="doc-langs" data-astro-cid-hcr6y5nv> <a href="/docs/speaker/" hreflang="en" data-astro-cid-hcr6y5nv>EN</a><a href="/ru/docs/speaker/" hreflang="ru" data-astro-cid-hcr6y5nv>RU</a><a href="/es/docs/speaker/" hreflang="es" data-astro-cid-hcr6y5nv>ES</a><strong data-astro-cid-hcr6y5nv>DE</strong><a href="/pl/docs/speaker/" hreflang="pl" data-astro-cid-hcr6y5nv>PL</a><a href="/fr/docs/speaker/" hreflang="fr" data-astro-cid-hcr6y5nv>FR</a><a href="/nl/docs/speaker/" hreflang="nl" data-astro-cid-hcr6y5nv>NL</a> </div> </nav> </details> </aside> <article class="doc-main glass" data-copy-label="Kopieren" data-copied-label="Kopiert!" data-astro-cid-hcr6y5nv> <nav class="doc-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hcr6y5nv>   <a href="/de/" data-astro-cid-hcr6y5nv>holai</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/" data-astro-cid-hcr6y5nv>Docs</a>  <span class="bc-sep" aria-hidden="true" data-astro-cid-hcr6y5nv>/</span> <a href="/de/docs/speaker/" data-astro-cid-hcr6y5nv>Smart Speaker — Raspberry Pi + ReSpeaker</a>  </nav> <div class="audioplayer glass" data-ap data-lang="de" data-audio-src="/audio/de/docs/speaker.webm" data-manifest="/audio/de/docs/speaker.json" data-chapters="[{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;Smart Speaker — Raspberry Pi + ReSpeaker&quot;},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;Wie es funktioniert&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;Hardware &amp; Systemvoraussetzungen&quot;},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;Authentifizierung&quot;},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;Konfiguration&quot;},{&quot;id&quot;:&quot;c6&quot;,&quot;label&quot;:&quot;Alarme&quot;},{&quot;id&quot;:&quot;c7&quot;,&quot;label&quot;:&quot;Consent (KI-Berechtigungen)&quot;},{&quot;id&quot;:&quot;c8&quot;,&quot;label&quot;:&quot;Installation&quot;},{&quot;id&quot;:&quot;c9&quot;,&quot;label&quot;:&quot;Fehlerbehebung&quot;}]" data-labels="{&quot;title&quot;:&quot;Diese Seite anhören&quot;,&quot;play&quot;:&quot;Audioversion abspielen&quot;,&quot;pause&quot;:&quot;Audioversion pausieren&quot;,&quot;back15&quot;:&quot;15 Sekunden zurück&quot;,&quot;fwd15&quot;:&quot;15 Sekunden vor&quot;,&quot;speed&quot;:&quot;Tempo&quot;,&quot;chapters&quot;:&quot;Kapitel&quot;,&quot;linkMoment&quot;:&quot;Link zu dieser Stelle kopieren&quot;,&quot;copied&quot;:&quot;Link kopiert&quot;,&quot;loading&quot;:&quot;Audio wird geladen…&quot;,&quot;fail&quot;:&quot;Die Audioversion ist gerade nicht verfügbar.&quot;,&quot;progressAria&quot;:&quot;Audio-Fortschrittsleiste&quot;,&quot;qWord&quot;:&quot;Frage:&quot;,&quot;aWord&quot;:&quot;Antwort:&quot;,&quot;chIntro&quot;:&quot;Über holai&quot;,&quot;chHero&quot;:&quot;Kurz gesagt&quot;}" data-astro-cid-fsou344l> <div class="ap-head" data-astro-cid-fsou344l> <p class="mono-eyebrow" data-astro-cid-fsou344l>AUDIO</p> <h2 class="ap-title" data-astro-cid-fsou344l>Diese Seite anhören</h2> <span class="ap-total mono" data-ap-total data-astro-cid-fsou344l></span> </div> <div class="ap-bar" data-ap-bar tabindex="0" role="slider" aria-label="Audio-Fortschrittsleiste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-astro-cid-fsou344l> <div class="ap-fill" data-ap-fill data-astro-cid-fsou344l></div> <div class="ap-markers" data-ap-markers data-astro-cid-fsou344l></div> <div class="ap-scrub" data-ap-scrub data-astro-cid-fsou344l></div> </div> <div class="ap-controls" data-astro-cid-fsou344l> <button class="ap-btn" type="button" data-act="back" aria-label="15 Sekunden zurück" data-astro-cid-fsou344l>«15s</button> <button class="ap-btn ap-play" type="button" data-act="play" aria-label="Audioversion abspielen" data-astro-cid-fsou344l> <span class="ap-play-icon" aria-hidden="true" data-astro-cid-fsou344l>▶</span> </button> <button class="ap-btn" type="button" data-act="fwd" aria-label="15 Sekunden vor" data-astro-cid-fsou344l>15s»</button> <span class="ap-time mono" data-ap-time data-astro-cid-fsou344l>0:00</span> <label class="ap-speed" data-astro-cid-fsou344l> <span class="mono" data-astro-cid-fsou344l>Tempo</span> <select data-ap-speed aria-label="Tempo" data-astro-cid-fsou344l> <option value="0.75" data-astro-cid-fsou344l>0.75×</option> <option value="1" selected data-astro-cid-fsou344l>1×</option> <option value="1.25" data-astro-cid-fsou344l>1.25×</option> <option value="1.5" data-astro-cid-fsou344l>1.5×</option> <option value="2" data-astro-cid-fsou344l>2×</option> </select> </label> <button class="ap-btn ap-link" type="button" data-act="link" aria-label="Link zu dieser Stelle kopieren" title="Link zu dieser Stelle kopieren" data-astro-cid-fsou344l>#</button> </div> <details class="ap-chapters" data-astro-cid-fsou344l> <summary data-astro-cid-fsou344l>Kapitel</summary> <ol data-ap-list class="mono" data-astro-cid-fsou344l></ol> </details> <p class="ap-status muted" data-ap-status aria-live="polite" data-astro-cid-fsou344l></p> <audio preload="none" data-ap-audio data-astro-cid-fsou344l></audio> </div><script type="module" src="/_astro/AudioPlayer.astro_astro_type_script_index_0_lang.06l4y2Ld.js"></script> <div class="prose" data-astro-cid-hcr6y5nv><h1>Smart Speaker — Raspberry Pi + ReSpeaker</h1>
+<p><code>speaker/</code> — ein dauerhaft laufendes LAN-Sprachterminal für den holai-Core.
+Es macht aus einem Raspberry Pi mit ReSpeaker 2-Mic HAT einen Smart Speaker:
+er lauscht lokal auf ein Weckwort, nimmt den gesprochenen Befehl auf, sendet
+ihn durch <strong>dieselbe</strong> Voice-Pipeline wie der Flutter-Client (<code>POST /voice</code>)
+und spielt die gesprochene Antwort ab. Ohne Cloud und ohne zusätzliche
+Konten — das ganze Gespräch bleibt im Heim-LAN.</p>
+<h2 id="wie-es-funktioniert">Wie es funktioniert</h2>
+<p>Die Brücke ist ein einzelner Python-Prozess mit dieser Schleife:</p>
+<table>
+<thead>
+<tr>
+<th>Zustand</th>
+<th>LEDs</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ruhe</strong></td>
+<td>aus (gedimmt)</td>
+<td>der Mikrofonstrom speist das openWakeWord-Modell</td>
+</tr>
+<tr>
+<td><strong>Weckwort erkannt</strong></td>
+<td>blau</td>
+<td>der Bestätigungston spielt — eine kurze Schonfrist verwirft sein Nachklingen, damit es die Aufnahme nicht vorzeitig beendet — dann startet die Aufnahme</td>
+</tr>
+<tr>
+<td><strong>Aufnahme</strong></td>
+<td>blau</td>
+<td>ein energiesbasierter VAD beendet die Aufnahme nach Stille (<code>silence_ms</code>) oder bei <code>max_ms</code>; eine Pause direkt nach einem KURZEN Sprachstoß (Weckwort-Schwanz, Fehlauslösung) beendet sie nicht — der echte Befehl darf nach einem Atemzug kommen (<code>max_gap_ms</code>)</td>
+</tr>
+<tr>
+<td><strong>Diktat</strong></td>
+<td>violett</td>
+<td>langes Diktat — Daten, kein Befehl: wav-Segmente laden im Hintergrund hoch, während du weitersprichst; das Weckwort beendet es</td>
+</tr>
+<tr>
+<td><strong>Denkt</strong></td>
+<td>amber</td>
+<td>das wav geht an <code>POST /voice</code> (Multipart-Feld <code>audio</code>, Bearer JWT)</td>
+</tr>
+<tr>
+<td><strong>Spricht</strong></td>
+<td>grün</td>
+<td>die Antwort spielt: der <code>audioId</code> aus der Antwort wird über <code>GET /audio/:id</code> geholt und über den Line-Out des HAT wiedergegeben</td>
+</tr>
+<tr>
+<td><strong>Folge-Fenster</strong></td>
+<td>gedimmt grün</td>
+<td>für <code>followup.window_ms</code> (Standard 10 s) startet jede weitere Sprache einen neuen Befehl <strong>ohne</strong> Weckwort — natürliches Gespräch; für <code>followup.echo_ms</code> direkt nach einer gespielten Antwort werden Auslösungen ignoriert — der Nachhall der Antwort kann keine Phantom-Aufnahme starten</td>
+</tr>
+<tr>
+<td><strong>Fehler</strong></td>
+<td>rot</td>
+<td>Netzwerk-/Auth-/STT-TTS-Fehler — der Zustand erlischt nach wenigen Sekunden, die Schleife kehrt in Ruhe zurück</td>
+</tr>
+</tbody></table>
+<p><strong>Lautstärke per Sprache.</strong> Lautstärke-Befehle erreichen den Core nie: die
+Brücke erkennt sie am zurückgegebenen Transkript und stellt ihren eigenen
+ALSA-Mixer direkt, bestätigt den neuen Pegel über des Core <code>/tts</code>. &quot;louder&quot; /
+&quot;quieter&quot; verschieben um ±10
+Prozentpunkte vom AKTUELLEN Pegel (gedeckelt bei 100 / 0), &quot;max volume&quot; /
+&quot;min volume&quot; springen an die Enden, und ein absoluter Prozentwert setzt den
+Pegel exakt: &quot;volume 30&quot; — mit &quot;to&quot; oder ohne; Werte
+über 100 werden auf 100 begrenzt.</p>
+<p><strong>Diktat-Modus.</strong> Sage das Weckwort und dann &quot;Diktat&quot; (ergänze &quot;in mein
+Dokument&quot; oder &quot;in eine Notiz&quot; für die Ziele docs/obsidian): die LED wird
+violett und der Lautsprecher nimmt MINUTEN oder STUNDEN lang auf — das
+sind Daten (eine Sprachnachricht / Dokumenttext), kein KI-Befehl. Die
+Aufnahme streamt in ~<code>dictation.chunk_seconds</code>-wav-Segmenten zum Core,
+die im Hintergrund hochladen, während du weitersprichst (der Server
+transkribiert jedes Segment sofort); nichts wird abgespielt und der VAD
+schneidet dich nicht ab. Sage das Weckwort erneut, um das Diktat zu
+BEENDEN: das letzte Teilsegment geht als finaler Chunk raus, der Core
+liefert den Text — eine Karte im Gespräch mit der kompletten Aufnahme,
+ein ergänztes Google-Dokument oder eine ergänzte Obsidian-Notiz — und
+der Lautsprecher spielt die gesprochene Bestätigung. Beim 2-Stunden-Limit
+finalisiert der Core selbst.</p>
+<p>Befehl und Antwort folgen der gewöhnlichen <code>POST /voice</code>-Semantik: Multipart
+<code>audio</code> (wav 16 kHz mono PCM) hinein, JSON + <code>audioId</code> heraus. Es gibt keinen
+speaker-spezifischen Server-Code — die Brücke ist einfach ein weiterer
+Voice-Client, deshalb funktionieren alle Pipeline-Features
+(Sprachbefehle, dynamische Provider-Befehle, Tools, zweite Chance) vom
+Speaker aus automatisch.</p>
+<h2 id="hardware-amp-systemvoraussetzungen">Hardware &amp; Systemvoraussetzungen</h2>
+<ul>
+<li>Raspberry Pi (Zero 2 W / 3 / 4 / 5 — der Pi Zero 2 W genügt; openWakeWord
+ist der schwerste Teil)</li>
+<li>ReSpeaker 2-Mic HAT (SEEED, wm8960-Codec) — Mikrofonarray <strong>und</strong> Line-Out
+für die Antwort-Audio; die 3 onboard-APA102-LEDs dienen der Statusanzeige</li>
+<li>Lautsprecher oder Kopfhörer an der 3,5-mm-Buchse des HAT</li>
+<li>SPI am Pi aktiviert (<code>dtparam=spi=on</code>), der Seeed-wm8960-Treiber installiert
+(siehe <a href="#installation">Installation auf dem HAT</a>)</li>
+<li>Ein holai-Core im LAN erreichbar (Standard-Port <code>:8080</code>)</li>
+</ul>
+<h2 id="authentifizierung">Authentifizierung</h2>
+<p>Lege im Admin-Dashboard einen eigenen Benutzer für den Speaker an (z. B.
+<code>speaker</code>, Rolle <em>user</em> — der Speaker braucht keine Admin-Rechte) und trage
+die Zugangsdaten in <code>config.yaml</code> ein. Die Brücke meldet sich mit
+<code>POST /auth/login</code> an und loggt sich bei 401 transparent neu ein — ein
+ablaufender Token erfordert nie manuelles Zutun.</p>
+<h2 id="konfiguration">Konfiguration</h2>
+<p><code>speaker/config.example.yaml</code> nach <code>speaker/config.yaml</code> kopieren und
+bearbeiten:</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Standard</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>core.url</code></td>
+<td><code>http://holai.local:8080</code></td>
+<td>Basis-URL des Core (LAN)</td>
+</tr>
+<tr>
+<td><code>core.username</code> / <code>core.password</code></td>
+<td>—</td>
+<td>der eigene Speaker-Benutzer</td>
+</tr>
+<tr>
+<td><code>audio.mic_device</code></td>
+<td><code>plughw:CARD=aic3104soundcar,DEV=0</code></td>
+<td>ALSA-Capture-Gerät (siehe <code>arecord -l</code>; install.sh erkennt und repariert es)</td>
+</tr>
+<tr>
+<td><code>audio.play_device</code></td>
+<td><code>default</code></td>
+<td>ALSA-Wiedergabegerät für Antworten</td>
+</tr>
+<tr>
+<td><code>audio.channels</code></td>
+<td><code>2</code></td>
+<td>das HAT nimmt stereo auf; die Kanäle werden zu mono gemischt</td>
+</tr>
+<tr>
+<td><code>audio.sample_rate</code></td>
+<td><code>16000</code></td>
+<td>feste 16 kHz (Pipeline-Vertrag)</td>
+</tr>
+<tr>
+<td><code>audio.cue</code></td>
+<td><code>true</code></td>
+<td>kurzer Zweiton-Piepser nach dem Weckwort — signalisiert, dass die Aufnahme läuft</td>
+</tr>
+<tr>
+<td><code>audio.debug_dump</code></td>
+<td><code>false</code></td>
+<td>jeden Befehl nach <code>/tmp/holai-last-command.wav</code> sichern (Qualitätsprüfung)</td>
+</tr>
+<tr>
+<td><code>wake.model</code></td>
+<td><code>hey_jarvis</code></td>
+<td>openWakeWord-Modell — ein mitgelieferter Name, ein Pfad oder der bloße Dateiname eines eigenen <code>.onnx</code>/<code>.tflite</code> neben <code>config.yaml</code> (ein explizites <code>.tflite</code> braucht tflite-runtime, auf Python ≥ 3.13 nicht verfügbar)</td>
+</tr>
+<tr>
+<td><code>wake.threshold</code></td>
+<td><code>0.5</code></td>
+<td>Erkennungsscore, bei dem das Weckwort auslöst</td>
+</tr>
+<tr>
+<td><code>record.silence_ms</code></td>
+<td><code>900</code></td>
+<td>abschließende Stille, die einen Befehl beendet</td>
+</tr>
+<tr>
+<td><code>record.min_ms</code></td>
+<td><code>400</code></td>
+<td>kürzere Aufnahmen werden verworfen (Stöße/Klicks)</td>
+</tr>
+<tr>
+<td><code>record.max_ms</code></td>
+<td><code>12000</code></td>
+<td>hartes Limit pro Befehl</td>
+</tr>
+<tr>
+<td><code>record.energy_threshold</code></td>
+<td><code>600</code></td>
+<td>RMS oberhalb davon gilt als Sprache (am Fernseher erhöhen)</td>
+</tr>
+<tr>
+<td><code>record.min_level</code></td>
+<td><code>600</code></td>
+<td>Aufnahmen mit niedrigerem RMS-Durchschnitt werden vor dem STT verworfen (sonst halluziniert Whisper)</td>
+</tr>
+<tr>
+<td><code>record.min_speech_ms</code></td>
+<td><code>1000</code></td>
+<td>kürzere Sprache ist ein Weckwort-Schwanz / Fehlauslösung — die erste Stille danach beendet die Aufnahme NICHT, der Befehl darf nach einer Pause kommen</td>
+</tr>
+<tr>
+<td><code>record.max_gap_ms</code></td>
+<td><code>2500</code></td>
+<td>Aufgabe-Grenze nach einem kurzen Sprachstoß: nichts folgte, also wird die Aufnahme verworfen (ein einzelnes Weckwort geht nie als Frage raus)</td>
+</tr>
+<tr>
+<td><code>record.no_speech_ms</code></td>
+<td><code>2500</code></td>
+<td>Aufgabe-Grenze für eine Aufnahme ganz ohne gezählte Sprache</td>
+</tr>
+<tr>
+<td><code>followup.window_ms</code></td>
+<td><code>10000</code></td>
+<td>wie lange nach einer Antwort die nächste Sprache das Weckwort überspringt (<code>0</code> = aus)</td>
+</tr>
+<tr>
+<td><code>followup.energy_threshold</code></td>
+<td><code>800</code></td>
+<td>separater (höherer) Spracheinsatz-Schwellwert im Folge-Fenster</td>
+</tr>
+<tr>
+<td><code>followup.echo_ms</code></td>
+<td><code>500</code></td>
+<td>direkt nach einer gespielten Antwort ignoriert das Folge-Fenster Spracheinsätze so lange (Nachhall-Schutz)</td>
+</tr>
+<tr>
+<td><code>dictation.chunk_seconds</code></td>
+<td><code>120</code></td>
+<td>Segmentlänge, die während eines langen Diktats hochgeladen wird (siehe Diktat-Modus oben)</td>
+</tr>
+<tr>
+<td><code>alarms.enabled</code></td>
+<td><code>true</code></td>
+<td>der Alarm-Wächter fragt den Core nach gefährlichen Ereignissen ab (Prioritätsregeln im Dashboard) und SPRICHT jedes ALARM-Ereignis sofort nach dem Veröffentlichen aus</td>
+</tr>
+<tr>
+<td><code>alarms.poll_seconds</code></td>
+<td><code>5</code></td>
+<td>wie oft der Wächter <code>GET /events/alarms</code> fragt (ein simpler REST-Poll — kein offenes Websocket)</td>
+</tr>
+<tr>
+<td><code>speaker.name</code></td>
+<td><em>(leer)</em></td>
+<td>der Name dieses Geräts — ein gezielter Wecker/Timer («Timer in der Küche») wird NUR auf dem passenden Lautsprecher angesagt; leer — dieses Gerät spielt Broadcast-Ereignisse (Gefahrenalarme + Wecker ohne Ziel). Der Name ist auch das Standard-Wiedergabeziel für Sprachbefehle („spiel Jazz“, hier gesagt, spielt hier)</td>
+</tr>
+<tr>
+<td><code>leds.enabled</code></td>
+<td><code>true</code></td>
+<td>APA102-Statusanzeige (deaktiviert sich automatisch, wenn SPI fehlt)</td>
+</tr>
+<tr>
+<td><code>leds.spi_bus</code> / <code>leds.spi_dev</code></td>
+<td><code>0</code> / <code>1</code></td>
+<td>der 2-Mic HAT legt seine LEDs auf <code>/dev/spidev0.1</code> (0.0 gehört dem Codec)</td>
+</tr>
+<tr>
+<td><code>leds.count</code> / <code>leds.brightness</code></td>
+<td><code>3</code> / <code>31</code></td>
+<td>LED-Anzahl (Helligkeit auf Skala 0–31)</td>
+</tr>
+</tbody></table>
+<p>Alle Schlüssel sind optional außer <code>core.url</code> + Zugangsdaten — die
+Standardwerte decken den serienmäßigen 2-Mic-HAT-Aufbau ab.</p>
+<h2 id="alarme">Alarme</h2>
+<p>Der Core versieht jedes veröffentlichte Ereignis mit einer Priorität — die Regeln werden im Dashboard von Hand definiert (Ereignisse passieren nur in der Zukunft): <code>moderate</code> = eine Mitteilung auf den Handys, <code>alarm</code> = Sofortreaktion.</p>
+<p>Im Bridge läuft ein kleiner Wächter-Thread (nur requests, keine neuen Abhängigkeiten): alle <code>alarms.poll_seconds</code> liest er <code>GET /events/alarms?since=…</code> und synthetisiert für jedes <strong>alarm</strong>-Ereignis „Alarm! <Nachricht>“ über <code>POST /tts</code> und spielt es sofort auf dem Line-out. Moderate Ereignisse sind nur für die Handys — der Lautsprecher bleibt still. Orbit-Wecker und -Timer per Stimme tragen ein <code>speaker</code>-Ziel und das <code>speak</code>-Flag: sie werden OHNE den „Alarm! “-Präfix gesprochen und nur auf dem passenden Gerät (Teilstring-Abgleich mit <code>speaker.name</code>); ohne Ziel spielen alle Lautsprecher. Die Handys bekommen den Push trotzdem. Fällt das TTS aus, wird die Ansage mit einer Logzeile übersprungen (die Handys bekommen ihre Mitteilung weiterhin). Hinweis: eine gesprochene Alarmmeldung kann vom eigenen Mikrofon des Bridges aufgenommen werden, wenn sie in ein Follow-up-Fenster fällt; die Mindestsprach-Guards machen das harmlos (eine bloße Ansage ist nie ein gültiger Befehl — kein Wake-Wort, und der LLM antwortet einfach einmal).</p>
+<h2 id="consent-ki-berechtigungen">Consent (KI-Berechtigungen)</h2>
+<p>Das KI-Berechtigungstor des Core (<a href="/de/docs/architecture/">architecture</a> „KI-Berechtigungen &amp; Consent“) hält einen Steuer-Aufruf eines Tools oder eines externen Providers an, bis der Benutzer antwortet. Auf den Handys ist die Antwort ein Dialog; der Lautsprecher fragt laut: ein Wächter-Thread (<code>consent.py</code>) pollt <code>GET /consent/pending</code> alle <code>consent.poll_seconds</code> und spricht für jede Anfrage „Berechtigungsanfrage. Darf ich <name> benutzen? Sage ja oder nein“ über <code>POST /tts</code>, nimmt <code>consent.answer_seconds</code> Audio vom geteilten Mikrofon-Stream auf und schickt es zum Auswerten an <code>POST /stt</code>. Ein klares Ja beantwortet <code>POST /consent/respond</code> mit <code>allow</code> (einmalig — „immer erlauben“ lebt im App-Dialog); eine unklare Antwort, Schweigen oder jeder Fehler ist eine <strong>Ablehnung</strong> — Consent wird nie geraten. Anfragen für den Lautsprecher-Benutzer entstehen nur, während der Haupt-Thread in <code>POST /voice</code> wartet, also ist das Mikrofon frei und kein Lesekonflikt entsteht; eine gesprochene Frage, die ins Mikrofon fällt, behandeln dieselben Guards wie die Alarmansagen (oben). Ist der Core älter als die Consent-Endpunkte, wartet der Wächter einfach (er loggt den 404 einmal).</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Standard</th>
+<th>was</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>consent.enabled</code></td>
+<td><code>true</code></td>
+<td>KI-Berechtigungsanfragen werden laut gesprochen und mit Ja/Nein-Aufnahme beantwortet</td>
+</tr>
+<tr>
+<td><code>consent.poll_seconds</code></td>
+<td><code>2</code></td>
+<td>wie oft der Wächter den Core nach offenen Anfragen pollt</td>
+</tr>
+<tr>
+<td><code>consent.answer_seconds</code></td>
+<td><code>5</code></td>
+<td>wie lange das Mikrofon die Ja/Nein-Antwort hört</td>
+</tr>
+</tbody></table>
+<h2 id="led-zustände">LED-Zustände</h2>
+<table>
+<thead>
+<tr>
+<th>Zustand</th>
+<th>Farbe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ruhe</td>
+<td>gedimmtes Weiß (kaum sichtbarer Herzschlag)</td>
+</tr>
+<tr>
+<td>Weckwort / Aufnahme</td>
+<td>blau</td>
+</tr>
+<tr>
+<td>diktat</td>
+<td>violett</td>
+</tr>
+<tr>
+<td>denkt</td>
+<td>amber</td>
+</tr>
+<tr>
+<td>spricht</td>
+<td>grün</td>
+</tr>
+<tr>
+<td>Folge-Fenster</td>
+<td>gedimmtes Grün</td>
+</tr>
+<tr>
+<td>Fehler</td>
+<td>rot</td>
+</tr>
+</tbody></table>
+<h2 id="installation">Installation</h2>
+<p>Auf dem Pi den Ordner <code>speaker/</code> aus dem Repo kopieren und EIN Skript
+ausführen:</p>
+<pre><code class="language-bash">cd speaker
+bash install.sh
+</code></pre>
+<p><code>install.sh</code> erledigt die komplette Einrichtung und ist idempotent —
+erneut ausführen, wenn es das verlangt, oder nach einem Bridge-Update:</p>
+<ol>
+<li>installiert die apt-Abhängigkeiten und trägt die Busparameter in
+<code>/boot/firmware/config.txt</code> ein (<code>dtparam=spi=on</code> für die LEDs,
+<code>dtparam=i2c_arm=on</code> für den Codec — er muss unter der I²C-Adresse
+<code>0x1a</code> antworten, Prüfung: <code>i2cdetect -y 1</code>),</li>
+<li>wenn <code>arecord -l</code> keine Capture-Karte zeigt, bringt es eine live hoch
+— zuerst den vom RPi-Kernel MITGELIEFERTEN Overlay
+<code>wm8960-soundcard</code>, dann (Clone antworten unter einer anderen
+I²C-Adresse, z. B. <code>0x18</code> statt <code>0x1a</code>) ein minimales Overlay, an die erkannte Adresse gebunden, mit
+Durchprob der bekannten Codec-Familien (wm8960, TLV320AIC3104) und
+in <code>config.txt</code> persistiert; erst als letzte Option den Seeed-Treiber außerhalb des
+Kernels (<code>respeaker/seeed-voicecard</code>, Tarball-Download — kein
+GitHub-Konto nötig; <code>install_arm64.sh</code> auf einem 64-bit-OS). Kein
+Reboot nötig; einer wird nur als Rückfallebene angefragt, wenn die
+Karte trotzdem nicht erscheint; sobald die Karte läuft, aktiviert
+<strong>install.sh</strong> auch die Capture-/Ausgabe-Mixerpfade des Codecs und
+speichert sie mit <code>alsactl store</code> — sonst werden sie bei jedem
+Neustart zurückgesetzt),</li>
+<li>erzeugt das Python-venv mit allen Bridge-Abhängigkeiten (openWakeWord
+läuft auf onnxruntime — siehe Fehlerbehebung unten) und lädt die
+Weckwort-Modelle vorab,</li>
+<li>generiert beim ersten Lauf eine <code>config.yaml</code> mit automatisch
+eingetragener Mikrofonkarte und LED-SPI-Gerät (eine bestehende
+<code>config.yaml</code> wird nie verändert — außer wenn <code>mic_device</code> ein
+nicht existierendes ALSA-Gerät nennt, z. B. einen übrigen Platzhalter
+oder eine veraltete Karten-Id: es wird automatisch auf die erkannte
+Karte repariert und der Dienst neu gestartet),</li>
+<li>registriert den systemd-Dienst <code>holai-speaker</code>.</li>
+</ol>
+<p>Danach:</p>
+<pre><code class="language-bash">nano config.yaml                       # core.url + Speaker-Zugangsdaten
+sudo systemctl enable --now holai-speaker
+journalctl -u holai-speaker -f
+</code></pre>
+<p>Eine <code>config.yaml</code> mit dem Standard-Passwort lässt den Dienst absichtlich
+deaktiviert.</p>
+<p>Manueller Start (ohne systemd):</p>
+<pre><code class="language-bash">cd speaker
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m holai_speaker --config config.yaml
+</code></pre>
+<p>Logs landen im Journal (<code>journalctl -u holai-speaker -f</code>) oder auf stdout;
+jeder Austausch erscheint außerdem im Audit-Log des Core und im
+Konversations-Feed des Telefon-Clients (Speaker-Benutzer) — wie bei jedem
+anderen Voice-Client.</p>
+<h2 id="fehlerbehebung">Fehlerbehebung</h2>
+<ul>
+<li><strong><code>POST /voice</code> liefert 502 mit einer Service-URL</strong> — die STT/TTS-Container
+sind vom Core aus nicht erreichbar; das ist erwartete Degradation, siehe
+<a href="/de/docs/getting-started/">getting-started</a>.</li>
+<li><strong>Kein Capture-Gerät</strong> — <code>arecord -l</code> listet keine Karten: der
+Seeed-Treiber fehlt (installiere <code>respeaker/seeed-voicecard</code>, siehe
+Installation) oder <code>dtparam=i2c_arm=on</code> ist nicht gesetzt. Eine Karte
+existiert, aber <code>arecord</code> meldet &quot;Unknown PCM&quot;: setze
+<code>audio.mic_device</code> auf den echten Kartennamen, z. B.
+<code>plughw:CARD=wm8960soundcard,DEV=0</code> — die Brücke loggt die Kartenliste
+bei diesem Fehler.</li>
+<li><strong>Mikrofon nimmt nach einem Neustart Stille auf</strong> — die Mixerpfade des
+Codecs (Eingangsschalter, Verstärkung, HPF) setzen sich bei jedem Boot
+zurück; install.sh aktiviert und speichert sie (<code>alsactl store</code>) —
+erneut ausführen oder manuell setzen und <code>sudo alsactl store</code>
+wiederholen.</li>
+<li><strong>Weckwort löst nie aus</strong> — die Brücke loggt <code>wake scores peak …</code> alle
+3 s; setze <code>wake.threshold</code> knapp unter die Peaks, die deine Phrase
+erzeugt (erhöhe ihn, wenn er ohne dich auslöst).</li>
+<li><strong>LEDs leuchten nie</strong> — prüfen, ob <code>/dev/spidev0.1</code> existiert (SPI aktiv)
+und der Benutzer in den Gruppen <code>spi</code> + <code>gpio</code> ist
+(<code>sudo usermod -aG spi,gpio &lt;user&gt;</code>); ohne LEDs läuft die Brücke weiter
+(sie schalten sich automatisch ab).</li>
+<li><strong>Folge-Fenster löst beim Fernsehgeräusch aus</strong> — <code>record.energy_threshold</code>
+und <code>followup.energy_threshold</code> erhöhen oder <code>followup.window_ms: 0</code>
+setzen.</li>
+<li><strong><code>capture discarded (…)</code> direkt nach dem Piepser</strong> — das Log nennt den
+Grund: <code>no speech within 2.0 s</code> heißt, du hast später gesprochen, als
+die Brücke nach dem Signal wartet (sprich direkt nach dem Piepser);
+<code>too short</code> heißt, nur ein Klopfen oder Klicken wurde erfasst. Das
+Nachklingen des Tons und sein Echo verwirft eine kurze Schonfrist — sie
+können die Aufnahme nicht mehr beenden, bevor du sprichst.</li>
+<li><strong>Weckwort löst ständig / nie aus</strong> — <code>wake.threshold</code> justieren (in
+kleinen Schritten erhöhen/senken); ein eigenes Keyword-Modell lässt sich
+mit openWakeWords Tooling trainieren und per Pfad in <code>wake.model</code>
+angeben.</li>
+<li><strong><code>tflite-runtime</code> hat keine installierbare Version</strong> (&quot;No matching
+distribution found&quot;) — openWakeWords Standard-Backend liefert keine
+Wheels für Python ≥ 3.13 (Raspberry Pi OS Trixie); <code>install.sh</code>
+installiert openWakeWord ohne seine fixierten Abhängigkeiten und die
+Brücke läuft es automatisch auf onnxruntime mit der <code>.onnx</code>-Variante des
+Modells — nichts zu tun.</li>
+<li><strong>Antwort nur am Speaker mit falscher Lautstärke</strong> — <code>alsamixer</code> am Pi
+(Karte <code>wm8960soundcard</code>) steuert den Ausgangspegel; die Brücke rührt ihn
+nicht an.</li>
+</ul>
+<h2 id="dateien">Dateien</h2>
+<pre><code>speaker/
+├── config.example.yaml   # Konfigurationsvorlage (nach config.yaml kopieren)
+├── install.sh            # Ein-Skript-Setup: Busse + Seeed-Treiber + Abhängigkeiten + Config + systemd
+├── holai-speaker.service # systemd-Unit-Vorlage
+├── fix-codec-card.sh      # Einmal-Overlay-Rettung für TLV320AIC3104-Platinen (v2.0)
+├── requirements.txt
+├── README.md             # kurzer Verweis auf diese Seite
+└── holai_speaker/
+    ├── __main__.py       # Einstiegspunkt + Haupt-Zustandsschleife
+    ├── config.py         # Konfiguration laden + Defaults
+    ├── core.py           # HTTP-Client des Core (login, /voice, /audio)
+    ├── audio.py          # arecord-Strom, VAD, wav-Packing, Wiedergabe
+    ├── wake.py           # openWakeWord-Wrapper (lazy import)
+    ├── leds.py           # APA102-Statusanzeige (sanfte Degradation)
+    └── volume.py         # lokale Lautstärkeregelung per Sprache (Mixer dieses Geräts)
+</code></pre>
+</div> <p class="doc-updated mono-eyebrow" data-astro-cid-hcr6y5nv> Aktualisiert: November 2026 </p> <nav class="doc-pns" aria-label="Pagination" data-astro-cid-hcr6y5nv> <a class="btn btn-ghost" href="/de/docs/client/" data-astro-cid-hcr6y5nv>← Der Client (Flutter-App)</a> <a class="btn btn-mint" href="/de/docs/plugins-api/" data-astro-cid-hcr6y5nv>holai-Plugins entwickeln (API-Vert →</a> </nav> </article> </div> </main><script type="module" src="/_astro/DocsPage.astro_astro_type_script_index_0_lang.DjRCciUb.js"></script> </body> </html>

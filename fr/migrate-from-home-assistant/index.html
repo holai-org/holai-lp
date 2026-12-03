@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="fr" data-astro-cid-g7t7agul> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migrer de Home Assistant vers holai — étape par étape (2026) — holai</title><meta name="description" content="Passez de Home Assistant à holai en une soirée : importez les appareils Tuya, les cartes ESPHome et les caméras RTSP, reconstruisez les automatisations en scénarios sans code — tout reste local."><link rel="canonical" href="https://holai.org/fr/migrate-from-home-assistant/"><link rel="sitemap" href="/sitemap.xml"><link rel="alternate" hreflang="en" href="https://holai.org/migrate-from-home-assistant/"><link rel="alternate" hreflang="ru" href="https://holai.org/ru/migrate-from-home-assistant/"><link rel="alternate" hreflang="es" href="https://holai.org/es/migrate-from-home-assistant/"><link rel="alternate" hreflang="de" href="https://holai.org/de/migrate-from-home-assistant/"><link rel="alternate" hreflang="pl" href="https://holai.org/pl/migrate-from-home-assistant/"><link rel="alternate" hreflang="fr" href="https://holai.org/fr/migrate-from-home-assistant/"><link rel="alternate" hreflang="nl" href="https://holai.org/nl/migrate-from-home-assistant/"><link rel="alternate" hreflang="x-default" href="https://holai.org/migrate-from-home-assistant/"><link rel="icon" type="image/png" href="/favicon.png" sizes="any"><meta property="og:title" content="Migrer de Home Assistant vers holai — étape par étape (2026) — holai"><meta property="og:description" content="Passez de Home Assistant à holai en une soirée : importez les appareils Tuya, les cartes ESPHome et les caméras RTSP, reconstruisez les automatisations en scénarios sans code — tout reste local."><meta property="og:type" content="article"><meta property="og:url" content="https://holai.org/fr/migrate-from-home-assistant/"><meta property="og:site_name" content="holai"><meta property="og:locale" content="fr_FR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Migrer de Home Assistant vers holai","step":[{"@type":"HowToStep","name":"1. Installez holai sur une seconde machine (ou la même)","text":"Une commande : `curl -sSL https://holai.org/install/bash | bash`. L’installeur pose quelques questions (langue, login admin) et lance le hub, l’IA et le tableau de bord. Un mini-PC libre ? Utilisez-le — l’IA locale aime le CPU. Comptez 10 minutes."},{"@type":"HowToStep","name":"2. Liez votre compte Tuya par QR","text":"Les appareils de Tuya Smart / Smart Life apparaissent dans holai après une connexion QR dans le tableau de bord — les mêmes que Home Assistant atteint via l’intégration Tuya. Aucun token à copier, aucun compte développeur requis."},{"@type":"HowToStep","name":"3. Ajoutez les appareils ESPHome directement","text":"Les cartes flashées avec ESPHome se connectent au support ESPHome de holai ; le compilateur intégré peut en flasher de nouvelles. Votre ESPHome YAML continue de fonctionner côté appareil."},{"@type":"HowToStep","name":"4. Ajoutez les caméras par URL RTSP","text":"Collez `rtsp://user:pass@host:554/...` pour chaque caméra dans le tableau de bord. Les mêmes flux que dans Home Assistant fonctionnent tels quels."},{"@type":"HowToStep","name":"5. Reconstruisez les automatisations en scénarios (sans code)","text":"Les automatisations et scripts Home Assistant deviennent des scénarios holai : déclencheurs (état d’appareil, heure, absence/présence) et actions (appareils, enceintes, scénarios) — configurés dans le tableau de bord et lisibles par toute la famille. Prévoyez une heure pour le top dix."},{"@type":"HowToStep","name":"6. Basculez la voix, les clients et l’accès distant","text":"L’historique vocal et le mot d’activation viennent du hub ; le client mobile (APK/PWA) et le client web se connectent à votre instance ; l’accès distant via le holai hub n’exige ni redirection de ports ni abonnement. Quand la famille a basculé, arrêtez Home Assistant — plus personne ne l’appelle."}]}</script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNKPYKJNRL"></script> <script>(function(){const id = "G-PNKPYKJNRL";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    })();</script> <link rel="stylesheet" href="/_astro/Gtag.B0wqKaXn.css"><style>.site-header[data-astro-cid-nen7h5rs] {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0d0f12d1;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs] {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-logo[data-astro-cid-nen7h5rs] {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 1px 6px #00000059;
+}
+
+.hdr-brand[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:hover, .hdr-nav[data-astro-cid-nen7h5rs] > a[data-astro-cid-nen7h5rs]:focus-visible {
+  color: var(--mint);
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs] {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hdr-langs[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]:hover {
+  color: var(--mint);
+}
+
+.hdr-lang-current[data-astro-cid-nen7h5rs] {
+  color: var(--mint);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .hdr-langs[data-astro-cid-nen7h5rs] {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .hdr-nav[data-astro-cid-nen7h5rs] {
+    gap: 12px;
+  }
+}
+.mg[data-astro-cid-g7t7agul] {
+  padding: 64px 0 24px;
+}
+
+.mg-inner[data-astro-cid-g7t7agul] {
+  max-width: 820px;
+}
+
+.mg-title[data-astro-cid-g7t7agul] {
+  font-size: clamp(30px, 4.6vw, 50px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin: 14px 0 18px;
+}
+
+.mg-intro[data-astro-cid-g7t7agul] {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 70ch;
+  margin-bottom: 30px;
+}
+
+.mg-step[data-astro-cid-g7t7agul] {
+  padding: 22px 24px;
+  margin-bottom: 12px;
+}
+
+.mg-step[data-astro-cid-g7t7agul] h2[data-astro-cid-g7t7agul] {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.mg-step[data-astro-cid-g7t7agul] p[data-astro-cid-g7t7agul] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.mg-step[data-astro-cid-g7t7agul] code[data-astro-cid-g7t7agul] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--mint);
+  background: #ffffff0a;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.mg-honest[data-astro-cid-g7t7agul] {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-color: #f5a62359;
+}
+
+.mg-honest[data-astro-cid-g7t7agul] h2[data-astro-cid-g7t7agul] {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--amber);
+}
+
+.mg-honest[data-astro-cid-g7t7agul] p[data-astro-cid-g7t7agul] {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.mg-cta[data-astro-cid-g7t7agul] {
+  margin: 26px 0 10px;
+}
+
+.cross-row[data-astro-cid-g7t7agul] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.cross-row[data-astro-cid-g7t7agul] a[data-astro-cid-g7t7agul] {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.cross-row[data-astro-cid-g7t7agul] a[data-astro-cid-g7t7agul]:hover, .cross-row[data-astro-cid-g7t7agul] a[data-astro-cid-g7t7agul]:focus-visible {
+  text-decoration: underline;
+}
+.final[data-astro-cid-ooukawm3] {
+  text-align: center;
+  padding: 96px 0 40px;
+}
+
+.final-text[data-astro-cid-ooukawm3] {
+  max-width: 52ch;
+  margin: 16px auto 30px;
+}
+
+.copyfield[data-astro-cid-ooukawm3] {
+  margin-inline: auto;
+}
+
+.os-switch[data-astro-cid-ooukawm3] {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: #ffffff05;
+}
+
+.os-btn[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.os-btn[data-astro-cid-ooukawm3]:hover {
+  color: var(--text);
+}
+
+.os-btn[data-astro-cid-ooukawm3].active {
+  color: #041410;
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.copy-status[data-astro-cid-ooukawm3] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--amber);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.repo[data-astro-cid-ooukawm3] {
+  margin: 44px auto 0;
+  padding: 22px;
+  max-width: 460px;
+  display: grid;
+  gap: 16px;
+}
+
+.repo-meta[data-astro-cid-ooukawm3] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.repo-name[data-astro-cid-ooukawm3] {
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo[data-astro-cid-ooukawm3] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.repo-stars[data-astro-cid-ooukawm3] {
+  color: var(--amber);
+}
+
+.repo-actions[data-astro-cid-ooukawm3] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.repo-actions[data-astro-cid-ooukawm3] .btn[data-astro-cid-ooukawm3] {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.client-soon[data-astro-cid-ooukawm3] {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot-links[data-astro-cid-ooukawm3] {
+  margin-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3] {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:hover, .foot-links[data-astro-cid-ooukawm3] a[data-astro-cid-ooukawm3]:focus-visible {
+  color: var(--mint);
+}
+
+.copyright[data-astro-cid-ooukawm3] {
+  margin-top: 18px;
+  font-size: 13px;
+}
+</style></head> <body data-astro-cid-g7t7agul> <header class="site-header" data-astro-cid-nen7h5rs> <div class="container header-inner" data-astro-cid-nen7h5rs> <a class="hdr-brand" href="/fr/" aria-label="holai — home" data-astro-cid-nen7h5rs><img src="/logo.webp" alt="" width="24" height="24" class="brand-logo" data-astro-cid-nen7h5rs> holai</a> <nav class="hdr-nav" aria-label="Primary" data-astro-cid-nen7h5rs> <a href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-nen7h5rs>Voir la documentation</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Parcourir le code source de holai sur GitHub" data-astro-cid-nen7h5rs>GitHub ↗</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Rejoignez la communauté holai sur Discord" data-astro-cid-nen7h5rs>Discord ↗</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Ouvrir les Discussions GitHub de holai" data-astro-cid-nen7h5rs>Discussions ↗</a> <span class="hdr-langs" role="navigation" aria-label="Languages" data-astro-cid-nen7h5rs> <a href="/" hreflang="en" data-astro-cid-nen7h5rs>en</a><a href="/ru/" hreflang="ru" data-astro-cid-nen7h5rs>ru</a><a href="/es/" hreflang="es" data-astro-cid-nen7h5rs>es</a><a href="/de/" hreflang="de" data-astro-cid-nen7h5rs>de</a><a href="/pl/" hreflang="pl" data-astro-cid-nen7h5rs>pl</a><strong class="hdr-lang-current" data-astro-cid-nen7h5rs>fr</strong><a href="/nl/" hreflang="nl" data-astro-cid-nen7h5rs>nl</a> </span> </nav> </div> </header> <main data-astro-cid-g7t7agul> <section class="mg" data-astro-cid-g7t7agul> <div class="container mg-inner" data-astro-cid-g7t7agul> <p class="mono-eyebrow" data-astro-cid-g7t7agul>// MIGRATION GUIDE</p> <h1 class="mg-title" data-astro-cid-g7t7agul>Migrer de Home Assistant vers holai</h1> <p class="mg-intro" data-astro-cid-g7t7agul>Les deux peuvent tourner côte à côte — holai s’installe à côté de Home Assistant sans le toucher. Migrez les appareils en une soirée, comparez, et basculez quand vous êtes prêt. Rien n’est modifié côté Home Assistant tant que vous ne l’avez pas décidé.</p> <div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>1. Installez holai sur une seconde machine (ou la même)</h2> <p data-astro-cid-g7t7agul>Une commande : <code>curl -sSL https://holai.org/install/bash | bash</code>. L’installeur pose quelques questions (langue, login admin) et lance le hub, l’IA et le tableau de bord. Un mini-PC libre ? Utilisez-le — l’IA locale aime le CPU. Comptez 10 minutes.</p> </div><div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>2. Liez votre compte Tuya par QR</h2> <p data-astro-cid-g7t7agul>Les appareils de Tuya Smart / Smart Life apparaissent dans holai après une connexion QR dans le tableau de bord — les mêmes que Home Assistant atteint via l’intégration Tuya. Aucun token à copier, aucun compte développeur requis.</p> </div><div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>3. Ajoutez les appareils ESPHome directement</h2> <p data-astro-cid-g7t7agul>Les cartes flashées avec ESPHome se connectent au support ESPHome de holai ; le compilateur intégré peut en flasher de nouvelles. Votre ESPHome YAML continue de fonctionner côté appareil.</p> </div><div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>4. Ajoutez les caméras par URL RTSP</h2> <p data-astro-cid-g7t7agul>Collez <code>rtsp://user:pass@host:554/...</code> pour chaque caméra dans le tableau de bord. Les mêmes flux que dans Home Assistant fonctionnent tels quels.</p> </div><div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>5. Reconstruisez les automatisations en scénarios (sans code)</h2> <p data-astro-cid-g7t7agul>Les automatisations et scripts Home Assistant deviennent des scénarios holai : déclencheurs (état d’appareil, heure, absence/présence) et actions (appareils, enceintes, scénarios) — configurés dans le tableau de bord et lisibles par toute la famille. Prévoyez une heure pour le top dix.</p> </div><div class="mg-step glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>6. Basculez la voix, les clients et l’accès distant</h2> <p data-astro-cid-g7t7agul>L’historique vocal et le mot d’activation viennent du hub ; le client mobile (APK/PWA) et le client web se connectent à votre instance ; l’accès distant via le holai hub n’exige ni redirection de ports ni abonnement. Quand la famille a basculé, arrêtez Home Assistant — plus personne ne l’appelle.</p> </div> <div class="mg-honest glass" data-astro-cid-g7t7agul> <h2 data-astro-cid-g7t7agul>Ce qui ne migre pas (encore)</h2> <p data-astro-cid-g7t7agul>Les appareils Zigbee, Z-Wave, Matter et Thread exigent une radio que holai n’a pas aujourd’hui — le support par plugins arrive bientôt ; en attendant ils restent sur Home Assistant (ou sur un bridge constructeur). Les dashboards Home Assistant ne sont pas importés non plus : celui de holai est pensé autrement et se construit en minutes au lieu d’être migré. Si votre maison est Zigbee-first, gardez les deux et suivez la feuille de route.</p> </div> <div class="mg-cta" data-astro-cid-g7t7agul> <a class="btn btn-mint" href="/fr/docs/" data-astro-cid-g7t7agul>Lire toute la documentation</a> </div> <p class="cross-row mono" data-astro-cid-g7t7agul> <a href="/fr/vs/home-assistant/" data-astro-cid-g7t7agul>Pas encore sûr ? Voir la comparaison côte à côte →</a> <a href="/fr/alternatives/" data-astro-cid-g7t7agul>Encore en réflexion ? Le panorama 2026 des alternatives →</a> </p> </div> </section> <footer class="final" id="cta" data-astro-cid-ooukawm3> <div class="container final-inner" data-astro-cid-ooukawm3> <h2 class="h2" data-astro-cid-ooukawm3>Reprenez le contrôle de votre maison connectée</h2> <p class="muted final-text" data-astro-cid-ooukawm3>Déployez holai tout de suite : une commande d&#39;installation, zéro compte cloud — et vos données restent à la maison.</p> <div class="os-switch os-switch-bottom" role="group" aria-label="Terminal" data-astro-cid-ooukawm3> <button type="button" class="os-btn active" data-os="bash" data-astro-cid-ooukawm3>bash</button> <button type="button" class="os-btn" data-os="powershell" data-astro-cid-ooukawm3>PowerShell</button> </div> <div class="copyfield" id="copyfield-bottom" data-astro-cid-ooukawm3> <span class="dollar" id="os-prompt-bottom" aria-hidden="true" data-astro-cid-ooukawm3>$</span> <code id="install-cmd-bottom" data-astro-cid-ooukawm3>curl -sSL https://holai.org/install/bash | bash</code> <button class="copy-btn" id="copy-btn-bottom" type="button" aria-label="Copier la commande d'installation de holai dans le presse-papiers" data-label="Copier" data-copied="Copié !" data-copied-status="Copié ! Collez la commande dans votre terminal pour déployer holai." data-astro-cid-ooukawm3> Copier </button> </div> <p class="copy-status" id="copy-status-bottom" role="status" data-astro-cid-ooukawm3></p> <div class="repo glass" data-astro-cid-ooukawm3> <div class="repo-meta" data-astro-cid-ooukawm3> <span class="repo-name" data-astro-cid-ooukawm3><img src="/logo.webp" alt="" width="18" height="18" class="brand-logo" data-astro-cid-ooukawm3> holai-org/holai</span> <span class="repo-stars" id="stars-count" data-stars-label="étoiles" data-astro-cid-ooukawm3>1 étoiles</span> </div> <div class="repo-actions" data-astro-cid-ooukawm3> <a class="btn btn-mint" href="https://github.com/holai-org/holai/stargazers" target="_blank" rel="noopener" aria-label="Mettre une étoile au dépôt holai sur GitHub" data-astro-cid-ooukawm3> Mettez-nous une étoile sur GitHub ⭐ </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/fork" target="_blank" rel="noopener" aria-label="Forker le dépôt holai sur GitHub" data-astro-cid-ooukawm3> Fork </a> <a class="btn btn-ghost" href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3> Voir la documentation </a> <a class="btn btn-ghost" href="https://github.com/holai-org/holai/releases/latest/download/holai-client.apk" target="_blank" rel="noopener" aria-label="Télécharger l’app holai pour Android (.apk) depuis les GitHub Releases" data-astro-cid-ooukawm3> APK Android ⤓ </a> <a class="btn btn-ghost" href="https://client.holai.org" target="_blank" rel="noopener" aria-label="Ouvrir le client web holai (PWA) sur client.holai.org" data-astro-cid-ooukawm3> Client web ↗ </a> </div> <p class="client-soon" data-astro-cid-ooukawm3>Google Play et F-Droid — bientôt</p> </div> <nav class="foot-links" aria-label="Footer" data-astro-cid-ooukawm3> <a href="/fr/vs/home-assistant/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>holai vs Home Assistant</a> <a href="/fr/alternatives/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Alternatives</a> <a href="/fr/migrate-from-home-assistant/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Migrate from Home Assistant</a> <a href="/fr/docs/" aria-label="Lire la documentation de holai" data-astro-cid-ooukawm3>Docs</a> <a href="https://github.com/holai-org/holai" target="_blank" rel="noopener" aria-label="Parcourir le code source de holai sur GitHub" data-astro-cid-ooukawm3>GitHub</a> <a href="https://discord.gg/zBJf8uqpUc" target="_blank" rel="noopener" aria-label="Rejoignez la communauté holai sur Discord" data-astro-cid-ooukawm3>Discord</a> <a href="https://github.com/holai-org/holai/discussions" target="_blank" rel="noopener" aria-label="Ouvrir les Discussions GitHub de holai" data-astro-cid-ooukawm3>Discussions</a> <a href="/fr/privacy/" aria-label="Lire la politique de confidentialité de holai" data-astro-cid-ooukawm3>Privacy Policy</a> </nav> <p class="muted copyright" data-astro-cid-ooukawm3>© 2026 holai. Vos données restent à la maison. Mis à jour : novembre 2026.</p> </div> </footer><script type="module" src="/_astro/FooterCTA.astro_astro_type_script_index_0_lang.YuWduXP6.js"></script> </main> </body> </html>

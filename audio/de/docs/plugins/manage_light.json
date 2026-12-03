@@ -1,0 +1,28 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 111.019,
+  "title": "managelight — Raumbeleuchtung",
+  "slug": "plugins/manage_light",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 12.256
+    },
+    {
+      "id": "c3",
+      "start": 40.344
+    },
+    {
+      "id": "c4",
+      "start": 82.462
+    }
+  ]
+}

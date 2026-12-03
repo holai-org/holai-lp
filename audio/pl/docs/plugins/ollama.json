@@ -1,0 +1,40 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 311.91,
+  "title": "ollama — wewnętrzny lokalny LLM asystenta",
+  "slug": "plugins/ollama",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 24.395
+    },
+    {
+      "id": "c3",
+      "start": 124.477
+    },
+    {
+      "id": "c4",
+      "start": 169.698
+    },
+    {
+      "id": "c5",
+      "start": 185.751
+    },
+    {
+      "id": "c6",
+      "start": 230.177
+    },
+    {
+      "id": "c7",
+      "start": 294.671
+    }
+  ]
+}

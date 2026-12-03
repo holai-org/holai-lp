@@ -1,0 +1,40 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 480.811,
+  "title": "obsidian — die Wissensbasis des Haushalts („zweites Gehirn\")",
+  "slug": "plugins/obsidian",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 34.488
+    },
+    {
+      "id": "c3",
+      "start": 82.94
+    },
+    {
+      "id": "c4",
+      "start": 210.807
+    },
+    {
+      "id": "c5",
+      "start": 306.238
+    },
+    {
+      "id": "c6",
+      "start": 346.08
+    },
+    {
+      "id": "c7",
+      "start": 377.59
+    }
+  ]
+}

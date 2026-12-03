@@ -1,0 +1,36 @@
+{
+  "lang": "pl",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 600.299,
+  "title": "cameras — detekcja obiektów RTSP",
+  "slug": "plugins/cameras",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 24.255
+    },
+    {
+      "id": "c3",
+      "start": 106.881
+    },
+    {
+      "id": "c4",
+      "start": 505.64
+    },
+    {
+      "id": "c5",
+      "start": 564.438
+    },
+    {
+      "id": "c6",
+      "start": 584.801
+    }
+  ]
+}

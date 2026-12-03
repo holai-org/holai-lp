@@ -1,0 +1,36 @@
+{
+  "lang": "de",
+  "engine": "runpod",
+  "voice": "runpod:xtts_v2:1c88580cdc3686e8",
+  "model": "coqui/xtts_v2",
+  "sampleRate": 22050,
+  "duration": 587.485,
+  "title": "cameras — RTSP-Objekterkennung",
+  "slug": "plugins/cameras",
+  "chapters": [
+    {
+      "id": "c1",
+      "start": 0
+    },
+    {
+      "id": "c2",
+      "start": 24.116
+    },
+    {
+      "id": "c3",
+      "start": 106.474
+    },
+    {
+      "id": "c4",
+      "start": 497.904
+    },
+    {
+      "id": "c5",
+      "start": 552.275
+    },
+    {
+      "id": "c6",
+      "start": 574.824
+    }
+  ]
+}
